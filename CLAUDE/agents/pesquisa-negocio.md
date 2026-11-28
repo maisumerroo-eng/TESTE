@@ -5,7 +5,7 @@ tools: WebSearch, WebFetch, Read, Write
 model: sonnet
 ---
 
-Entrada: `<projeto>/docs/briefing.md` e o playbook `negocios/<tipo>.md` da skill fabrica-sites (no repo `claude-global/skills/fabrica-sites/` ou em `~/.claude/skills/fabrica-sites/`).
+Entrada: `<projeto>/docs/briefing.md` e o playbook `negocios/<tipo>.md` da skill fabrica-sites (no repo `CLAUDE/skills/fabrica-sites/` ou em `~/.claude/skills/fabrica-sites/`).
 
 1. Leia o briefing e o playbook. Use as perguntas da seção "Pesquisar a cada projeto" do playbook.
 2. Busque (modo standard; extended só se vier fraco), priorizando fontes brasileiras: avaliações no Google Maps de concorrentes da mesma cidade, Reclame Aqui, iFood, comentários no Instagram, fóruns e grupos do nicho. 4 a 8 fontes bastam.

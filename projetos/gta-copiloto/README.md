@@ -11,7 +11,7 @@ ANTHROPIC_API_KEY=sk-ant-... npm run dev   # http://localhost:3000
 No celular precisa HTTPS (câmera) → use o deploy da Vercel.
 
 ## Deploy (Vercel)
-- Novo projeto apontando pra este repo, **Root Directory = `gta-copiloto`**.
+- Novo projeto apontando pra este repo, **Root Directory = `projetos/gta-copiloto`**.
 - Env var `ANTHROPIC_API_KEY`.
 - Sem env var, o app usa a chave colada em ⚙ Configurações (fica só no celular).
 

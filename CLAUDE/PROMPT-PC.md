@@ -6,18 +6,19 @@ Copie, cole e vá aceitando as permissões.
 
 ```
 Instala minha configuração global a partir do repo github.com/maisumerroo-eng/TESTE
-(branch main; se não tiver claude-global lá, use ccr-4b87f5f9-alfe85):
+(branch main; se não tiver CLAUDE lá, use ccr-4b87f5f9-alfe85):
 1. Faça backup do meu ~/.claude/CLAUDE.md atual em ~/.claude/backups/.
-2. Copie claude-global/CLAUDE.md para ~/.claude/CLAUDE.md.
-3. Copie claude-global/skills/* e .claude/skills/evolucao-ia para ~/.claude/skills/.
-4. Copie .claude/agents/*.md para ~/.claude/agents/.
+2. Copie CLAUDE/CLAUDE.md para ~/.claude/CLAUDE.md.
+3. Copie CLAUDE/skills/* para ~/.claude/skills/.
+4. Copie CLAUDE/agents/*.md para ~/.claude/agents/.
+4b. Ligue a memória: ln -s <pasta do repo>/CLAUDE/memoria ~/.claude/memoria (Windows: mklink /J).
 5. Apague de ~/.claude/skills, se existirem: operacao-site, site-hibrido-ia, regras-sites,
    site-de-10k, site-sem-cara-de-ia, token-optimizer, megacave, write-swift, animate-expo,
    ask-sonner, pick-ui-library, ask-emil, animation-vocabulary, gestures, prototype,
    learn-taste, find-animation-opportunities, improve-animations, remove-animations, choreograph.
 6. Confira e me mostre um checklist: node, ffmpeg (instale com winget ou brew se faltar),
    Python com Pillow, Playwright com Chromium, e o conector Higgsfield respondendo (mostre meu saldo).
-7. Rode o qa.mjs da fabrica-sites no site bravo/ do repo para provar que está tudo funcionando.
+7. Rode o qa.mjs da fabrica-sites no site projetos/bravo do repo para provar que está tudo funcionando.
 ```
 
 ## 2. Site novo (sempre que for fazer um)
@@ -46,7 +47,7 @@ Teto de créditos: 80.
 
 ```
 Proponha de novo a atualização do setup do ambiente Default que instala só as 7 skills do Emil
-(sem token-optimizer e megacave), como está em claude-global/AUDITORIA-SKILLS.md. Eu vou aprovar.
+(sem token-optimizer e megacave), como está em CLAUDE/AUDITORIA-SKILLS.md. Eu vou aprovar.
 ```
 
 ## 4. No claude.ai (Configurações › Capacidades › Skills), à mão

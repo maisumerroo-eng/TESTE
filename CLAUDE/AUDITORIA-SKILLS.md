@@ -41,7 +41,7 @@ Custo que importa: a **descrição** de toda skill instalada entra em todo turno
 
 ## Fusão das skills de site (fabrica-sites)
 
-Cinco skills com o mesmo fim viraram uma porta única, `claude-global/skills/fabrica-sites/`:
+Cinco skills com o mesmo fim viraram uma porta única, `CLAUDE/skills/fabrica-sites/`:
 
 | Veio de | O que ficou | O que saiu e por quê |
 |---|---|---|

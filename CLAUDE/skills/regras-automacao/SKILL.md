@@ -32,5 +32,5 @@ description: Regras para criar skills, subagentes, fluxos automáticos, tarefas 
 
 ## Onde guardar
 18. Skills de projeto: no repo (`.claude/`), versionadas no git.
-19. Regras globais: `claude-global/` no repo TESTE; o setup do ambiente copia para `~/.claude` em toda sessão nova.
+19. Regras globais: `CLAUDE/` no repo TESTE; o setup do ambiente copia para `~/.claude` em toda sessão nova.
 20. Nunca segredo em skill, agente ou script. Chave vai em secret do ambiente.

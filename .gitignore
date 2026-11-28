@@ -1,2 +1,4 @@
-bravo/referencias/
+projetos/*/referencias/
 **/docs/shots/
+**/node_modules/
+.env*

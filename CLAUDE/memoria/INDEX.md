@@ -1,0 +1,30 @@
+# Índice de projetos
+
+Uma linha por projeto: slug · status · resumo. Detalhe em `projetos/<slug>.md` (só os que já foram trabalhados com o Claude têm arquivo). Atualizado: 2026-11-28.
+
+## No repo (pasta `projetos/`)
+- bravo · entregue (ajustes) · BRAVO Menswear, e-commerce de conjuntos masculinos em HTML + JS puro, venda pelo WhatsApp, Vercel.
+- gta-copiloto · em andamento · Copiloto IA para GTA VI: celular lê a tela da TV e conversa por voz (Claude visão), Vercel.
+- catalogo-teste · estudo · primeiro teste de catálogo com Supabase (aprendizado).
+- docevicio-natal · em andamento · melhoria do site de Natal da Doce Vício com caneca em alta resolução no modo Higgsfield.
+
+## Fora do repo (semente da memoria-projetos)
+- site-divino-sabor · entregue · landing do restaurante Divino Sabor (Marabá-PA), dark dourado/creme, React + Tailwind + Lucide.
+- site-vitor-araujo · entregue · portfólio do videomaker Vitor Araújo (Curitiba-PR), tema dark, subpáginas.
+- site-bazel-variedades · entregue · loja Bazel Variedades, Claude Code, hero 3D, catálogo e WhatsApp.
+- landing-prime-school · proposta · landing da Prime School (inglês, Goiás), prévia no Lovable.
+- proposta-big-english · proposta · Big English (inglês, Goiânia-GO), proposta em PDF.
+- proposta-anna-bueno-ribas · proposta · consultório Anna Bueno Ribas, PDF e prévia visual.
+- proposta-sdm-construcoes-piscinas · proposta · SDM Construções e Piscinas, PDF de site profissional.
+- crm-fator-marketing · em andamento · CRM da Fator Marketing (Vercel, GitHub): follow-up com IA, score, dashboard, propostas.
+- calculadora-notas · entregue · SENAIERS, CRM escolar de notas com login e planos.
+- gravafacil · entregue · GravaFácil (LinoTech), estúdio de gravação: Java, site HTML, login, agendamento, admin.
+- soci · em andamento · Soci (soci.site), rede social estilo X com loops e Stories.
+- projeto-startup-audio-packet-tracer · entregue · projeto acadêmico de rede (Packet Tracer, Java, painel web).
+- camisas-interclasse · entregue · planilha HTML editável das camisas do interclasse.
+- ingresso-lounge · entregue · ingresso em PDF para o lounge, gerado após pagamento.
+- espetaculo-cinco-passos · entregue · peça "A Cinco Passos de Você" (roteiro e PDFs).
+- rap-titas-primordiais · em andamento · "Rap dos 9 Titãs Primordiais" na voz do usuário.
+- prompt-vendedor-chatgpt · ideia · treinar o ChatGPT como vendedor de elite.
+
+Status dos itens "fora do repo" vieram da semente da skill; corrigir quando o usuário falar deles.
