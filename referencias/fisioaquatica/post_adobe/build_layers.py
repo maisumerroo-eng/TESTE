@@ -78,14 +78,14 @@ img = Image.alpha_composite(img, bub.filter(ImageFilter.GaussianBlur(0.6)))
 img.convert('RGB').save(os.path.join(OUT, 'bg_aquatico.jpg'), quality=92)
 
 # ---------- donos recortados (defringe + escala) ----------
-cut = Image.open(os.path.join(SRC, 'gerado', 'donos_recorte.png')).convert('RGBA')
+cut = Image.open(os.path.join(SRC, 'gerado', 'donos_recorte_hq.png')).convert('RGBA')
 cut = cut.crop(cut.getbbox())
 a = cut.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
 cut.putalpha(a)
-s = 880 / cut.width
+s = 1760 / cut.width  # camada em 2x (exibida a 880px) para nitidez
 cut = cut.resize((int(cut.width * s), int(cut.height * s)), Image.LANCZOS)
-DUO_X, DUO_Y = (W - cut.width) // 2, 450
-cut = cut.crop((0, 0, cut.width, min(cut.height, H + 40 - DUO_Y)))
+DUO_X, DUO_Y = (W - 880) // 2, 450
+cut = cut.crop((0, 0, cut.width, min(cut.height, 2 * (H + 40 - DUO_Y))))
 cut.save(os.path.join(OUT, 'donos.png'))
 print('donos', cut.size, DUO_X, DUO_Y)
 
