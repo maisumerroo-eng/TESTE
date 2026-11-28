@@ -28,3 +28,5 @@ Ler na fase que o item cita (imagem, header, hover, checkout). Acrescentar 1 a 3
 - O Higgsfield, quando autorizado, é a alternativa ao Lovable para imagens e vídeo .
 - **Fileira de miniaturas no celular (BRAVO, nov/2026)**: 4 botões de largura fixa (88px + gap) estouram 390px por 2px. Use `flex: 1 1 0; min-width: 0; max-width: <px>` no mobile e a largura fixa só no desktop. O `qa.mjs` pegou isso; o olho não.
 - **Traço "—" como valor vazio** (KPI sem dado) é permitido quando está sozinho no elemento; o `qa.mjs` só reclama de travessão dentro de frase.
+- **Elemento de canto com vídeo (Doce Vício, nov/2026)**: objeto pequeno no hero sobre fundo creme. Gere com fundo = cor da página e use `mix-blend-mode:multiply` + `mask-image: radial-gradient(closest-side,#000 74%,transparent)` para sumir a caixa do vídeo. Liga/desliga por constante (`CANECA`) para não gerar 404 antes dos arquivos existirem.
+- **Reveal escondendo conteúdo**: `.reveal{opacity:0}` sem JS some com o site. Sempre `.js .reveal` com a classe `js` posta no `<head>`.

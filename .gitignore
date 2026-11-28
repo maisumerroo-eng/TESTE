@@ -2,3 +2,4 @@ projetos/*/referencias/
 **/docs/shots/
 **/node_modules/
 .env*
+projetos/*/original/img/

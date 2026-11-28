@@ -14,6 +14,7 @@ Pedido direto (link de cardápio digital, WhatsApp ou app próprio) ou reserva. 
 - Dores: "chegou frio", "demorou 1h e meia", "veio faltando a batata", "lanche amassado", "no iFood é mais caro".
 - Desejos: "tem opção sem lactose?", "dá pra levar criança?", "tem mesa pra 10 no sábado?", "qual o mais pedido?".
 - Objeções: "a taxa de entrega é quanto?", "é caro pelo tamanho?", "aceita VR/VA?".
+- Encomenda de confeitaria: medo de pagar sinal antecipado e não receber ("não indico pagar antecipado pelo pix", Reclame Aqui); pedido trocado na retirada. Responder com regra de sinal e confirmação escrita do pedido.
 - Onde pesquisar: avaliações do Google Maps (filtrar 1 a 3 estrelas), comentários e notas no iFood, comentários do Instagram, TripAdvisor para turismo, grupos de bairro no Facebook.
 ## Prova e confiança
 - Nota e número de avaliações do Google/iFood copiados da fonte, com data; nunca arredondar.
@@ -35,6 +36,7 @@ Pedido direto (link de cardápio digital, WhatsApp ou app próprio) ou reserva. 
 - Fotos escuras de celular ou de banco de imagem genérico.
 - Site pesado com vídeo de fundo: quem pede está no 4G, com fome, na rua.
 - Não dizer área de entrega nem pedido mínimo.
+- Confeitaria por encomenda: não informar porção (serve quantas pessoas), prazo-limite, sinal e horário de retirada; concorrentes do DF muitas vezes omitem (Docemaison sem prazo de Natal visível; Sweet Cake sem site).
 ## Ideias de hero
 1. Prato assinatura em close, vapor visível, "Aberto agora" dinâmico pelo horário e botão de pedido fixo no rodapé do celular.
 2. Carrossel horizontal dos 5 mais pedidos com preço e "adicionar" que monta a mensagem do WhatsApp.
