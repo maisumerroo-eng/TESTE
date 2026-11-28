@@ -4,7 +4,7 @@ Cliente/contexto: confeitaria Doce Vício, em Goiânia (8h às 20h), por Juniane
 Stack e hospedagem: HTML único + JS puro em `projetos/docevicio-natal/site`; o original está em cordeiro-i.github.io/docevicio-natal (cópia em `original/`).
 Decisões:
 - Manter a identidade (creme listrado, verde-pinheiro, vermelho; Fraunces + Pinyon Script + Hanken Grotesk) e melhorar.
-- Caneca Doce Vício com chocolate quente no canto do hero, modo Higgsfield N1 (foto + vídeo de 6 s com scroll); celular vê a foto.
+- Hero: caneca Doce Vício grande na metade direita em "foto 3D" (WebGL com profundidade, interativa ao mouse/giroscópio, vapor sutil); fotos de Natal saíram do hero (2026-11-28, pedido do usuário).
 - Linha de confiança sob os CTAs (sinal de 50% e retirada até 23/12): objeção nº 1 da pesquisa.
-Pendências: confirmar porções e conservação (TEMPORÁRIAS no site); DDD 61 x Goiânia; onde publicar. Caneca pronta (foto Runway + vídeo Wan 2.2 grátis com alfa); versão 1080p no Higgsfield quando houver crédito. Sem CNPJ (decisão do usuário).
+Pendências: confirmar porções e conservação (TEMPORÁRIAS no site); DDD 61 x Goiânia; onde publicar. Caneca 3D pronta (foto Runway + profundidade local). Sem CNPJ (decisão do usuário).
 Links: `docs/briefing.md`, `docs/negocio.md`, `docs/caneca.md`.
