@@ -13,6 +13,17 @@ Pesquisado em nov/2026. Contagens de estrelas variam entre fontes; confira o rep
 | shadcn MCP, 21st.dev Magic MCP | componentes, se o projeto for React |
 | Higgsfield | imagem/vídeo, **precisa autorizar** em claude.ai › conectores |
 
+## Conectores de imagem e vídeo (alternativas ao Higgsfield)
+Adicionar em claude.ai/customize/connectors › conector personalizado › URL abaixo › entrar com a conta (OAuth, sem chave). Vale a partir da próxima sessão.
+| Serviço | URL MCP (testada: responde 401 = existe) | Modelos | Gasta |
+|---|---|---|---|
+| Krea (oficial) | `https://api.krea.ai/mcp` | Krea 3, Veo 3.1 (vídeo) | unidades do workspace escolhido no login |
+| Runway (oficial) | `https://mcp.runwayml.com/mcp` | Kling 3.0, Veo 3.1, Seedance 2.5, Gen-4.5, GPT Image 2, Nano Banana Pro | créditos Runway (grátis: 125 uma vez, marca d'água) |
+- Kling não tem MCP oficial: chega pelo Runway ou pela MuAPI.
+- MuAPI (`api.muapi.ai`) já é host conectado nesta conta; saldo em 2026-11-28: 0.
+- "Open Higgsfield" (github.com/Anil-matcha/Open-Generative-AI e cópias) é só uma interface sobre a MuAPI: não é grátis, precisa de saldo MuAPI.
+- Google Flow: sem MCP; Veo pela API do Google Cloud (MCP genmedia) exige projeto e cobrança no Google Cloud.
+
 ## Custo zero: free-claude-code
 - Repo: `github.com/Alishahryar1/free-claude-code` (licença AGPL-3.0). Não é da Anthropic.
 - O que é: proxy local em `http://127.0.0.1:8082` que fala o protocolo da Anthropic e repassa para 60+ provedores (NVIDIA NIM, OpenRouter free, Groq, Cerebras, Cloudflare Workers AI, Ollama, LM Studio).

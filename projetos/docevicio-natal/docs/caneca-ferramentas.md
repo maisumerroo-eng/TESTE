@@ -1,6 +1,10 @@
 # Caneca sem Higgsfield: passo a passo nas ferramentas grátis
 
-Você gera com a sua conta (eu não tenho acesso a esses sites) e me manda os arquivos aqui no chat. Eu faço encode, encaixo no site, rodo o QA e mando o preview.
+**Atalho:** Krea e Runway têm conector oficial. Adicione em claude.ai/customize/connectors (conector personalizado) e abra uma sessão nova: aí eu gero direto, sem você copiar prompt.
+- Krea: `https://api.krea.ai/mcp`
+- Runway: `https://mcp.runwayml.com/mcp` (Kling e Veo vêm junto)
+
+Sem conector: você gera com a sua conta e me manda os arquivos aqui no chat. Eu faço encode, encaixo no site, rodo o QA e mando o preview.
 Prompts: os mesmos de `caneca.md` (em inglês, cole como estão).
 
 ## Planos grátis (pesquisa de 2026-11-28; confira na tela de preço antes)
