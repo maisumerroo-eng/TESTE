@@ -18,26 +18,24 @@ description: Regras de economia e qualidade para criar ou editar sites, lojas, l
 8. JS que o usuário vai implementar: esqueleto com `// TODO:` explicando o quê.
 
 ## Design
-9. Carregar `frontend-design` para direção visual e `site-sem-cara-de-ia` para texto e visual.
-10. Paleta curta (2 neutros + 1 acento). No máximo 2 famílias de fonte.
-11. Sem emoji, sem travessão em frase, sem clichê ("eleve", "jornada", "experiência única").
-12. Imagem com pessoa: `object-position` por imagem para o celular não cortar o rosto.
-13. Mobile primeiro na conferência: 390px. Desktop: 1440px.
-14. Animação só com propósito; respeitar `prefers-reduced-motion`. Polimento: skills do Emil.
-15. Acessibilidade: alt em toda imagem, foco visível, contraste AA, botões com nome, Esc fecha drawer.
+9. Proibidos e checklist visual/texto: skill `site-sem-cara-de-ia` (fonte única; não repetir aqui). Direção visual: `frontend-design`.
+10. Clichês: lista única em `operacao-site/cliches.txt`; o `qa.mjs` já confere.
+11. Imagem com pessoa: `object-position` por imagem para o celular não cortar o rosto.
+12. Mobile primeiro na conferência: 390px. Desktop: 1440px.
+13. Animação só com propósito; respeitar `prefers-reduced-motion`. Polimento: skills do Emil.
+14. Acessibilidade: alt em toda imagem, foco visível, contraste AA, botões com nome, Esc fecha drawer.
 
 ## Conteúdo
-16. Nunca inventar preço, telefone, CNPJ, endereço, depoimento, número de clientes. `PENDENTE` e avisar.
-17. Sem preço: "Consulte no WhatsApp". WhatsApp vira CTA principal quando existir.
-18. Nome e logo de marca de referência nunca aparecem no site nem nas imagens.
+15. Sem preço: "Consulte no WhatsApp". WhatsApp vira CTA principal quando existir.
+16. Nome e logo de marca de referência nunca aparecem no site nem nas imagens.
 
 ## Imagens
-19. Nomes previsíveis (`produto-<slug>-1.jpg`), comprimir com `comprimir.py` antes do commit.
-20. Inspecionar em folha de contato antes de usar (logo de terceiros, anatomia, cor da peça).
-21. `loading="lazy"` abaixo da dobra; `width`/`height` ou `aspect-ratio` para não pular layout.
+17. Nomes previsíveis (`produto-<slug>-1.jpg`), comprimir com `comprimir.py` antes do commit.
+18. Inspecionar em folha de contato antes de usar (logo de terceiros, anatomia, cor da peça).
+19. `loading="lazy"` abaixo da dobra; `width`/`height` ou `aspect-ratio` para não pular layout.
 
 ## Teste e entrega
-22. `qa.mjs` zerado antes de entregar (overflow, erro JS, imagem quebrada, alt, emoji, travessão, clichê).
-23. Olhar no máximo 2 screenshots (390 primeiro). Screenshots ficam fora do git.
-24. Deploy: Vercel (`outputDirectory` = pasta do site) ou Lovable `deploy_project`. Abrir a URL depois.
-25. Aprendizado do projeto: 1 a 3 linhas em `site-hibrido-ia` › Aprendizados.
+20. `qa.mjs` zerado antes de entregar (overflow, erro JS, imagem quebrada, alt, emoji, travessão, clichê).
+21. Olhar no máximo 2 screenshots (390 primeiro). Screenshots ficam fora do git.
+22. Deploy: Vercel (`outputDirectory` = pasta do site) ou Lovable `deploy_project`. Abrir a URL depois.
+23. Aprendizado do projeto: 1 a 3 linhas em `site-hibrido-ia/aprendizados.md`.

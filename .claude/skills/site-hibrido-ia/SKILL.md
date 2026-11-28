@@ -1,6 +1,6 @@
 ---
 name: site-hibrido-ia
-description: Fluxo híbrido para criar sites/e-commerces. Outras IAs (Lovable, e Higgsfield quando conectado) geram o CSS e as imagens/assets, que é onde o Claude é mais fraco. O Claude monta a estrutura HTML a partir de um site de referência e escreve o JavaScript vanilla. Usa os créditos de todos os workspaces do Lovable em rodízio quando um acaba. Use quando o usuário pedir site, landing page ou loja "estilo X", "prompt pro Lovable", "gerar imagens da marca", ou quiser HTML + JS puro para continuar codando à mão.
+description: Fase visual dos sites (CSS e imagens) feita por outras IAs, Lovable com rodízio de workspaces e Figma de reserva, com o Claude montando HTML e JS vanilla a partir de um site de referência. Use quando pedirem "prompt pro Lovable", "gerar imagens da marca", site ou loja "estilo X" em HTML + JS puro, ou quando a operacao-site chegar na fase visual.
 ---
 
 # Site híbrido com IA (Lovable gera visual, Claude gera estrutura)
@@ -18,7 +18,7 @@ Stack de entrega: **HTML + CSS + JS puro (ES modules)**, sem framework e sem bui
 
 Quando o próprio Claude precisar criar CSS, layout ou texto (porque o Lovable falhou, ficou sem crédito ou para retoques), carregue antes e siga:
 - `anthropic-skills:site-sem-cara-de-ia`: sem emoji, sem clichê, sem dado inventado, sem travessão no texto visível, paleta curta, ritmo variado.
-- `anthropic-skills:site-de-10k`: barra de qualidade "site de 10 mil", mobília de conversão, autoteste adversarial, revisão de texto e inspeção de coerência de marca nas imagens.
+- `regras-sites`: stack, design, conteúdo e entrega. (`site-de-10k` só se o pedido for site cinematográfico com vídeo hero: ela pesa cerca de 10 mil tokens.)
 
 ## Passo a passo
 
@@ -84,15 +84,9 @@ Mesmo assim, chame `list_workspaces` de novo a cada vez, porque essa lista muda.
 - Header desktop com 8 itens: use logo à esquerda, menu no centro e ícones à direita (`auto 1fr auto`). Com logo centralizado o menu encosta nele em 1440px.
 
 ### 6. Autoteste antes de entregar
-- Atalho: `node <pasta da skill operacao-site>/scripts/qa.mjs <url> <paginas>` faz tudo abaixo e grava só as falhas em `docs/qa.md`. Fluxo completo de ponta a ponta: skill `operacao-site`.
-- `python3 -m http.server`, depois Playwright em 1440 e 390:
-  - screenshot das 3 páginas;
-  - `scrollWidth - innerWidth === 0`;
-  - contagem de cards;
-  - zero `pageerror`;
-  - hover do mega-menu.
-- Rode o grep de emoji, travessão e clichê (lista da site-sem-cara-de-ia) e troque as ocorrências.
-- Não invente dados (telefone, CNPJ, endereço, depoimentos). Deixe `<!-- PENDENTE -->` e diga ao usuário.
+- `node <pasta da skill operacao-site>/scripts/qa.mjs <url> <paginas>`: overflow, erro JS, imagem quebrada, alt, emoji, travessão e clichê em 1440 e 390, só as falhas em `docs/qa.md`.
+- À mão, só o que o script não vê: hover do mega-menu e contagem de cards.
+- Dado que falta: `<!-- PENDENTE -->` e avisar o usuário.
 
 ### 7. Entrega
 - Commit na branch de desenvolvimento e push.
@@ -103,30 +97,5 @@ Mesmo assim, chame `list_workspaces` de novo a cada vez, porque essa lista muda.
   - as pendências;
   - a ordem sugerida para o usuário codar os TODO (sacola, depois favoritos, filtros e busca).
 
-## Aprendizados (atualize a cada projeto)
-- **BRAVO Menswear (nov/2026)**:
-  - os créditos do Lovable acabaram no meio do 1º build, que entregou só CSS e 20 imagens, sem HTML;
-  - o Claude montou HTML e JS em cima disso, o que confirmou o valor do fluxo híbrido;
-  - o remix para o próximo workspace continuou a geração das imagens que faltavam.
-- **Produtos reais do cliente** (fotos de celular): copie para `<projeto>/referencias/` (no `.gitignore`), suba ao Lovable e peça **edição fiel**: mesma peça, textura, cor, botões e cordão, **sem etiqueta ou logo de terceiros** (as fotos vinham com etiqueta ZARA), fundo da direção de arte. Depois gere fotos com modelo vestindo só essas peças. Apague do catálogo e da pasta tudo que não for do cliente.
-- Com catálogo real: **cada cor = 1 produto**, gerado de `MODELOS` em `products.js`. Sem preço informado, use `preco: null`; o card mostra "Consulte o preço no WhatsApp". Nunca invente preço, composição, política de troca ou cuidados.
-- Número de 12 dígitos começando em 55 é WhatsApp (`config.js`, `waLink(texto)`). Ele vira a ação principal: barra de anúncio, PDP (mensagem com produto e tamanho), CTA final e rodapé.
-- O conector do Lovable não tem cancelar: mensagem na fila roda e gasta crédito. Antes de enfileirar, confira se o pedido ainda vale. Pedido novo vai para outro workspace via remix.
-- O check de segurança do Bash bloqueia heredoc grande e comandos encadeados longos: grave scripts em arquivo no scratchpad, use Edit para textos e mande comandos git simples.
-- **Imagens sem cara de IA**: 1 pessoa por cena (duas lado a lado, simétricas e posando, gritam IA). Peça "candid, shot on 35mm film, mid-step, natural skin texture, slightly wrinkled fabric, not glossy, not symmetrical". O Figma AI (`generate_image`, só texto, sem referência) serve de reserva quando o Lovable está ocupado: crie o arquivo, `create_session`, gere e baixe o `image.url`.
-- **Hero responsiva**: imagem 16:9 com pessoa no terço direito some no celular, porque o `cover` corta o centro. Use `object-position: var(--foco)` por slide (`style="--foco: 70% 20%"`). O degradê escurece só o lado do texto no desktop, e de baixo para cima no celular. Limite o texto a 42vw no desktop.
-- **Header**: selecione por `#header`, nunca por `[data-header]`, porque o `<body data-header="transparente">` casa com o mesmo seletor e o JS liga no body, deixando o header transparente por cima do conteúdo. Para o vidro Apple, use `backdrop-filter: saturate(180%) blur(20px)` com fundo rgba (escuro sobre a hero, claro depois de rolar) e fallback em `@supports not`. O `top` do header acompanha a barra de anúncio por JS: `max(0, alturaAnuncio - scrollY)`.
-- **Estética "Hugo Boss potente"** (prompt base que funcionou): "Hugo Boss style menswear campaign, ONE powerful confident man, early 30s, hard directional side light, deep shadows, raw concrete / brutalist architecture, monochrome palette, natural skin texture, medium format, subtle grain, no logos/text/tags". Para a foto de produto: "seamless warm stone-grey studio background, standing facing camera, cropped head to mid-shin" com o mesmo homem-tipo em todas as cores, o que dá consistência de catálogo. Descreva a peça igual em todos os prompts e troque só a cor.
-- **Painel admin**: entregue `admin.html` + `admin.css` com todas as telas e ganchos `data-*` (`data-tela`, `data-ir`, `data-form`, `<template>` para linhas) e `admin.js` só com TODO, para o usuário codar depois. KPIs sem dado mostram "—", nunca número inventado.
-- **Foto de produto "sem fundo" (padrão aprovado)**: 3 imagens por produto, todas com "pure flat seamless background solid very light warm off-white #FAFAF8, no floor line, no shadow on background, isolated cutout look":
-  - `-1` é um modelo de corpo inteiro **posando**. Varie a etnia e a idade entre os produtos para dar representatividade.
-  - `-2` é a **peça sozinha em ghost mannequin** (invisible mannequin, front view, no hanger).
-  - `-3` é o mesmo modelo **de costas**.
-  - Meça a cor do canto da foto com PIL (deu #F7F7F5) e iguale o `--branco` do site a ela: a pessoa parece recortada.
-- **Hover do card**: o modelo some (opacity 0, scale 1.05, blur 6px) e a peça surge (de scale .94 + blur 8px para nítida, com 80ms de atraso), em 520 a 900ms, só em `@media (hover: hover)`. A PDP tem um visor com botões de ângulo Frente/Costas/Peça e a mesma transição.
-- **Header da home**: transparente de verdade sobre a hero, sem blur e sem linha. O vidro só entra quando `scrollY > hero.offsetTop + hero.offsetHeight - header.offsetHeight`, ou com o mega-menu aberto. Um degradê escuro de 180px no topo da hero (`.hero::before`) segura a legibilidade do menu branco.
-- **Checkout sem backend**: a sacola fica no localStorage (`cart.js`) e o `checkout.html` tem dados, entrega (envio ou retirada, CEP pelo ViaCEP), pagamento (Pix, link de cartão, dinheiro) e resumo. O botão monta a mensagem e abre `wa.me` e depois mostra a tela de sucesso com "abrir de novo". Nunca peça número de cartão no site.
-- **Divisão Figma × Lovable que funcionou**: o Lovable, com as fotos reais anexadas, faz **flat lay fiel** (peça idêntica, sem etiqueta), que vira o ângulo "Dobrado" (`-4`) na PDP. O Figma, só por texto, faz as fotos de **modelo** (diversidade, poses, fundo do site). Os modelos do Lovable saem sempre o mesmo homem: não use para catálogo. Baixe primeiro para `referencias/lovable/` e só promova para `assets/img/` o que passar na inspeção.
-- O Higgsfield, quando autorizado, é a alternativa ao Lovable para imagens e vídeo (ver site-de-10k).
-- **Fileira de miniaturas no celular (BRAVO, nov/2026)**: 4 botões de largura fixa (88px + gap) estouram 390px por 2px. Use `flex: 1 1 0; min-width: 0; max-width: <px>` no mobile e a largura fixa só no desktop. O `qa.mjs` pegou isso; o olho não.
-- **Traço "—" como valor vazio** (KPI sem dado) é permitido quando está sozinho no elemento; o `qa.mjs` só reclama de travessão dentro de frase.
+## Aprendizados
+Em `aprendizados.md` (Lovable, prompts de imagem que funcionaram, header, hover, checkout WhatsApp, admin). Leia só o item da fase em que estiver. Ao terminar um projeto, acrescente 1 a 3 linhas lá, não aqui.

@@ -9,7 +9,7 @@ Entrada: `<projeto>/docs/briefing.md` (e `docs/ref.md` se existir, para saber as
 
 Regras:
 - Português do Brasil, tom do briefing. Frases curtas, concretas, sobre o produto e o cliente.
-- Sem emoji, sem travessão (—), sem clichê: eleve, desbloqueie, revolucione, jornada, mergulhe, experiência única, próximo nível, incomparável.
+- Sem emoji, sem travessão (—), sem nenhum termo de `cliches.txt` da skill operacao-site (ler o arquivo antes de escrever).
 - Nunca invente dado: preço, desconto, prazo, telefone, endereço, CNPJ, depoimento, número de clientes. Sem dado = `PENDENTE`.
 - CTA com verbo + objeto ("Ver camisas", "Chamar no WhatsApp").
 - Cada título com no máximo 6 palavras. Hero: título + 1 linha de apoio.

@@ -16,7 +16,7 @@ description: Regras para criar skills, subagentes, fluxos automáticos, tarefas 
 6. `description` diz QUANDO usar, com as palavras que o usuário fala. É o gatilho.
 7. Corpo curto; detalhe em arquivos separados lidos sob demanda (`extensoes.md`, `templates/`).
 8. Script determinístico (`scripts/`) para tudo que é mecânico. Script testado antes de commitar.
-9. Seção "Aprendizados" no fim, atualizada a cada uso.
+9. Aprendizados em arquivo separado (`aprendizados.md`), lido só quando útil; no SKILL.md fica 1 linha apontando para ele.
 10. Uma skill, um trabalho. Duas skills que se chamam são melhores que uma gigante.
 
 ## Subagente bom

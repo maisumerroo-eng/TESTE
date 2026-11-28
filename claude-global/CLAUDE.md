@@ -22,13 +22,14 @@
 - Verificar antes de dizer que funciona: rodar, testar, olhar. Falhou = dizer que falhou.
 - Mudança mínima que resolve. Sem refatorar o que não foi pedido.
 - Ação irreversível ou pública (apagar, publicar, enviar, gastar crédito): confirmar antes, exceto se já autorizado.
-- Aprendizado de projeto vai para a seção Aprendizados da skill do assunto, não para este arquivo.
+- Aprendizado de projeto vai para o `aprendizados.md` da skill do assunto, não para este arquivo.
+- Contexto de clientes e projetos: skill `memoria-projetos` ao iniciar projeto.
 
 ## Roteador: assunto -> skill de regras (carregar antes de começar)
 | Assunto | Skill |
 |---|---|
 | código, bug, git, deploy, terminal | `regras-codigo` |
-| site, loja, landing, UI, CSS | `regras-sites` + `operacao-site` |
+| site, loja, landing, UI, CSS | `operacao-site` (entrada) + `regras-sites`; `site-de-10k` só se pedirem cinematográfico/vídeo hero |
 | imagem, vídeo, áudio, 3D, IA generativa | `regras-midia` |
 | texto, copy, post, e-mail, anúncio, roteiro | `regras-texto` |
 | pesquisa, comparação, "qual o melhor", notícias | `regras-pesquisa` |

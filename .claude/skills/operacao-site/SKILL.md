@@ -54,7 +54,7 @@ Corrija **só** o listado em `qa.md`. Rode F3 de novo. Máximo 2 voltas; o que s
 - Deploy: `vercel.json` com `outputDirectory` = pasta do projeto (Vercel via conector) ou `deploy_project` do Lovable.
 - Commit na branch de trabalho, push.
 - Resposta caveman: links, o que cada IA fez, créditos gastos, pendências.
-- **Aprendizado**: 1 a 3 linhas em `site-hibrido-ia` › Aprendizados. É isso que faz o sistema melhorar sozinho.
+- **Aprendizado**: 1 a 3 linhas em `site-hibrido-ia/aprendizados.md`. É isso que faz o sistema melhorar sozinho.
 
 ## Economia de tokens (obrigatório)
 | Regra | Por quê |

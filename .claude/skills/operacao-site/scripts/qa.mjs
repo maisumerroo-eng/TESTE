@@ -3,7 +3,7 @@
 // Escreve docs/qa.md (só falhas) e docs/shots/*.png na pasta atual.
 // Saída no terminal: 1 linha por falha, ou "OK".
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 // require acha o Playwright global; import ESM não.
 const { chromium } = createRequire(process.cwd() + '/')('playwright');
 
@@ -14,8 +14,9 @@ if (!base || !pages.length) {
 }
 
 const VIEWPORTS = [{ w: 1440, h: 900 }, { w: 390, h: 844 }];
-// Lista mínima de clichês (ver site-sem-cara-de-ia). Ajuste em Aprendizados.
-const CLICHES = ['eleve', 'desbloqueie', 'revolucion', 'experiência única', 'no próximo nível', 'mergulhe', 'jornada', 'sem igual', 'incomparável'];
+// Fonte única: ../cliches.txt (1 por linha, # = comentário).
+const CLICHES = readFileSync(new URL('../cliches.txt', import.meta.url), 'utf8')
+  .split('\n').map((l) => l.trim().toLowerCase()).filter((l) => l && !l.startsWith('#'));
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
 mkdirSync('docs/shots', { recursive: true });
