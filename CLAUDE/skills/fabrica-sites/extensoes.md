@@ -24,6 +24,11 @@ Adicionar em claude.ai/customize/connectors › conector personalizado › URL a
 - "Open Higgsfield" (github.com/Anil-matcha/Open-Generative-AI e cópias) é só uma interface sobre a MuAPI: não é grátis, precisa de saldo MuAPI.
 - Google Flow: sem MCP; Veo pela API do Google Cloud (MCP genmedia) exige projeto e cobrança no Google Cloud.
 
+## Vídeo grátis sem conta: Spaces do Hugging Face
+- `pip install gradio_client`; `Client("zerogpu-aoti/wan2-2-fp8da-aoti-faster").predict(input_image=handle_file(img), prompt=..., duration_seconds=5, api_name="/generate_video")`. Imagem para vídeo, 640px, cerca de 2 min na fila grátis (cota anônima do ZeroGPU).
+- Reservas: `multimodalart/wan2-1-fast`, `Lightricks/ltx-video-distilled` (`/image_to_video`). Licença dos modelos: Apache 2.0 (Wan) e LTX (ver o repo antes de uso comercial).
+- Recorte local para objeto sobre a página: `rembg` (`pip install "rembg[cpu]"`), usado por `scripts/recorta_fundo.py` e `quadros_alfa.py` com `--segmentar`.
+
 ## Custo zero: free-claude-code
 - Repo: `github.com/Alishahryar1/free-claude-code` (licença AGPL-3.0). Não é da Anthropic.
 - O que é: proxy local em `http://127.0.0.1:8082` que fala o protocolo da Anthropic e repassa para 60+ provedores (NVIDIA NIM, OpenRouter free, Groq, Cerebras, Cloudflare Workers AI, Ollama, LM Studio).

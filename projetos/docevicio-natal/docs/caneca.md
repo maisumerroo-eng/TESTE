@@ -1,6 +1,6 @@
 # Caneca Doce Vício (modo Higgsfield, N1)
 
-Status: encaixe, motor de scroll e fallback de celular prontos no site (`CANECA = false`). Falta gerar os arquivos.
+Status (2026-11-28): **no ar no site, modo vídeo** (`CANECA = "video"`). Foto: Runway Nano Banana Pro (`referencias/caneca/runway-2.png`, escolhida contra runway-1 e krea-1). Vídeo: Wan 2.2 grátis no Hugging Face (`referencias/caneca/wan22.mp4`), recortado com rembg em WebM com alfa (`site/img/caneca.webm` 1,1 MB, `caneca-mobile.webm` 658 KB); foto `caneca.webp` 154 KB para Safari e celular. Higgsfield (abaixo) segue como plano para uma versão 1080p.
 Saldo em 2026-11-28: 0,25 crédito. Precisa de cerca de 17 (+ reserva para refazer: 35).
 
 ## Orçamento (cotado em 2026-11-28)

@@ -112,9 +112,8 @@ a{color:inherit}
 /* ---------- caneca (modo Higgsfield): canto do hero, revelada no scroll ---------- */
 .caneca{position:absolute;left:-12%;bottom:-6%;width:48%;aspect-ratio:1;z-index:4;margin:0;pointer-events:none;
   --p:0;transform:translateY(calc((1 - var(--p)) * 8%)) scale(calc(.94 + var(--p) * .06))}
-/* fundo do vídeo = creme do site; multiply + máscara radial apagam a caixa do vídeo */
-.caneca img,.caneca video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+/* foto PNG e vídeo WebM com transparência real (scripts/recorta_fundo.py e quadros_alfa.py): sem caixa, sem multiply */
+.caneca img,.caneca video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(21,48,31,.18))}
 .caneca video{opacity:0;transition:opacity .4s}
 .caneca.scrub video{opacity:1}
 .caneca.scrub img{opacity:0}
@@ -371,10 +370,10 @@ a{color:inherit}
           <div class="seal__core"><div><b>10<small>%</small></b><span>só hoje</span></div></div>
         </div>
         <div class="arch"><img src="img/mesa-1.jpg" alt="Mesa de Natal da Doce Vício com tortas, pudins, rabanadas e cheesecake"></div>
-        <!-- Caneca Doce Vício (gerada no Higgsfield). Liga em CANECA = true no script quando img/caneca.* existirem. -->
+        <!-- Caneca Doce Vício (foto: Runway; vídeo: ver docs/caneca.md). Modo em CANECA no script: "off", "foto" ou "video". -->
         <figure class="caneca" data-caneca hidden aria-hidden="true">
-          <img data-src="img/caneca.jpg" alt="" width="1024" height="1024" decoding="async">
-          <video muted playsinline preload="none" data-src="img/caneca.mp4" data-src-mobile="img/caneca-mobile.mp4"></video>
+          <img data-src="img/caneca.webp" alt="" width="1024" height="1024" decoding="async">
+          <video muted playsinline preload="none" data-src="img/caneca.webm" data-src-mobile="img/caneca-mobile.webm"></video>
         </figure>
         <figure class="polaroid"><img src="img/mesa-2.jpg" alt="Torta red velvet com laço dourado e cheesecake de frutas vermelhas"><figcaption>nossa mesa</figcaption></figure>
       </div>
@@ -565,7 +564,7 @@ a{color:inherit}
 <script>
 /* ===== Configuração ===== */
 const WHATS = "5561984475407";
-const CANECA = false;                           // true quando img/caneca.jpg, caneca.mp4 e caneca-mobile.mp4 existirem
+const CANECA = "video";                         // "off" | "foto" (img/caneca.jpg) | "video" (+ caneca.mp4 e caneca-mobile.mp4)
 const PROMO_LAST_DAY = "2026-11-24";           // último dia do desconto (horário de Brasília)
 const todayBR = new URLSearchParams(location.search).get("data")
   || new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
@@ -680,7 +679,7 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
 (() => {
   const box = document.querySelector("[data-caneca]");
   if (!box) return;
-  if (!CANECA) { box.remove(); return; }
+  if (CANECA === "off") { box.remove(); return; }
   const img = box.querySelector("img"), video = box.querySelector("video");
   const hero = document.querySelector(".hero");
   img.addEventListener("load", () => box.hidden = false);
@@ -691,7 +690,9 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
     "(orientation: portrait) and (pointer: coarse)",
     "(orientation: landscape) and (pointer: coarse) and (max-height: 560px)",
     "(prefers-reduced-motion: reduce)"].map(q => matchMedia(q));
-  const estatico = () => GATES.some(m => m.matches);
+  const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  const alfaOk = !safari && video.canPlayType('video/webm; codecs="vp9"') !== "";
+  const estatico = () => CANECA !== "video" || !alfaOk || GATES.some(m => m.matches);
 
   // progresso 0..1 enquanto o hero sai da tela
   const progresso = () => {

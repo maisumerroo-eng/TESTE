@@ -55,5 +55,8 @@ Nas duas rotas, briefing, pesquisa, copy e qualidade são desta skill.
 ## Ideias de hero por negócio
 Ver a seção "Ideias de hero" de cada `negocios/<tipo>.md`.
 
+## Sem crédito no Higgsfield (testado na Doce Vício)
+Foto: Runway (conector, 500 créditos grátis, Nano Banana Pro com logo de referência). Vídeo: Wan 2.2 grátis no Hugging Face (ver `extensoes.md`). Objeto pequeno por cima de foto: recorte com alfa (`scripts/recorta_fundo.py`, `scripts/quadros_alfa.py`, ambos `--segmentar`), WebM VP9 alfa para Chrome/Edge/Firefox e WebP para Safari e celular.
+
 ## Problemas
 `referencias/solucao-de-problemas.md` primeiro: sintoma, causa e conserto de construções reais.

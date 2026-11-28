@@ -3,3 +3,4 @@ projetos/*/referencias/
 **/node_modules/
 .env*
 projetos/*/original/img/
+__pycache__/
