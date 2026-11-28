@@ -22,7 +22,7 @@ Regra de ouro: cada nível **gera um arquivo**. Se nada ficou salvo, o usuário 
    - 1→2: reescreva o pedido no esqueleto abaixo e salve em `prompts/<tarefa>.md`.
    - 2→3: extraia o que se repete (marca, tom, público, regras) para o CLAUDE.md do projeto ou `referencias/`. Máximo 50 linhas no CLAUDE.md; o resto vai para arquivos lidos sob demanda.
    - 3→4: transforme em skill (`.claude/skills/<nome>/SKILL.md`) ou subagente (`.claude/agents/<nome>.md`). Use `anthropic-skills:skill-creator` se disponível.
-   - 4→5: encadeie skills/agentes num fluxo com fases, handoff por arquivo, gatilho (agendamento, webhook) e checkpoint humano. Modelo pronto: skill `operacao-site`.
+   - 4→5: encadeie skills/agentes num fluxo com fases, handoff por arquivo, gatilho (agendamento, webhook) e checkpoint humano. Modelo pronto: skill `fabrica-sites`.
 3. **Teste** o artefato uma vez com dado real e ajuste.
 
 ## Esqueleto de prompt (nível 2)

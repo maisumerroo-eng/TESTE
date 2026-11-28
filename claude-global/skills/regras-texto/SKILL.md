@@ -15,7 +15,7 @@ description: Regras para escrever copy, posts, legendas, e-mails, anúncios, rot
 5. Concreto vence abstrato: número real, objeto, situação do cliente.
 6. Título com no máximo 6 palavras; promessa ou benefício, não adjetivo.
 7. CTA = verbo + objeto ("Chamar no WhatsApp", "Ver modelos").
-8. Proibido: emoji (salvo pedido), travessão em frase, "não é só X, é Y", e a lista de `operacao-site/cliches.txt` (fonte única).
+8. Proibido: emoji (salvo pedido), travessão em frase, "não é só X, é Y", e a lista de `fabrica-sites/cliches.txt` (fonte única).
 9. Sem lista de 3 adjetivos. Sem pergunta retórica de abertura.
 10. Nunca inventar número, depoimento, prêmio, prazo, desconto ou garantia.
 

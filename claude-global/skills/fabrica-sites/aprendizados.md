@@ -1,4 +1,4 @@
-# Aprendizados da site-hibrido-ia
+# Aprendizados da fabrica-sites
 
 Ler na fase que o item cita (imagem, header, hover, checkout). Acrescentar 1 a 3 linhas por projeto; resumir quando passar de 150 linhas.
 

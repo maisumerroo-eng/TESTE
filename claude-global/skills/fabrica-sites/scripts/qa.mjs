@@ -65,7 +65,13 @@ for (const vp of VIEWPORTS) {
       // traço sozinho na linha = placeholder de dado vazio (ok); no meio de frase = travessão proibido
       if (r.texto.split('\n').some((l) => l.includes('—') && l.trim() !== '—')) falhas.push(`${p}: travessão (—) no texto visível`);
       const low = r.texto.toLowerCase();
-      const achou = CLICHES.filter((c) => low.includes(c));
+      // palavra inteira (com acento); "*" no fim = radical. Evita "elevar" casar "elevador".
+      const esc = (t) => t.replace(/[.?+^$()[\]{}|\\]/g, '\\$&');
+      const achou = CLICHES.filter((c) => {
+        const radical = c.endsWith('*');
+        const corpo = esc(radical ? c.slice(0, -1) : c).replace(/\*/g, '\\p{L}*');
+        return new RegExp(`(?<!\\p{L})${corpo}${radical ? '' : '(?!\\p{L})'}`, 'u').test(low);
+      });
       if (achou.length) falhas.push(`${p}: clichê: ${achou.join(', ')}`);
     }
     await page.screenshot({ path: `docs/shots/${p.replace(/\W+/g, '-')}-${vp.w}.png`, fullPage: false });

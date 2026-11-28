@@ -29,7 +29,7 @@
 | Assunto | Skill |
 |---|---|
 | código, bug, git, deploy, terminal | `regras-codigo` |
-| site, loja, landing, UI, CSS | `operacao-site` (entrada) + `regras-sites`; `site-de-10k` só se pedirem cinematográfico/vídeo hero |
+| site, loja, landing, UI, CSS, print para HTML | `fabrica-sites` (porta única; modos Híbrido, Higgsfield, Image to HTML) |
 | imagem, vídeo, áudio, 3D, IA generativa | `regras-midia` |
 | texto, copy, post, e-mail, anúncio, roteiro | `regras-texto` |
 | pesquisa, comparação, "qual o melhor", notícias | `regras-pesquisa` |
@@ -37,6 +37,6 @@
 | criar skill, agente, automação, agendamento | `regras-automacao` + `evolucao-ia` |
 
 ## Ferramentas por assunto (não carregar à toa)
-- Sites HTML puro: skills frontend-design, site-sem-cara-de-ia, web-design-guidelines; teste com `qa.mjs`.
+- Sites: `fabrica-sites` governa; frontend-design, impeccable e web-design-guidelines só como consulta pontual.
 - React: shadcn MCP e 21st.dev MCP. Polimento e animação: skills do Emil, impeccable.
 - Depurar no navegador: chrome-devtools MCP. Imagem: Lovable, Figma, Higgsfield (se autorizado). Blender: só no PC do usuário.

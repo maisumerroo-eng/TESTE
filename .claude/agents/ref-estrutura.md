@@ -1,6 +1,6 @@
 ---
 name: ref-estrutura
-description: Lê um site de referência e grava só a ESTRUTURA (seções, ordem, anatomia de card, menus, rodapé) em docs/ref.md. Use na fase F1 da operacao-site.
+description: Lê um site de referência e grava só a ESTRUTURA (seções, ordem, anatomia de card, menus, rodapé) em docs/ref.md. Use na fase F3 da fabrica-sites.
 tools: WebFetch, Write
 model: haiku
 ---

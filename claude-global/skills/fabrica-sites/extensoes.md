@@ -9,7 +9,7 @@ Pesquisado em nov/2026. Contagens de estrelas variam entre fontes; confira o rep
 | Figma (conector) | `generate_image` de reserva (F1) |
 | Vercel (conector + `api.vercel.com`) | deploy (F5) |
 | Playwright + Chromium pré-instalados | `scripts/qa.mjs` (F3) |
-| Skills `frontend-design`, `impeccable`, `site-sem-cara-de-ia`, `site-de-10k`, `web-design-guidelines` | qualidade visual e de texto |
+| Skills `frontend-design`, `impeccable`, `web-design-guidelines`, `emil-design-eng` (consulta pontual; o fluxo é a fabrica-sites) | qualidade visual e de texto |
 | shadcn MCP, 21st.dev Magic MCP | componentes, se o projeto for React |
 | Higgsfield | imagem/vídeo, **precisa autorizar** em claude.ai › conectores |
 

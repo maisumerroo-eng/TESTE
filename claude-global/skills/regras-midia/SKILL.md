@@ -9,7 +9,7 @@ description: Regras para gerar imagem, vídeo, áudio, voz e 3D com IA (Lovable,
 1. Geração gasta crédito: confirmar antes de lote grande ou vídeo longo. Estimar custo quando a ferramenta tiver estimativa.
 2. Nunca repetir chamada de geração para "tentar de novo" sem decidir: cada chamada cobra.
 3. Testar o prompt com 1 imagem antes de gerar 20.
-4. Rodízio de workspaces do Lovable: ver `site-hibrido-ia` passo 3.
+4. Rodízio de workspaces do Lovable: ver `fabrica-sites/modos/hibrido-lovable.md` §3.
 5. Higgsfield precisa estar autorizado nos conectores do claude.ai. Sem autorização: Lovable ou Figma.
 
 ## Prompt de imagem
