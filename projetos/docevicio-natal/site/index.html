@@ -303,9 +303,14 @@ a{color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero__grid{grid-template-columns:1fr}
-  .hero__art{height:min(70vh,560px);min-height:420px;margin-right:calc((100vw - min(1200px,92vw)) / -2);margin-left:calc((100vw - min(1200px,92vw)) / -2)}
-  .hero__painel{top:auto;height:min(70vh,560px);width:auto;left:30%}
-  .hero__doce{left:4%}
+  /* celular/tablet: a caneca abre a página (mesmo "boom" do desktop), texto logo abaixo */
+  .hero{--arte-h:min(66vh,600px);padding-top:0}
+  .hero__grid{gap:.4rem}
+  .hero__art{order:-1;height:var(--arte-h);min-height:400px;margin-right:calc((100vw - min(1200px,92vw)) / -2);margin-left:calc((100vw - min(1200px,92vw)) / -2)}
+  .hero__art.rise{animation-delay:0s}
+  .hero__art .mug3d{height:94%}
+  .hero__painel{top:0;bottom:auto;height:max(var(--arte-h),400px);width:auto;left:38%}
+  .hero__doce{left:4%;top:2%}
   .grid--3{grid-template-columns:repeat(2,1fr)}
   .info{grid-template-columns:repeat(2,1fr)}
   .feature,.listblock,.listblock--flip{grid-template-columns:1fr}
@@ -326,7 +331,11 @@ a{color:inherit}
   .sec-head p{text-align:left}
   .mosaic{grid-template-columns:1fr;grid-template-rows:320px 220px 220px}
   .mosaic figure:first-child{grid-row:auto}
-  .hero__art{height:min(62vh,460px);min-height:360px}
+  .hero{--arte-h:min(56vh,470px)}
+  .hero__art .mug3d{height:auto;width:min(100%,96vw)}
+  .hero__art{min-height:380px}
+  .hero__painel{height:max(var(--arte-h),380px)}
+  .hero__doce{font-size:9.5rem}
   .rows li{grid-template-columns:1fr auto}
   .rows li .price{grid-column:1/2;justify-content:flex-start}
   .rows li .order{grid-column:2;grid-row:1/3}
