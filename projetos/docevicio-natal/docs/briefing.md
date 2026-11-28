@@ -25,6 +25,8 @@
 
 ## Dados reais (do site atual; nunca inventar)
 - WhatsApp: 5561984475407 · Endereço: Quadra 56, lote 21, Centro · Encomendas até 23/12 · Instagram @docevicio___
-- CNPJ, cidade, horário: PENDENTE
+- Cidade: Goiânia · Horário: 8h às 20h (dias não informados) · CNPJ: não há (usuário, 2026-11-28)
+- TEMPORÁRIO, inventado a pedido do usuário até a cliente confirmar: porções (cerca de 120 g por pessoa: taça 10, colomba 14, sobremesas de 2,2 kg 18, pudim médio 8, bolo 8 por kg) e conservação (geladeira, consumir em até 3 dias). No código: campo `sv` e card com `data-temp`.
+- Atenção: o WhatsApp é DDD 61 (DF) e a cidade é Goiânia (DDD 62). Conferir com a cliente.
 
 **Aprovado pelo usuário**: sim (2026-11-28): caneca de chocolate quente com logo; vai comprar créditos Higgsfield; preview no chat + guardar no repo

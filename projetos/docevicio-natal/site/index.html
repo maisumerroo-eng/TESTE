@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="941">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Cardápio de Natal da Doce Vício por Juniane Cordeiro: taças, colombas, sobremesas, rabanadas, bolos e presentes artesanais. Encomendas até 23/12.">
+<meta name="description" content="Cardápio de Natal da Doce Vício, em Goiânia, por Juniane Cordeiro: taças, colombas, sobremesas, rabanadas, bolos e presentes artesanais. Encomendas até 23/12.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,100&family=Hanken+Grotesk:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -243,7 +243,7 @@ a{color:inherit}
 .mosaic figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(21,48,31,.7);backdrop-filter:blur(6px);padding:.45rem .85rem;border-radius:99px;font-size:.8rem;letter-spacing:.06em}
 
 /* ---------- info ---------- */
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
 .info__card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;position:relative}
 .info__card .ico{width:46px;height:46px;border-radius:14px;background:rgba(143,168,119,.22);display:grid;place-items:center;color:var(--pine);margin-bottom:1rem}
 .info__card .ico svg{width:22px;height:22px}
@@ -326,7 +326,7 @@ a{color:inherit}
 
 <div class="ribbon" aria-label="Promoção">
   <div class="ribbon__track">
-    <span class="promo">10% OFF só hoje · 24/11</span><span>Encomendas até 23/12</span><span>Feito com carinho por Juniane Cordeiro</span><span>Retirada na loja · Quadra 56, lote 21, Centro</span>
+    <span class="promo">10% OFF só hoje · 24/11</span><span>Encomendas até 23/12</span><span>Feito com carinho por Juniane Cordeiro</span><span>Retirada na loja · Centro, Goiânia · 8h às 20h</span>
     <span class="promo">10% OFF só hoje · 24/11</span><span>Encomendas até 23/12</span><span>Feito com carinho por Juniane Cordeiro</span><span>Retirada na loja · Quadra 56, lote 21, Centro</span>
   </div>
 </div>
@@ -354,7 +354,7 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           <a class="btn btn--ghost" data-wa="Olá! Quero encomendar doces do cardápio de Natal com os 10% de desconto de hoje." href="#">Pedir pelo WhatsApp</a>
         </div>
-        <p class="hero__trust rise d4">Pedido confirmado com <b>sinal de 50%</b> · retirada na loja até <b>23/12</b></p>
+        <p class="hero__trust rise d4">Pedido confirmado com <b>sinal de 50%</b> · retirada na loja em Goiânia até <b>23/12</b>, das 8h às 20h</p>
         <div class="hero__note rise d5">
           <div class="promo"><b>-10%</b>só hoje, 24/11</div>
           <div><b>23/12</b>último dia de pedidos</div>
@@ -412,7 +412,7 @@ a{color:inherit}
       <div class="listblock reveal">
         <div class="listblock__img"><img src="img/taca-uva.jpg" alt="Taça bombom de uva" loading="lazy"></div>
         <div class="listblock__body">
-          <h3>Mais sabores de taça</h3><span class="meta">Peso: aproximadamente 1,200 kg</span>
+          <h3>Mais sabores de taça</h3><span class="meta">Peso: aproximadamente 1,200 kg · cerca de 10 pessoas</span>
           <ul class="rows" data-render="tacas2"></ul>
         </div>
       </div>
@@ -427,7 +427,7 @@ a{color:inherit}
       <div class="listblock listblock--flip reveal">
         <div class="listblock__img"><img src="img/colomba.jpg" alt="Colomba com morangos e raspas de chocolate" loading="lazy"></div>
         <div class="listblock__body">
-          <h3>Escolha o sabor</h3><span class="meta">Peso: aproximadamente 1,700 kg</span>
+          <h3>Escolha o sabor</h3><span class="meta">Peso: aproximadamente 1,700 kg · cerca de 14 pessoas</span>
           <ul class="rows" data-render="colomba"></ul>
         </div>
       </div>
@@ -524,7 +524,13 @@ a{color:inherit}
         <div class="info__card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <h3>Retirada na loja</h3>
-          <p>Quadra 56, lote 21, Centro.</p>
+          <p>Quadra 56, lote 21, Centro, Goiânia.<br><b>Das 8h às 20h.</b></p>
+        </div>
+        <!-- TEMPORÁRIO: conservação estimada; confirmar com a cliente -->
+        <div class="info__card" data-temp>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/></svg></div>
+          <h3>Conservação</h3>
+          <p>Sobremesas na geladeira, <b>consumir em até 3 dias</b>. Panetones e biscoitos fora da geladeira.</p>
         </div>
       </div>
     </section>
@@ -572,12 +578,13 @@ if(!PROMO){
   document.querySelectorAll("[data-wa]").forEach(a=>{ if(a.dataset.wa!=="Olá!") a.dataset.wa="Olá! Vi o cardápio de Natal e quero fazer uma encomenda."; });
 }
 
-/* ===== Cardápio (preços originais do PDF; o desconto é calculado) ===== */
+/* ===== Cardápio (preços originais do PDF; o desconto é calculado) =====
+   sv = porção. TEMPORÁRIO: estimada pelo peso (cerca de 120 g por pessoa); confirmar com a cliente. */
 const MENU = {
   tacas: [
-    {n:"Super Brownie", d:"Camadas de Nutella, morangos fresquinhos, mousse cremoso de Ninho e pedaços de brownie.", m:"Em média 1,200 kg", p:130, img:"taca-super-brownie.jpg", b:"Mais pedida"},
-    {n:"Red Velvet", d:"Camadas de bolo Red Velvet macio e fofinho, intercaladas com um delicioso creme branco aveludado.", m:"Em média 1,200 kg", p:130, img:"taca-red-velvet.jpg"},
-    {n:"Brownie com Maracujá", d:"Brownie macio e intenso com mousse de maracujá suave e refrescante. O doce e o azedinho na medida.", m:"Em média 1,200 kg", p:130, img:"taca-brownie-maracuja.jpg"}
+    {n:"Super Brownie", d:"Camadas de Nutella, morangos fresquinhos, mousse cremoso de Ninho e pedaços de brownie.", m:"Em média 1,200 kg", sv:"cerca de 10 pessoas", p:130, img:"taca-super-brownie.jpg", b:"Mais pedida"},
+    {n:"Red Velvet", d:"Camadas de bolo Red Velvet macio e fofinho, intercaladas com um delicioso creme branco aveludado.", m:"Em média 1,200 kg", sv:"cerca de 10 pessoas", p:130, img:"taca-red-velvet.jpg"},
+    {n:"Brownie com Maracujá", d:"Brownie macio e intenso com mousse de maracujá suave e refrescante. O doce e o azedinho na medida.", m:"Em média 1,200 kg", sv:"cerca de 10 pessoas", p:130, img:"taca-brownie-maracuja.jpg"}
   ],
   tacas2: [
     {n:"Delícia de Abacaxi", k:"Taça", p:115},
@@ -597,11 +604,11 @@ const MENU = {
     {n:"Taça Sagu ao vinho", s:"aprox. 1,200 kg", p:105}
   ],
   sobremesas: [
-    {n:"Cheesecake com frutas vermelhas ou goiabada", d:"Cheesecake cremoso com base crocante e uma calda irresistível de morangos ou goiabada.", m:"Em média 2,200 kg", p:185, img:"cheesecake.jpg"},
-    {n:"Pudim Tradicional", d:"Pudim clássico, de textura suave e cremosa, coberto por calda de caramelo dourada.", m:"Pudim médio", p:75, img:"pudim.jpg"},
-    {n:"Pudim com Nutella", d:"Textura suave e cremosa, coberto por Nutella, que deixa o pudim ainda mais saboroso.", m:"Pudim médio", p:95, img:"pudim-nutella.jpg"},
-    {n:"Tiramisù", d:"Um clássico italiano com uma combinação perfeita de sabores e texturas.", m:"Em média 2,200 kg", p:170, img:"tiramisu.jpg"},
-    {n:"Banoffee", d:"Base crocante, doce de leite cremoso, bananas frescas, chantininho, canela e doce de leite crocante.", m:"Em média 2,200 kg", p:160, img:"banoffee.jpg"}
+    {n:"Cheesecake com frutas vermelhas ou goiabada", d:"Cheesecake cremoso com base crocante e uma calda irresistível de morangos ou goiabada.", m:"Em média 2,200 kg", sv:"cerca de 18 pessoas", p:185, img:"cheesecake.jpg"},
+    {n:"Pudim Tradicional", d:"Pudim clássico, de textura suave e cremosa, coberto por calda de caramelo dourada.", m:"Pudim médio", sv:"cerca de 8 pessoas", p:75, img:"pudim.jpg"},
+    {n:"Pudim com Nutella", d:"Textura suave e cremosa, coberto por Nutella, que deixa o pudim ainda mais saboroso.", m:"Pudim médio", sv:"cerca de 8 pessoas", p:95, img:"pudim-nutella.jpg"},
+    {n:"Tiramisù", d:"Um clássico italiano com uma combinação perfeita de sabores e texturas.", m:"Em média 2,200 kg", sv:"cerca de 18 pessoas", p:170, img:"tiramisu.jpg"},
+    {n:"Banoffee", d:"Base crocante, doce de leite cremoso, bananas frescas, chantininho, canela e doce de leite crocante.", m:"Em média 2,200 kg", sv:"cerca de 18 pessoas", p:160, img:"banoffee.jpg"}
   ],
   rabanadas: [
     {n:"Tradicional", d:"Açúcar com canela ou Ninho.", m:"Rabanada · por kg", p:85, u:"/kg", img:"rabanada-trad.jpg"},
@@ -609,8 +616,8 @@ const MENU = {
     {n:"Recheada de Nutella", d:"Recheio generoso de Nutella para quem ama chocolate.", m:"Rabanada · por kg", p:105, u:"/kg", img:"rabanada-nutella.jpg"}
   ],
   bolos: [
-    {n:"Bolo Decorado", d:"Massa chocolate ou baunilha. Sugestões: Ninho trufado com Nutella · Ninho trufado com Morango · Creme de Nozes + Ninho trufado com Morango · Delícia de Abacaxi + Côco · Mousse de Maracujá + Côco.", m:"Por kg", p:85, u:"/kg", img:"bolo-decorado.jpg"},
-    {n:"Red Velvet", d:"Camadas de massa aveludada. Recheios: Cream Cheese com frutas vermelhas · Ninho trufado com morango.", m:"Por kg", p:105, u:"/kg", img:"bolo-redvelvet.jpg"}
+    {n:"Bolo Decorado", d:"Massa chocolate ou baunilha. Sugestões: Ninho trufado com Nutella · Ninho trufado com Morango · Creme de Nozes + Ninho trufado com Morango · Delícia de Abacaxi + Côco · Mousse de Maracujá + Côco.", m:"Por kg", sv:"1 kg serve cerca de 8 pessoas", p:85, u:"/kg", img:"bolo-decorado.jpg"},
+    {n:"Red Velvet", d:"Camadas de massa aveludada. Recheios: Cream Cheese com frutas vermelhas · Ninho trufado com morango.", m:"Por kg", sv:"1 kg serve cerca de 8 pessoas", p:105, u:"/kg", img:"bolo-redvelvet.jpg"}
   ],
   presentes: [
     {n:"Panetones", d:"Ingredientes selecionados, massa macia e recheios irresistíveis. Perfeitos para presentear ou compartilhar.", m:"Artesanal", img:"panetone.jpg", variants:[{n:"Chocotone",p:50},{n:"Frutas",p:45}]},
@@ -636,7 +643,7 @@ function card(it){
   return `<article class="card reveal">
     <div class="card__img"><img src="img/${it.img}" alt="${esc(it.n)}" loading="lazy">${it.b?`<span class="card__badge">${it.b}</span>`:""}</div>
     <div class="card__body">
-      <span class="meta">${it.m}</span>
+      <span class="meta">${it.m}${it.sv?` · ${it.sv}`:""}</span>
       <h3>${it.n}</h3>
       <p>${it.d}</p>
       ${it.f?`<div class="flavors">${it.f.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
