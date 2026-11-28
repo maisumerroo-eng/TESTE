@@ -61,13 +61,14 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 - Sempre transcrever o vídeo final (faster-whisper medium) e conferir que nenhuma palavra foi cortada antes de entregar.
 - Script: `ferramentas/compro_nao_compro.py`.
 
-# Capa do reel (SEMPRE)
+# Capa do reel (SEMPRE, em TODO vídeo novo, sem ela precisar pedir)
 - Todo reel novo começa com uma CAPA em 6 quadros (~0,2s): quase não aparece no vídeo, mas vira a capa do reel no Instagram.
 - Exportar SEM B-frames (`-bf 0`), 1º quadro keyframe e pts/dts começando em 0: com B-frames o arquivo começa com dts negativo e WhatsApp/celular pulam os primeiros quadros (a capa some). Embutir a capa também como miniatura (attached_pic) e entregar a capa em PNG junto.
 - Capa clara e chamativa (nunca escura): título curto de gancho + elemento visual + CTA do reel (ex.: "Comenta IA") + logo. Texto dentro da área central 4:5 (y 240–1680) pra não cortar no grid.
 - Logo depois da capa o vídeo já começa com conteúdo na tela: nada de quadro escuro ou fade a partir do preto.
-- Ferramentas: `ferramentas/fator/capa/cover.html` + `make_covers.js` (gera a capa) e `add_cover.sh capa.png in.mp4 out.mp4` (põe a capa nos 2 primeiros quadros e atrasa o áudio junto).
+- Ferramentas: `ferramentas/fator/capa/cover.html` + `make_covers.js` (gera a capa) e `add_cover.sh capa.png in.mp4 out.mp4` (põe a capa nos 6 primeiros quadros, sem B-frames, com miniatura embutida, e atrasa o áudio junto).
 - Aplicar só nos vídeos novos, sem mexer nos já entregues, a não ser que ela peça.
+- Checklist de entrega de todo reel: capa (6 quadros + PNG) → sem início escuro → legenda pronta (longa + curta).
 
 # Legenda do post (SEMPRE)
 - Toda entrega de reel/post vem com a legenda pronta pra colar (texto do post do Instagram): gancho na 1ª linha, explicação curta, CTA igual ao do vídeo (mesma palavra do comentário) e 3–6 hashtags.
