@@ -62,7 +62,8 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 - Script: `ferramentas/compro_nao_compro.py`.
 
 # Capa do reel (SEMPRE)
-- Todo reel novo começa com uma CAPA em 2 quadros (~0,07s): quase não aparece no vídeo, mas vira a capa do reel no Instagram.
+- Todo reel novo começa com uma CAPA em 6 quadros (~0,2s): quase não aparece no vídeo, mas vira a capa do reel no Instagram.
+- Exportar SEM B-frames (`-bf 0`), 1º quadro keyframe e pts/dts começando em 0: com B-frames o arquivo começa com dts negativo e WhatsApp/celular pulam os primeiros quadros (a capa some). Embutir a capa também como miniatura (attached_pic) e entregar a capa em PNG junto.
 - Capa clara e chamativa (nunca escura): título curto de gancho + elemento visual + CTA do reel (ex.: "Comenta IA") + logo. Texto dentro da área central 4:5 (y 240–1680) pra não cortar no grid.
 - Logo depois da capa o vídeo já começa com conteúdo na tela: nada de quadro escuro ou fade a partir do preto.
 - Ferramentas: `ferramentas/fator/capa/cover.html` + `make_covers.js` (gera a capa) e `add_cover.sh capa.png in.mp4 out.mp4` (põe a capa nos 2 primeiros quadros e atrasa o áudio junto).
