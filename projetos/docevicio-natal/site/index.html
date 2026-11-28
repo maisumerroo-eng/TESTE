@@ -30,6 +30,10 @@
   --berry-deep:#7d1f22;
   --gold:#c49a4a;
   --gold-soft:#e6cf9a;
+  /* paleta 60-30-10: creme 60% (fundo) · pinheiro 30% (estrutura, título, painel) · vermelho 10% (só a ação principal).
+     cacau e caramelo vêm da caneca/logo e ligam o texto ao produto; dourado é só detalhe. */
+  --cocoa:#5e3d27;
+  --caramel:#b8824f;
   --muted:#5f6f63;
   --line:rgba(29,58,44,.18);
   --radius:22px;
@@ -57,7 +61,7 @@ a{color:inherit}
 .wrap{width:min(1200px,92vw);margin-inline:auto}
 
 /* ---------- ribbon marquee ---------- */
-.ribbon{background:var(--berry);color:#fff6e8;overflow:hidden;white-space:nowrap;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;border-bottom:2px solid var(--gold)}
+.ribbon{background:var(--pine-deep);color:var(--gold-soft);overflow:hidden;white-space:nowrap;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;border-bottom:2px solid var(--gold)}
 .ribbon__track{display:inline-flex;gap:2.5rem;padding:.7rem 0;animation:slide 32s linear infinite}
 .ribbon__track span{display:inline-flex;align-items:center;gap:2.5rem}
 .ribbon__track span::after{content:"✦";color:var(--gold-soft)}
@@ -99,15 +103,45 @@ a{color:inherit}
   display:grid;place-items:center}
 .hero__art::before{content:"";position:absolute;inset:6% 4% 2% 8%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(196,154,74,.22),rgba(196,154,74,.08) 55%,transparent 72%)}
-.mug3d{position:relative;height:96%;aspect-ratio:1104/1400;max-width:100%;touch-action:pan-y}
+.mug3d{position:relative;height:88%;aspect-ratio:1104/1190;max-width:100%;touch-action:pan-y}
 .mug3d img,.mug3d canvas{position:absolute;inset:0;width:100%;height:100%}
 .mug3d img{object-fit:contain;filter:drop-shadow(0 34px 34px rgba(21,48,31,.20))}
 .mug3d canvas.gl{opacity:0;transition:opacity .6s;filter:drop-shadow(0 34px 34px rgba(21,48,31,.20))}
 .mug3d.gl-on canvas.gl{opacity:1}
 .mug3d.gl-on img{opacity:0}
-.mug3d canvas.vapor{pointer-events:none}
+.mug3d canvas.vapor{pointer-events:none;top:-24%;height:124%}
 .mug3d__sombra{position:absolute;left:14%;right:22%;bottom:1.5%;height:5%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(60,40,20,.28),transparent);filter:blur(4px);z-index:-1}
+/* ---------- hero B (board do Higgsfield): título empilhado, selo de lacre, painel + "doce" em camadas ---------- */
+.hero .hero__titulo{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,6.4vw,6rem);line-height:.9;letter-spacing:-.035em;
+  color:var(--pine);margin:1.1rem 0 0;font-variation-settings:"SOFT" 100,"opsz" 144;text-wrap:balance}
+.hero .hero__titulo em{font-style:normal;color:var(--pine-deep)}
+.hero .hero__lead{color:var(--cocoa);max-width:27rem;font-size:1.15rem;margin:1.4rem 0 2rem}
+.hero__acoes{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+.selo{--g:#c4443f;position:relative;width:132px;aspect-ratio:1;display:grid;place-items:center;text-align:center;text-decoration:none;
+  color:#fff1dc;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.02;letter-spacing:-.01em;
+  border-radius:47% 53% 49% 51%/52% 46% 54% 48%;
+  background:radial-gradient(circle at 34% 28%,#d9564f,var(--berry) 46%,var(--berry-deep) 100%);
+  box-shadow:inset 0 0 0 7px rgba(125,31,34,.55),inset 0 0 0 9px rgba(255,214,190,.18),0 14px 22px -10px rgba(125,31,34,.55),0 3px 0 var(--berry-deep);
+  transform:rotate(-6deg);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.selo::before{content:"";position:absolute;inset:-5px;border-radius:inherit;background:inherit;filter:blur(.5px);z-index:-1;
+  clip-path:polygon(50% 0,58% 4%,67% 2%,74% 8%,83% 9%,87% 17%,95% 22%,94% 31%,100% 39%,96% 48%,100% 57%,94% 65%,96% 74%,88% 80%,85% 89%,76% 91%,69% 98%,60% 95%,50% 100%,41% 95%,32% 99%,25% 91%,16% 90%,13% 81%,5% 76%,6% 66%,0 58%,4% 49%,0 40%,6% 32%,5% 23%,13% 18%,16% 9%,25% 8%,32% 2%,41% 5%)}
+.selo:hover{transform:rotate(-2deg) scale(1.04)}
+.selo:active{transform:rotate(-2deg) scale(.95);box-shadow:inset 0 0 0 7px rgba(125,31,34,.7),0 4px 8px -4px rgba(125,31,34,.6)}
+.link-wa{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--caramel);text-decoration:none;
+  background:linear-gradient(var(--caramel),var(--caramel)) 0 100%/100% 1.5px no-repeat;padding-bottom:.25rem;transition:gap .25s,color .25s}
+.link-wa:hover{gap:.75rem;color:var(--cocoa)}
+.link-wa svg{width:18px;height:18px}
+.hero__art{--tx:0;--ty:0}
+.hero{overflow:hidden}
+.hero > .wrap{position:relative;z-index:1}
+.hero__painel{position:absolute;top:0;bottom:0;right:0;width:33vw;background:var(--pine);
+  box-shadow:inset 6px 0 0 -2px var(--gold),inset -6px 0 0 -2px var(--gold)}
+.hero__painel::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(230,207,154,.14),transparent 60%)}
+.hero__doce{position:absolute;left:-2%;top:-4%;font-family:var(--script);font-size:clamp(11rem,22vw,21rem);line-height:.8;color:var(--gold-soft);
+  opacity:.92;pointer-events:none;user-select:none;white-space:nowrap;
+  transform:translate(calc(var(--tx) * -14px),calc(var(--ty) * -10px));will-change:transform}
+.hero__art .mug3d{z-index:1}
 .hero__trust{margin-top:1rem;font-size:.86rem;color:var(--muted)}
 .hero__trust b{color:var(--ink);font-weight:600}
 
@@ -269,7 +303,9 @@ a{color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero__grid{grid-template-columns:1fr}
-  .hero__art{height:min(70vh,560px);min-height:420px;margin-right:0}
+  .hero__art{height:min(70vh,560px);min-height:420px;margin-right:calc((100vw - min(1200px,92vw)) / -2);margin-left:calc((100vw - min(1200px,92vw)) / -2)}
+  .hero__painel{top:auto;height:min(70vh,560px);width:auto;left:30%}
+  .hero__doce{left:4%}
   .grid--3{grid-template-columns:repeat(2,1fr)}
   .info{grid-template-columns:repeat(2,1fr)}
   .feature,.listblock,.listblock--flip{grid-template-columns:1fr}
@@ -327,30 +363,27 @@ a{color:inherit}
 <main id="topo">
   <!-- HERO -->
   <section class="hero">
+    <div class="hero__painel" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div>
-        <span class="eyebrow rise d1">Doce Vício · por Juniane Cordeiro</span>
-        <h1 class="rise d2">Cardápio de <span class="natal">Natal</span></h1>
-        <p class="hero__lead rise d3">Taças, colombas, rabanadas, bolos e mimos para presentear. Tudo artesanal, do jeitinho da nossa mesa. <span class="promo">E <strong>só hoje, 24/11, todo o cardápio está com 10% de desconto</strong>. Aproveite!</span></p>
-        <div class="hero__cta rise d4">
-          <a class="btn btn--pine" href="#tacas">Ver o cardápio
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-          <a class="btn btn--ghost" data-wa="Olá! Quero encomendar doces do cardápio de Natal com os 10% de desconto de hoje." href="#">Pedir pelo WhatsApp</a>
+        <span class="eyebrow rise d1">Encomendas de Natal · até 23/12</span>
+        <h1 class="hero__titulo rise d2">Toda ceia termina <em>em doce.</em></h1>
+        <p class="hero__lead rise d3">Taças, colombas, rabanadas e bolos feitos à mão em Goiânia por Juniane Cordeiro.</p>
+        <div class="hero__acoes rise d4">
+          <a class="selo" href="#tacas"><span>Montar<br>meu<br>pedido</span></a>
+          <a class="link-wa" data-wa="Olá! Vi o cardápio de Natal e quero fazer uma encomenda." href="#">Chamar no WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <p class="hero__trust rise d4">Pedido confirmado com <b>sinal de 50%</b> · retirada na loja em Goiânia até <b>23/12</b>, das 8h às 20h</p>
-        <div class="hero__note rise d5">
-          <div class="promo"><b>-10%</b>só hoje, 24/11</div>
-          <div><b>23/12</b>último dia de pedidos</div>
-          <div><b data-total>26</b>doces no cardápio</div>
-        </div>
+        <p class="hero__trust rise d5">Sinal de 50% confirma · retirada em Goiânia, 8h às 20h · <b data-total>26</b> doces</p>
       </div>
 
       <!-- Caneca Doce Vício em "foto 3D": cor + profundidade (img/caneca-3d*.webp) num shader WebGL.
            Mexe com o mouse, com o giro do celular e, parada, balança de leve. Sem WebGL: fica a foto. -->
       <div class="hero__art rise d3">
+        <div class="hero__doce" aria-hidden="true">doce</div>
         <div class="mug3d" data-mug3d>
           <span class="mug3d__sombra" aria-hidden="true"></span>
-          <img src="img/caneca-3d.webp" alt="Caneca Doce Vício com chocolate quente, chantilly, cacau e canela" width="1104" height="1400" fetchpriority="high">
+          <img src="img/caneca-3d.webp" alt="Caneca Doce Vício com chocolate quente, chantilly, cacau e canela" width="1104" height="1190" fetchpriority="high">
           <canvas class="gl" aria-hidden="true"></canvas>
           <canvas class="vapor" aria-hidden="true"></canvas>
         </div>
@@ -709,10 +742,11 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
   const fios = Array.from({ length: 18 }, (_, i) => ({ t: i / 18 }));
   const desenhaVapor = (agora, tilt) => {
     const w = vap.width, h = vap.height; vx.clearRect(0, 0, w, h);
-    const bocaX = w * .40, bocaY = h * .27, larg = w * .30;
+    // canvas do vapor começa 24% acima da caneca: boca (21,3% da caneca) = (24 + 21,3) / 124 da altura
+    const bocaX = w * .40, bocaY = h * .365, larg = w * .30;
     for (const f of fios) {
       const t = (f.t + agora / 9000) % 1;            // 9 s por ciclo: bem lento
-      const y = bocaY - t * h * .26;
+      const y = bocaY - t * h * .30;
       const x = bocaX + Math.sin(t * 6 + f.t * 12) * larg * .18 * t + (f.t - .5) * larg * .5 - tilt.x * w * .02 * t;
       const r = w * (.025 + t * .06);
       const a = Math.sin(t * Math.PI) * .2;
@@ -723,7 +757,7 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
   };
 
   // ---- entrada: mouse/dedo no hero, giroscópio, balanço parado ----
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero"), arte = box.closest(".hero__art");
   let alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 }, ultimoToque = -1e9;
   hero.addEventListener("pointermove", e => {
     const r = box.getBoundingClientRect();
@@ -740,7 +774,8 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
 
   const ajusta = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2), r = box.getBoundingClientRect();
-    for (const c of [cv, vap]) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    const rv = vap.getBoundingClientRect(); vap.width = Math.round(rv.width * dpr); vap.height = Math.round(rv.height * dpr);
     gl.viewport(0, 0, cv.width, cv.height);
   };
   new ResizeObserver(ajusta).observe(box);
@@ -757,6 +792,7 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{
     gl.uniform2f(uTilt, atual.x, -atual.y); gl.uniform1f(uForca, .055);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     desenhaVapor(agora, atual);
+    arte.style.setProperty("--tx", atual.x.toFixed(3)); arte.style.setProperty("--ty", atual.y.toFixed(3));
     requestAnimationFrame(loop);
   }
 
