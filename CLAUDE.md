@@ -2,6 +2,8 @@
 
 Repo de trabalho do usuário (público). Ler isto antes de mexer.
 
+Se `~/.claude/skills/fabrica-sites` não existir, a config deste repo não foi instalada nesta sessão: pergunte ao usuário se pode rodar `sh CLAUDE/instalar.sh` (copia `CLAUDE/` para `~/.claude`).
+
 | Pasta | O que é | Regra |
 |---|---|---|
 | `projetos/<slug>/` | um projeto por pasta (sites, apps, estudos) | trabalhar só dentro da pasta do projeto; `docs/` com briefing, negocio, ref, copy, qa |

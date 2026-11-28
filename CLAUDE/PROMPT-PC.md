@@ -46,11 +46,13 @@ Teto de créditos: 80.
 ## 3. Na nuvem (claude.ai/code), uma vez
 
 ```
-Proponha de novo a atualização do setup do ambiente Default que instala só as 7 skills do Emil
-(sem token-optimizer e megacave), como está em CLAUDE/AUDITORIA-SKILLS.md. Eu vou aprovar.
+Proponha a atualização do setup do ambiente Default que lê a config da pasta CLAUDE/ do repo TESTE
+(checkout da sessão primeiro, GitHub de reserva), liga ~/.claude/memoria em CLAUDE/memoria e instala
+só as 7 skills do Emil (ver CLAUDE/AUDITORIA-SKILLS.md). Eu vou aprovar.
 ```
+Até aprovar: sessão nova começa com a config antiga; no repo TESTE eu pergunto se rodo `sh CLAUDE/instalar.sh`.
 
 ## 4. No claude.ai (Configurações › Capacidades › Skills), à mão
 - **Apague** `site-de-10k` e `site-sem-cara-de-ia`: foram unidas na `fabrica-sites` (com as referências da 10k dentro).
 - **Não suba** os zips dessas duas que mandei antes: ficaram obsoletos.
-- `memoria-projetos`: suba o zip novo depois de me dizer qual repo privado guarda a memória.
+- `memoria-projetos`: suba o zip novo (fonte em `CLAUDE/claude-ai/memoria-projetos/`); a memória mora em `CLAUDE/memoria/` deste repo.
