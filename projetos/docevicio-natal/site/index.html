@@ -335,6 +335,25 @@ a{color:inherit}
   .today{flex-direction:column;align-items:flex-start;text-align:left}
   .hero__note{gap:1.2rem;flex-wrap:wrap}
 }
+/* ---------- movimento ligado ao scroll (item 4): nativo, roda no compositor; sem suporte = comportamento antigo ---------- */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    /* fotos: recorte que abre + leve zoom saindo (scale/translate individuais não brigam com o hover em transform) */
+    .card__img img,.listblock__img img,.feature__imgs img{
+      animation:revela-foto linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
+    @keyframes revela-foto{from{clip-path:inset(14% 10% 14% 10% round 22px);scale:1.14}to{clip-path:inset(0 round 0);scale:1}}
+    /* preços: sobem girando de leve, como etiqueta pendurada */
+    .card .price .now,.rows .price .now{display:inline-block;transform-origin:0 0;
+      animation:etiqueta linear both;animation-timeline:view();animation-range:entry 30% cover 32%}
+    @keyframes etiqueta{from{opacity:0;translate:0 16px;rotate:-5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+    /* "Direto da nossa mesa": paralaxe suave dentro da moldura */
+    .mosaic img{animation:paralaxe linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes paralaxe{from{translate:0 -6%;scale:1.14}to{translate:0 6%;scale:1.14}}
+    /* palavra em script dos títulos de seção entra deslizando */
+    .sec-head h2 i{animation:desliza linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+    @keyframes desliza{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+  }
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise,.reveal{opacity:1;transform:none}
