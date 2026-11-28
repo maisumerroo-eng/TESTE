@@ -142,6 +142,7 @@ a{color:inherit}
   opacity:.92;pointer-events:none;user-select:none;white-space:nowrap;
   transform:translate(calc(var(--tx) * -14px),calc(var(--ty) * -10px));will-change:transform}
 .hero__art .mug3d{z-index:1}
+.hero__doce--vicio{top:auto;bottom:-8%;left:-17%;font-size:clamp(12rem,24vw,23rem);transform:translate(calc(var(--tx) * 12px),calc(var(--ty) * 8px))}
 .hero__trust{margin-top:1rem;font-size:.86rem;color:var(--muted)}
 .hero__trust b{color:var(--ink);font-weight:600}
 
@@ -302,15 +303,11 @@ a{color:inherit}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
-  .hero__grid{grid-template-columns:1fr}
-  /* celular/tablet: a caneca abre a página (mesmo "boom" do desktop), texto logo abaixo */
-  .hero{--arte-h:min(66vh,600px);padding-top:0}
-  .hero__grid{gap:.4rem}
-  .hero__art{order:-1;height:var(--arte-h);min-height:400px;margin-right:calc((100vw - min(1200px,92vw)) / -2);margin-left:calc((100vw - min(1200px,92vw)) / -2)}
-  .hero__art.rise{animation-delay:0s}
-  .hero__art .mug3d{height:94%}
-  .hero__painel{top:0;bottom:auto;height:max(var(--arte-h),400px);width:auto;left:38%}
-  .hero__doce{left:4%;top:2%}
+  /* tablet: continua lado a lado, como no desktop */
+  .hero__grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .hero__art{height:min(62vh,560px);min-height:440px}
+  .hero__painel{width:40vw}
+  .hero__doce{font-size:clamp(8rem,20vw,12rem)}
   .grid--3{grid-template-columns:repeat(2,1fr)}
   .info{grid-template-columns:repeat(2,1fr)}
   .feature,.listblock,.listblock--flip{grid-template-columns:1fr}
@@ -331,11 +328,23 @@ a{color:inherit}
   .sec-head p{text-align:left}
   .mosaic{grid-template-columns:1fr;grid-template-rows:320px 220px 220px}
   .mosaic figure:first-child{grid-row:auto}
-  .hero{--arte-h:min(56vh,470px)}
-  .hero__art .mug3d{height:auto;width:min(100%,96vw)}
-  .hero__art{min-height:380px}
-  .hero__painel{height:max(var(--arte-h),380px)}
-  .hero__doce{font-size:9.5rem}
+  /* celular: pôster lado a lado. Título e caneca dividem a 1a dobra; ações em largura total */
+  .hero{padding-top:1.2rem}
+  .hero__painel{display:none}
+  .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;
+    grid-template-areas:"eyebrow eyebrow" "titulo arte" "lead arte" "acoes acoes" "trust trust"}
+  .hero__grid > div:first-child{display:contents}
+  .hero .eyebrow{grid-area:eyebrow;font-size:.66rem;letter-spacing:.14em}
+  .hero .hero__titulo{grid-area:titulo;font-size:clamp(2.2rem,10.8vw,3rem);align-self:end;position:relative;z-index:2;margin-top:.8rem}
+  .hero .hero__lead{grid-area:lead;font-size:.94rem;margin:.9rem 0 0;align-self:start;position:relative;z-index:2}
+  .hero__acoes{grid-area:acoes;margin-top:1.3rem;gap:1.2rem}
+  .hero__trust{grid-area:trust}
+  .hero__art{grid-area:arte;height:auto;min-height:300px;align-self:stretch;margin:0 -4vw 0 -6%;
+    background:linear-gradient(90deg,transparent 36%,var(--gold) 36% calc(36% + 3px),var(--pine) calc(36% + 3px))}
+  .hero__art .mug3d{height:auto;width:120%;margin-left:-6%}
+  .hero__doce{font-size:6.4rem;left:-14%;top:-3%}
+  .hero__doce--vicio{top:auto;bottom:-6%;left:-22%}
+  .selo{width:112px;font-size:.92rem}
   .rows li{grid-template-columns:1fr auto}
   .rows li .price{grid-column:1/2;justify-content:flex-start}
   .rows li .order{grid-column:2;grid-row:1/3}
@@ -409,6 +418,7 @@ a{color:inherit}
            Mexe com o mouse, com o giro do celular e, parada, balança de leve. Sem WebGL: fica a foto. -->
       <div class="hero__art rise d3">
         <div class="hero__doce" aria-hidden="true">doce</div>
+        <div class="hero__doce hero__doce--vicio" aria-hidden="true">vício</div>
         <div class="mug3d" data-mug3d>
           <span class="mug3d__sombra" aria-hidden="true"></span>
           <img src="img/caneca-3d.webp" alt="Caneca Doce Vício com chocolate quente, chantilly, cacau e canela" width="1104" height="1190" fetchpriority="high">
