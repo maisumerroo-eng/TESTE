@@ -44,6 +44,7 @@ svg#ov{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
   <g id="ink"></g></svg>
 <div id="fim"><div><div class="chips"><span class="chip">Atenção</span><span class="chip">Desejo</span><span class="chip">Confiança</span><span class="chip ped">Pedido</span></div><p>Doce Vício · Cardápio de Natal</p></div></div>
 <div class="cap" id="cap"><small id="capN"></small><strong id="capT"></strong></div>
+<script src="cues.js"></script>
 <script>
 const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
 const fd=$("#fd"), fc=$("#fc"), desk=$("#desk"), ink=$("#ink"), holes=$("#holes"), dim=$("#dim");
@@ -84,39 +85,43 @@ async function mouse(){mouseOn=true;const t0=performance.now();
     const h=D().querySelector(".hero");h&&h.dispatchEvent(new (W().PointerEvent)("pointermove",{clientX:x,clientY:y,bubbles:true,pointerType:"mouse"}));await sleep(33)}}
 function scrollAnim(win,to,ms){return new Promise(res=>{const from=win.scrollY,t0=performance.now();
   (function f(){const k=Math.min(1,(performance.now()-t0)/ms), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;win.scrollTo(0,from+(to-from)*e);k<1?requestAnimationFrame(f):res()})()})}
-const DUR=window.DUR||[5.53,8.03,5.14,7.93,9.23,8.54,8.66,9.54,6.27,7.27,6.99];
+const DUR=window.DUR, C=window.CUE;
+// cada cena roda com at(ms): espera até ms depois do início da cena (marca da palavra na narração)
+const cena = f => async k => { const t0=performance.now(), at=ms=>sleep((ms??0)-(performance.now()-t0)); return f(at,C[k]||{}) };
 const S=[
- async()=>{W().scrollTo(0,130);cap("Apresentação","Cardápio de Natal · Doce Vício");mouse()},
- async()=>{cap("Estratégia 1","Ponto focal: a caneca");spot([box(".mug3d",0)]);await sleep(500);circ(box(".mug3d",-10));
-   await sleep(4100);spot([box(".mug3d",0),box(".hero__titulo",20)]);const m=box(".mug3d",0),t=box(".hero__titulo",0);arrow({x:m.x+40,y:m.y+m.h*.55},{x:t.x+t.w+10,y:t.y+t.h*.45})},
- async()=>{mouseOn=false;clear();cap("Estratégia 2","Benefício em 6 palavras");zoomTo(".hero__titulo",1.25);await sleep(1150);spot([box(".hero__titulo",16)]);circ(box(".hero__titulo",26),"#e2534c")},
- async()=>{clear();cap("Estratégia 3","Uma cor só para a ação");zoomTo(".selo",1.35);await sleep(1200);spot([box(".selo",6)]);circ(box(".selo",22))},
- async()=>{clear();cap("Estratégia 4","Objeção respondida + prazo real");zoomTo(".hero__trust",1.3);await sleep(1150);spot([box(".hero__trust",10)]);under(box(".hero__trust",6),"#e2534c");
-   await sleep(5300);zoom(.888889,0,0);ink.innerHTML="";scrollAnim(W(),0,900);await sleep(1150);spot([box(".eyebrow",10),box(".ribbon",0)]);circ(box(".eyebrow",18));under(box(".ribbon",-4),"#e2534c")},
- async()=>{clear();cap("Estratégia 5","Vitrine: 3 por fileira");
-   const nav=D().querySelector(".nav").offsetHeight, y=D().getElementById("vitrine").getBoundingClientRect().top+W().scrollY-nav+20; await scrollAnim(W(),y,1500);
-   await sleep(300);spot([box("#vitrineGrade",8)]);circ(box("#vitrineGrade",14),"#e6cf9a");
-   await sleep(4800);ink.innerHTML="";spot([box(".vt",4)]);circ(box(".vt",12));await sleep(900);
-   zoomTo(".vt",1.6);await sleep(700);usa(fc);zoom(.888889,0,0)},
- async()=>{clear();cap("Estratégia 6","Cardápio com busca e categorias");
-   const nav=D().querySelector(".nav").offsetHeight, y=D().getElementById("catLista").getBoundingClientRect().top+W().scrollY-nav-D().getElementById("catBar").offsetHeight-12; await scrollAnim(W(),y,2000);
-   await sleep(350);spot([box(".busca",6)]);circ(box(".busca",10));
-   await sleep(1200);ink.innerHTML="";spot([box(".cats",8)]);circ(box(".cats",12),"#e6cf9a");await sleep(500);D().querySelector('.cats [data-c="sobremesas"]').click();
-   await sleep(1600);ink.innerHTML="";spot([box(".busca",6)]);const inp=D().getElementById("busca");
-   for(const ch of "nutella"){inp.value+=ch;inp.dispatchEvent(new (W().Event)("input",{bubbles:true}));await sleep(90)}
-   await sleep(500);spot([box(".busca",6),box(".prods",8)]);circ(box(".prods",10),"#e6cf9a")},
- async()=>{clear();cap("Estratégia 7","Uma página para cada doce");D().querySelector(".prod").click();
-   await sleep(1700);spot([box(".pp__foto",0)]);circ(box(".pp__foto",-20),"#e6cf9a");
-   await sleep(800);spot([box(".pp__desc",8)]);under(box(".pp__desc",4));
-   await sleep(800);spot([box(".pp__info",8)]);circ(box(".pp__info",12));
-   await sleep(2800);ink.innerHTML="";spot([box(".qtd",6)]);circ(box(".qtd",12));await sleep(500);D().getElementById("ppMais").click();
-   await sleep(1100);spot([box(".qtd",6),box(".pp__cta",6)]);circ(box(".pp__cta",14))},
- async()=>{clear();D().getElementById("pp").close();await sleep(400);cap("Estratégia 8","Pedido a um toque");scrollAnim(W(),W().scrollY+700,5000);await sleep(500);spot([box(".fab",6)]);circ(box(".fab",14))},
- async()=>{clear();cap("Estratégia 9","Mesmo impacto no celular");desk.style.opacity=0;$("#phoneWrap").classList.add("on");
-   await sleep(3800);const fp=$("#fp").contentWindow, v=fp.document.getElementById("vitrine");scrollAnim(fp,v.getBoundingClientRect().top+fp.scrollY-60,1600)},
- async()=>{$("#cap").classList.remove("on");usa(fd);W().scrollTo(0,0);zoom(.888889,0,0);desk.style.opacity=1;$("#phoneWrap").classList.remove("on");mouse();
-   await sleep(900);$("#fim").classList.add("on");const ch=[...document.querySelectorAll("#fim .chip")];
-   const at=[200,1050,1750,2700];ch.forEach((c,i)=>setTimeout(()=>c.classList.add("on"),at[i]))}
+ cena(async(at,c)=>{W().scrollTo(0,130);cap("Apresentação","Cardápio de Natal · Doce Vício");mouse()}),
+ cena(async(at,c)=>{cap("Estratégia 1","Ponto focal: a caneca");spot([box(".mug3d",0)]);await at(500);circ(box(".mug3d",-10));
+   await at(c.olho-200);spot([box(".mug3d",0),box(".hero__titulo",20)]);const m=box(".mug3d",0),t=box(".hero__titulo",0);arrow({x:m.x+40,y:m.y+m.h*.55},{x:t.x+t.w+10,y:t.y+t.h*.45})}),
+ cena(async(at,c)=>{mouseOn=false;clear();cap("Estratégia 2","Benefício em 6 palavras");zoomTo(".hero__titulo",1.25);await at(1150);spot([box(".hero__titulo",16)]);circ(box(".hero__titulo",26))}),
+ cena(async(at,c)=>{clear();cap("Estratégia 3","Uma cor só para a ação");zoomTo(".selo",1.35);await at(Math.max(1200,c.selo-300));spot([box(".selo",6)]);circ(box(".selo",22))}),
+ cena(async(at,c)=>{clear();cap("Estratégia 4","Objeção respondida + prazo real");zoomTo(".hero__trust",1.3);await at(Math.max(1150,c.sinal-200));spot([box(".hero__trust",10)]);under(box(".hero__trust",6));
+   await at(c.prazo-1300);ink.innerHTML="";zoom(.888889,0,0);scrollAnim(W(),0,900);await at(c.prazo-100);spot([box(".eyebrow",10),box(".ribbon",0)]);circ(box(".eyebrow",18));under(box(".ribbon",-4))}),
+ cena(async(at,c)=>{clear();cap("Estratégia 5","Vitrine: 3 por fileira");
+   const nav=D().querySelector(".nav").offsetHeight, y=D().getElementById("vitrine").getBoundingClientRect().top+W().scrollY-nav+20; await scrollAnim(W(),y,Math.min(1500,(c.vitrine||1500)));
+   await at(c.vitrine);spot([box("#vitrineGrade",8)]);circ(box("#vitrineGrade",14),"#e6cf9a");
+   await at(c.agua-200);ink.innerHTML="";spot([box(".vt",4)]);circ(box(".vt",12));
+   await at(c.cardapio-300);zoomTo(".vt",1.6);await at(c.cardapio+500);usa(fc);zoom(.888889,0,0)}),
+ cena(async(at,c)=>{clear();cap("Estratégia 6","Cardápio com busca e categorias");
+   const nav=D().querySelector(".nav").offsetHeight, y=D().getElementById("catLista").getBoundingClientRect().top+W().scrollY-nav-D().getElementById("catBar").offsetHeight-12; scrollAnim(W(),y,900);
+   await at(c.busca-150);spot([box(".busca",6)]);circ(box(".busca",10));
+   await at(c.categorias-100);ink.innerHTML="";spot([box(".cats",8)]);circ(box(".cats",12),"#e6cf9a");await at(c.categorias+700);D().querySelector('.cats [data-c="sobremesas"]').click();
+   await at(c.nutella-250);ink.innerHTML="";spot([box(".busca",6)]);const inp=D().getElementById("busca");
+   for(const ch of "nutella"){inp.value+=ch;inp.dispatchEvent(new (W().Event)("input",{bubbles:true}));await sleep(70)}
+   await sleep(450);spot([box(".busca",6),box(".prods",8)]);circ(box(".prods",10),"#e6cf9a")}),
+ cena(async(at,c)=>{clear();cap("Estratégia 7","Uma página para cada doce");D().querySelector(".prod").click();
+   await at(Math.max(900,c.foto-150));spot([box(".pp__foto",0)]);circ(box(".pp__foto",-20),"#e6cf9a");
+   await at(c.descricao-150);spot([box(".pp__desc",8)]);under(box(".pp__desc",4));
+   await at(c.peso-150);spot([box(".pp__info",8)]);circ(box(".pp__info",12));
+   await at(c.quantidade-200);ink.innerHTML="";spot([box(".qtd",6)]);circ(box(".qtd",12));await at(c.quantidade+400);D().getElementById("ppMais").click();
+   await at(c.whatsapp-200);spot([box(".qtd",6),box(".pp__cta",6)]);circ(box(".pp__cta",14))}),
+ cena(async(at,c)=>{clear();D().getElementById("pp").close();await at(400);cap("Estratégia 8","Pedido a um toque");scrollAnim(W(),W().scrollY+700,4000);
+   await at(c.rolagem-200);spot([box(".fab",6)]);circ(box(".fab",14))}),
+ cena(async(at,c)=>{clear();cap("Estratégia 9","Mesmo impacto no celular");desk.style.opacity=0;$("#phoneWrap").classList.add("on");
+   await at(3300);const fp=$("#fp").contentWindow, v=fp.document.getElementById("vitrine");scrollAnim(fp,v.getBoundingClientRect().top+fp.scrollY-60,1300)}),
+ cena(async(at,c)=>{$("#cap").classList.remove("on");usa(fd);W().scrollTo(0,0);zoom(.888889,0,0);desk.style.opacity=1;$("#phoneWrap").classList.remove("on");mouse();
+   await at(200);$("#fim").classList.add("on");const ch=[...document.querySelectorAll("#fim .chip")];
+   [300,c.desejo,c.confianca,c.pedido].forEach((t,i)=>at((t??i*900)-100).then(()=>ch[i].classList.add("on")))})
 ];
-window.rodar=async()=>{F=fd;[fd,fc,$("#fp")].forEach(f=>f.contentDocument.documentElement.style.scrollBehavior="auto");window.__ini=Date.now();for(let i=0;i<S.length;i++){const t=performance.now();S[i]();await sleep(DUR[i]*1000-(performance.now()-t))}window.__fim=Date.now()};
+window.rodar=async()=>{F=fd;[fd,fc,$("#fp")].forEach(f=>f.contentDocument.documentElement.style.scrollBehavior="auto");
+  window.__ini=Date.now();for(let i=0;i<S.length;i++){const t=performance.now();S[i](i);await sleep(DUR[i]*1000-(performance.now()-t))}window.__fim=Date.now()};
 </script></body></html>

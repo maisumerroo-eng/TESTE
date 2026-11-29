@@ -15,3 +15,5 @@ s10 | Atenção, desejo, confiança e um só caminho até o pedido. É assim que
 
 Regravado em 2026-11-29: s6 e s7 com narração nova (cardápio), o resto igual. Áudio = original 0 a 35,86 s + trecho novo + original 53,58 s ao fim.
 Regravado de novo em 2026-11-29: cena da vitrine (s5b) antes do cardápio; o cardápio agora é a página /cardapio. Áudio = original 0 a 35,86 + vitrine + cardápio + original 53,58 ao fim (83 s).
+
+Versão 4 (2026-11-29): narração inteira refeita com voz de vendedor (Paulo Rovéglia, eleven_v4, marcações [excited]/[warmly]/[confident]), 95,8 s, roteiro em tom de conversa. Texto exato e marcas em `video/cues.js`; voz e regras em `CLAUDE/skills/fabrica-sites/referencias/video-apresentacao.md`.

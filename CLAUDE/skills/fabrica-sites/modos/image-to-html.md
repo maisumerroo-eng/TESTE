@@ -45,7 +45,7 @@ Saída: HTML + CSS + JS puro, encaixado na estrutura do modo Híbrido quando for
 2. `python3 <esta skill>/scripts/compara.py <imagem.png> <url> --saida docs/compara-<secao>` dá a similaridade (0-100), as faixas mais diferentes e uma imagem lado a lado (referência | render | diferença).
 3. Abra **só** o lado a lado, corrija as faixas apontadas, rode de novo. Máximo 3 voltas por seção.
 4. Meta: 85 ou mais em print do usuário. Boards gerados são direção, não pixel: meta é "parece o mesmo site", com o lado a lado conferido por você.
-5. Depois, 390 px: o board é desktop; o celular segue a mesma linguagem, empilhando sem perder o ritmo.
+5. Depois, 390 px: o board é desktop; o celular mantém a composição do foco lado a lado (título | produto, menor, como pôster) e só empilha o que vem depois (ações, confiança). Empilhar produto em cima do texto foi rejeitado: "desceu" o impacto (Doce Vício).
 
 ## Limites honestos
 - Print de site real: copie estrutura e ritmo, nunca textos, fotos, logo ou nome da marca.

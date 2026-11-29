@@ -10,3 +10,7 @@ Só o que o usuário disse ou corrigiu. Datas absolutas.
 - Pode gastar créditos de todos os workspaces do Lovable em rodízio. (2026-11)
 - Repositório de trabalho: `maisumerroo-eng/TESTE` (público). Projetos em `projetos/`, configuração e memória em `CLAUDE/`. (2026-11-28)
 - Gosta de prompts prontos para colar no PC e só aceitar permissões (`CLAUDE/PROMPT-PC.md`). (2026-11-28)
+- Impacto igual no celular e no desktop: hero lado a lado (título | produto) nos dois; gosta de faixas, painéis de cor e texto sobreposto como nos boards do Higgsfield. (2026-11-28)
+- Comida/produto sempre exposto na home para dar desejo (vitrine 3 por fileira), com o catálogo completo em página separada. (2026-11-29)
+- Narração de vídeo: voz de vendedor, forte, amigável, confiante e humana; nada de tom calmo. (2026-11-29)
+- Quer prévia dentro do Claude (Artifact) e, para cliente, publicação na Vercel. (2026-11-29)

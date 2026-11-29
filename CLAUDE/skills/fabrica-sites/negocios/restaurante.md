@@ -3,7 +3,7 @@
 Pedido direto (link de cardápio digital, WhatsApp ou app próprio) ou reserva. Escolher UMA por site: delivery pede "Peça agora"; casa de experiência pede "Reservar mesa".
 ## Seções que convertem
 1. Hero com o prato assinatura em foto real + "Aberto agora / fecha às 23h" + botão de pedido: fome decide rápido.
-2. Cardápio em HTML (não PDF) com preço, foto dos 6 a 10 mais pedidos e filtros (vegetariano, sem glúten): PDF no celular não lê e não ranqueia no Google.
+2. Cardápio em HTML (não PDF) com preço e filtros: PDF no celular não lê e não ranqueia no Google. Com mais de ~15 itens: na home, vitrine com 1 foto grande por categoria em 3 colunas (celular também), "a partir de R$" e link `/cardapio/#categoria`; o cardápio completo fica em página própria com busca, categorias fixas, linha com foto à direita e página de cada item (`<dialog>` com endereço `#p-id`, opção, quantidade, total e pedido pronto no WhatsApp). Nunca tirar a comida da home: a vitrine dá o desejo (Doce Vício: home no celular de 19,7 mil para 5 mil px).
 3. Como pedir: canais (WhatsApp, iFood, retirada) e área/taxa de entrega: evita "vocês entregam no meu bairro?".
 4. Horário, endereço com mapa e estacionamento: é o que mais se busca no Google sobre restaurante.
 5. Avaliações do Google/iFood com nota e trechos: prova social de quem já comeu.
