@@ -56,7 +56,7 @@ place(sfx, fade(sub[:int(4 * SR)], 0.05, 0.8), 15.3, 0.8)  # mergulho
 place(sfx, fade(bub, 0.01, 0.5), 24.45, 0.6)       # montagem
 place(sfx, fade(sub[int(1 * SR):int(4.5 * SR)], 0.2, 1.0), 26.0, 0.45)  # fecho subaquático
 
-mix = voice * 1.0 + mus * 0.55 + sfx
+mix = voice * 1.0 + mus * 0.5225 + sfx  # trilha -5%
 tmp = OUT + '.raw.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', tmp], input=mix.astype(np.float32).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=9', '-ar', str(SR), OUT])
