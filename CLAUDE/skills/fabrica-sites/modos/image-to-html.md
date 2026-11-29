@@ -32,6 +32,11 @@ Saída: HTML + CSS + JS puro, encaixado na estrutura do modo Híbrido quando for
 - **Componentes**: tamanho, forma, raio, preenchido ou contorno dos botões; estrutura de card; divisórias. Detalhe pequeno ilegível: gere um close daquela região em vez de chutar.
 - **Ritmo**: motivos repetidos (linhas finas, numerais, molduras de corte) que carregam a identidade.
 
+## Fonte idêntica ao board (obrigatório)
+1. `scripts/fonte/folha.js <board> x0,y0,x1,y1 "texto" "Fonte:peso|..."`: recorte do board em cima e as candidatas do Google Fonts embaixo; escolha no olho pelo desenho de "a", "g", "j", "ç" e "R" (a sobreposição de pixels de `casa.js` só serve para triagem de títulos grossos).
+2. Calibre pelo board, não pelo olho: `linhas.py` mede a altura da maiúscula de cada linha e o espaço entre linhas; `mede.py` compara as caixas do menu, texto e botão. Ajuste `font-size` pela largura e `line-height` pelo passo entre linhas, até ficar a menos de 1%.
+3. Pegadinha: acento colado (À, É) entra na medida da linha de cima e sugere fonte "mais estreita" que não existe. Meça linha por linha. Construtora (nov/2026): o board era Anton + Poppins puras.
+
 ## Regras anti-deriva (durante a montagem)
 - Não simplifique seção diferente em linha genérica. Não junte sistemas de seção diferentes num padrão repetido.
 - Não troque a paleta do board pelos tokens de costume. Quando seu hábito discorda do board, **o board ganha**.
