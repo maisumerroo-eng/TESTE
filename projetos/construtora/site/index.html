@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do papel à chave · Construtora</title>
+<meta name="description" content="Projetamos, construímos e entregamos o seu próximo endereço.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/obra-linhas.webp">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Hero "Do papel à chave" (board A, Runway). Tricolor 60-30-10:
+   concreto (60% fundo) · azul-planta (30% painel, planta, contornos) · amarelo sinalização (10%: botão e fita).
+   Amarelo é complementar do azul: contraste máximo só onde a pessoa deve agir. */
+:root{
+  --concreto:#ebe5de; --concreto-2:#ddd5cc; --tinta:#0d1834; --azul:#1f49a0; --azul-2:#173a85; --amarelo:#f9b406;
+  --display:"Anton", "Impact", "Arial Narrow", sans-serif; --texto:"Poppins", system-ui, sans-serif;
+  --tx:0; --ty:0;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--concreto);color:var(--tinta);font-family:var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* palco 16:9 medido no board: tudo em % da largura (vw) e da altura do hero */
+.hero{position:relative;width:100%;height:max(56.25vw,600px);overflow:hidden;isolation:isolate;
+  background:
+    linear-gradient(180deg,transparent 62%,rgba(120,100,80,.10) 78%,rgba(90,75,60,.16)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 5vw,rgba(255,255,255,.2) 7vw 9vw,rgba(255,255,255,0) 11vw 16vw),
+    linear-gradient(180deg,#efeae4,var(--concreto) 55%,var(--concreto-2))}
+.camada{position:absolute;will-change:transform}
+
+/* nav */
+.nav{position:absolute;z-index:20;left:7.6%;top:4.6%;display:flex;align-items:center;gap:2.5vw}
+.logo{display:block;width:3.4vw;min-width:34px;height:auto;margin-right:.3vw}
+.nav a.link{font-size:max(1.42vw,13px);font-weight:500;text-decoration:none;position:relative;padding:.3em 0}
+.nav a.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amarelo);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav a.link:hover::after,.nav a.link:focus-visible::after{transform:scaleX(1)}
+.menu{display:none}
+
+/* texto */
+.texto{position:absolute;z-index:12;left:7.6%;top:17.6%;width:40%}
+.titulo{font-family:var(--display);font-weight:400;font-size:9.7vw;line-height:1.16;letter-spacing:-.005em;text-transform:uppercase;margin:0;color:var(--tinta)}
+.titulo span{display:block}
+.lead{font-size:1.7vw;line-height:1.32;margin:1.2vw 0 0;max-width:34vw}
+.cta{display:inline-flex;align-items:center;justify-content:center;margin-top:3.1vw;width:12.05vw;min-width:150px;height:4.75vw;min-height:46px;
+  border-radius:99px;background:var(--amarelo);color:var(--tinta);font-weight:700;font-size:1.55vw;text-decoration:none;white-space:nowrap;
+  box-shadow:0 .5vw 1.2vw -.5vw rgba(150,100,0,.55);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cta{width:auto;padding:0 3.2vw;font-size:1.78vw;margin-top:2.9vw}
+.cta:hover{transform:translateY(-3px);box-shadow:0 .9vw 1.6vw -.6vw rgba(150,100,0,.6)}
+.cta:active{transform:scale(.96)}
+.cta:focus-visible,.nav a:focus-visible,.menu:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+
+/* painel azul com filetes amarelos */
+.painel{left:59.8%;top:0;width:22.3%;height:100%;z-index:2;background:linear-gradient(180deg,var(--azul),var(--azul-2));
+  box-shadow:inset .35vw 0 0 -.05vw var(--amarelo),inset -.35vw 0 0 -.05vw var(--amarelo)}
+.painel::before,.painel::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(249,180,6,.9)}
+.painel::before{left:.75vw}.painel::after{right:.75vw}
+
+/* "EM OBRA" vazado, vertical, dos dois lados do painel */
+.vazado{z-index:1;top:8%;font-family:var(--display);font-size:10.4vw;line-height:1;color:transparent;-webkit-text-stroke:2px var(--azul);
+  writing-mode:vertical-rl;transform:rotate(180deg) translate(calc(var(--tx) * 6px),calc(var(--ty) * -4px));opacity:.9;white-space:nowrap;letter-spacing:.02em}
+.vazado--e{left:51%}
+.vazado--d{left:82.6%}
+
+.sombra{left:17%;top:80%;width:34%;height:9%;z-index:3;background:linear-gradient(90deg,rgba(70,55,40,0),rgba(70,55,40,.32) 70%,rgba(70,55,40,.4));filter:blur(14px);transform:skewX(-38deg);border-radius:40%}
+/* prédio: duas imagens alinhadas (linhas de projeto + pronto) */
+.obra{left:38.8%;top:-2%;width:60%;z-index:5;cursor:pointer}
+.obra img{display:block;width:100%;height:auto}
+.obra .pronta{position:absolute;inset:0}
+.obra .scan{position:absolute;left:28%;right:28%;height:3px;top:0;background:var(--amarelo);box-shadow:0 0 18px 4px rgba(249,180,6,.55);opacity:0;border-radius:2px}
+.obra::after{content:"";position:absolute;left:8%;right:4%;bottom:3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,20,.28),transparent);z-index:-1;filter:blur(6px)}
+
+/* fitas de obra */
+.fita{z-index:7;height:7.8%;display:flex;transform-origin:0 50%}
+.fita .meia{position:relative;flex:1;height:100%;overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(180deg,#ffc928,var(--amarelo) 45%,#e7a300);box-shadow:0 .4vw .9vw -.4vw rgba(0,0,0,.35)}
+.fita .meia::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 22px,rgba(255,255,255,.08) 22px 24px);mix-blend-mode:screen}
+.fita .txt{position:absolute;left:0;top:50%;translate:0 -50%;font-family:var(--display);font-size:3.15vw;color:var(--tinta);white-space:nowrap;letter-spacing:.01em;padding-left:1.2vw;transform:skewX(-6deg)}
+.fita .meia:last-child .txt{left:-100%}
+.fita--e{left:43.2%;top:42.5%;width:28%;transform:rotate(8.5deg);z-index:9}
+.fita--d{left:73%;top:44%;width:30%;transform:rotate(-11deg);z-index:4}
+
+/* intro: o prédio sobe do papel e o acabamento desce andar por andar */
+.js .obra .linhas{clip-path:inset(100% 0 0 0)}
+.js .obra .pronta{clip-path:inset(0 0 100% 0)}
+.js .fita{scale:0 1}
+.js .vazado,.js .painel{opacity:0}
+.js .texto>*{opacity:0;translate:0 24px}
+.pronto .obra .linhas{clip-path:inset(0);transition:clip-path 1.25s cubic-bezier(.65,0,.35,1) .35s}
+.pronto .obra .pronta{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.65,0,.35,1) 1.45s}
+.pronto .obra .scan{animation:scan 1.5s cubic-bezier(.65,0,.35,1) 1.45s}
+@keyframes scan{0%{opacity:1;top:9%}92%{opacity:1;top:51%}100%{opacity:0;top:51%}}
+.pronto .painel{opacity:1;transition:opacity .8s .1s}
+.pronto .vazado{opacity:.9;transition:opacity 1.2s .6s}
+.pronto .fita{scale:1 1;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.pronto .fita--d{transition-delay:2.9s}.pronto .fita--e{transition-delay:3.1s}
+.pronto .texto>*{opacity:1;translate:0 0;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.pronto .texto>:nth-child(2){transition-delay:.12s}.pronto .texto>:nth-child(3){transition-delay:.24s}
+
+/* inauguração: o botão corta a fita */
+.fita.cortada .meia:first-child{animation:cai-e 1.1s cubic-bezier(.4,0,.8,.6) forwards;transform-origin:0 50%}
+.fita.cortada .meia:last-child{animation:cai-d 1.15s cubic-bezier(.4,0,.8,.6) forwards;transform-origin:100% 50%}
+@keyframes cai-e{30%{rotate:-6deg}100%{rotate:-58deg;translate:0 40vh;opacity:0}}
+@keyframes cai-d{30%{rotate:7deg}100%{rotate:64deg;translate:0 42vh;opacity:0}}
+.tesoura{position:absolute;z-index:30;width:3.2vw;min-width:34px;pointer-events:none;opacity:0;color:var(--tinta)}
+.tesoura.vai{animation:corta .45s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes corta{0%{opacity:0;scale:.6}25%{opacity:1;scale:1}100%{opacity:0;translate:2vw 0}}
+.papel{position:absolute;z-index:29;width:10px;height:14px;pointer-events:none;border-radius:1px}
+.selo-obra{position:absolute;z-index:31;left:50%;top:50%;translate:-50% -50%;scale:.6;opacity:0;pointer-events:none;
+  font-family:var(--display);font-size:4vw;color:var(--tinta);background:var(--amarelo);padding:.4em .9em;border-radius:.3em;rotate:-6deg;box-shadow:0 1vw 2vw -1vw rgba(0,0,0,.4)}
+.selo-obra.on{animation:selo 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes selo{15%{opacity:1;scale:1.05}25%{scale:1}80%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+
+/* profundidade: cada camada anda numa distância diferente (mouse, giroscópio, balanço) */
+.painel{transform:translate(calc(var(--tx) * -8px),calc(var(--ty) * -5px))}
+.obra{transform:translate(calc(var(--tx) * 16px),calc(var(--ty) * 10px))}
+.fita--d{transform:rotate(-11deg) translate(calc(var(--tx) * 10px),calc(var(--ty) * 6px))}
+.fita--e{transform:rotate(8.5deg) translate(calc(var(--tx) * 26px),calc(var(--ty) * 16px))}
+
+/* celular: pôster lado a lado (título | prédio), ações embaixo em largura total */
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;padding:calc(88px + env(safe-area-inset-top,0px)) 0 44px}
+  .nav{left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));top:calc(22px + env(safe-area-inset-top,0px));justify-content:space-between}
+  .nav a.link{display:none}
+  .logo{width:38px}
+  .menu{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta)}
+  .palco{position:relative;height:112vw;max-height:520px}
+  .titulo{position:absolute;z-index:12;left:max(18px,env(safe-area-inset-left,0px));top:1vw;font-size:15.4vw;line-height:1.1}
+  .texto{position:static;width:auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+  .lead{font-size:16px;max-width:none;margin:0}
+  .cta{font-size:16px;height:52px;margin-top:22px;padding:0 28px}
+  .painel{left:54%;width:29%}
+  .vazado{font-size:17vw;top:38vw;-webkit-text-stroke:1.5px var(--azul)}
+  .vazado--e{left:39%}.vazado--d{left:85%}
+  .obra{left:2%;top:-1vw;width:122vw}
+  .sombra{left:-6%;top:86%;width:36%}
+  .fita{height:8.4vw}
+  .fita .txt{font-size:5vw}
+  .fita--e{left:24%;top:55%;width:44%}
+  .fita--d{left:70%;top:52%;width:40%}
+  .selo-obra{font-size:9vw}
+}
+@media (min-width:761px){.palco{position:absolute;inset:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .obra .linhas,.js .obra .pronta{clip-path:none}
+  .js .fita{scale:1 1}.js .vazado,.js .painel{opacity:1}.js .texto>*{opacity:1;translate:0 0}
+  .obra .scan{display:none}
+  .fita.cortada .meia{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="topo">
+  <nav class="nav" aria-label="Principal">
+    <!-- logo provisório: trocar pelo da construtora (PENDENTE) -->
+    <a href="#topo" aria-label="Início"><svg class="logo" viewBox="0 0 48 44" fill="none" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 41V4l21 21L45 4v37" stroke="#0d1834" stroke-width="3.4"/><path d="M13 41V30l11-10 11 10v11" stroke="#f9b406" stroke-width="3.4"/></svg></a>
+    <a class="link" href="#lancamentos">Lançamentos</a><a class="link" href="#obras">Obras</a><a class="link" href="#sobre">Sobre</a><a class="link" href="#contato">Contato</a>
+    <button class="menu" type="button" aria-label="Abrir menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </nav>
+
+  <div class="palco">
+    <div class="camada painel" aria-hidden="true"></div>
+    <span class="camada sombra" aria-hidden="true"></span>
+    <span class="camada vazado vazado--e" aria-hidden="true">EM OBRA</span>
+    <span class="camada vazado vazado--d" aria-hidden="true">EM OBRA</span>
+    <div class="camada fita fita--d" aria-hidden="true"><span class="meia"><span class="txt">EM OBRA • EM OBRA • EM OBRA</span></span><span class="meia"><span class="txt">EM OBRA • EM OBRA • EM OBRA</span></span></div>
+    <figure class="camada obra" id="obra" title="Toque para ver a obra de novo" style="margin:0">
+      <img class="linhas" src="img/obra-linhas.webp" width="1500" height="1388" alt="" fetchpriority="high">
+      <img class="pronta" src="img/obra-pronta.webp" width="1500" height="1388" alt="Prédio residencial subindo de uma planta azul: andares de baixo ainda em linhas de projeto, andares de cima prontos">
+      <span class="scan" aria-hidden="true"></span>
+    </figure>
+    <div class="camada fita fita--e" id="fita" aria-hidden="true"><span class="meia"><span class="txt">EM OBRA • EM OBRA • EM OBRA</span></span><span class="meia"><span class="txt">EM OBRA • EM OBRA • EM OBRA</span></span></div>
+    <h1 class="titulo"><span>Do papel</span><span>à chave.</span></h1>
+  </div>
+
+  <div class="texto">
+    <p class="lead">Projetamos, construímos e entregamos o seu próximo endereço.</p>
+    <a class="cta" id="cta" href="#lancamentos">Ver lançamentos</a>
+  </div>
+  <svg class="tesoura" id="tesoura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+  <div class="selo-obra" id="selo" aria-hidden="true">Inaugurado!</div>
+</header>
+
+<script>
+/* desktop: título faz parte do bloco de texto (fica na coluna esquerda); celular: título sobre o palco */
+const hero = document.querySelector(".hero"), texto = document.querySelector(".texto"), titulo = document.querySelector(".titulo"), palco = document.querySelector(".palco");
+const mq = matchMedia("(max-width:760px)");
+const arruma = () => { if(mq.matches){ if(titulo.parentNode!==palco) palco.appendChild(titulo); } else if(titulo.parentNode!==texto) texto.prepend(titulo); };
+arruma(); mq.addEventListener("change", arruma);
+
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* intro: começa quando as duas imagens carregaram (as duas camadas precisam bater) */
+const imgs = [...document.querySelectorAll(".obra img")];
+Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => requestAnimationFrame(() => hero.classList.add("pronto")));
+/* tocar no prédio refaz a obra */
+document.getElementById("obra").addEventListener("click", () => {
+  if(reduz) return; hero.classList.remove("pronto"); void hero.offsetWidth; hero.classList.add("pronto");
+});
+
+/* profundidade: mouse no desktop, giroscópio no celular, balanço lento parado */
+let alvoX = 0, alvoY = 0, x = 0, y = 0, ultimo = performance.now();
+hero.addEventListener("pointermove", e => { if(e.pointerType !== "mouse") return; const r = hero.getBoundingClientRect();
+  alvoX = (e.clientX - r.left) / r.width * 2 - 1; alvoY = (e.clientY - r.top) / r.height * 2 - 1; ultimo = performance.now(); });
+hero.addEventListener("pointerleave", () => { alvoX = alvoY = 0; });
+addEventListener("deviceorientation", e => { if(e.gamma == null) return; alvoX = Math.max(-1, Math.min(1, e.gamma / 25)); alvoY = Math.max(-1, Math.min(1, (e.beta - 40) / 30)); ultimo = performance.now(); });
+let visivel = true;
+new IntersectionObserver(([en]) => visivel = en.isIntersecting).observe(hero);
+(function loop(t){
+  if(!reduz && visivel){
+    let ax = alvoX, ay = alvoY;
+    if(t - ultimo > 2500){ ax = Math.sin(t / 2400) * .35; ay = Math.cos(t / 3100) * .2; }   // balanço quando ninguém mexe
+    x += (ax - x) * .06; y += (ay - y) * .06;
+    hero.style.setProperty("--tx", x.toFixed(3)); hero.style.setProperty("--ty", y.toFixed(3));
+  }
+  requestAnimationFrame(loop);
+})(performance.now());
+
+/* inauguração: o botão corta a fita da frente (tesoura, metades caem, papel picado, selo) e depois segue o link */
+const cta = document.getElementById("cta"), fita = document.getElementById("fita"), tes = document.getElementById("tesoura"), selo = document.getElementById("selo");
+cta.addEventListener("click", e => {
+  if(reduz || fita.classList.contains("cortada")) return;
+  e.preventDefault();
+  const h = hero.getBoundingClientRect(), f = fita.getBoundingClientRect();
+  const cx = f.left + f.width / 2 - h.left, cy = f.top + f.height / 2 - h.top;
+  tes.style.left = (cx - tes.getBoundingClientRect().width / 2) + "px"; tes.style.top = (cy - 18) + "px";
+  tes.classList.remove("vai"); void tes.offsetWidth; tes.classList.add("vai");
+  setTimeout(() => {
+    fita.classList.add("cortada"); selo.classList.remove("on"); void selo.offsetWidth; selo.classList.add("on");
+    for(let i = 0; i < 26; i++){
+      const p = document.createElement("span"); p.className = "papel";
+      p.style.background = ["#f9b406","#1f49a0","#0d1834","#ffffff"][i % 4];
+      p.style.left = cx + "px"; p.style.top = cy + "px"; hero.appendChild(p);
+      const ang = Math.random() * Math.PI * 2, d = 80 + Math.random() * 160;
+      p.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
+                 { transform: `translate(${Math.cos(ang) * d}px,${Math.sin(ang) * d * .6 + 140}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+                { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => p.remove();
+    }
+  }, 260);
+  setTimeout(() => { location.hash = cta.getAttribute("href"); }, 1500);
+  setTimeout(() => fita.classList.remove("cortada"), 4200);   // a fita volta para a próxima pessoa cortar
+});
+document.querySelector(".menu").addEventListener("click", () => { location.hash = "#contato"; });
+</script>
+</body>
+</html>
