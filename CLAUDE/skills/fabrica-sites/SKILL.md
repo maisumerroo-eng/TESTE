@@ -21,6 +21,8 @@ Esta skill governa o projeto inteiro. frontend-design, impeccable, emil-design-e
 | Cada seção | `templates/ficha-da-parte.md`, o playbook do negócio, `modos/image-to-html.md` |
 | QA | `qualidade.md` (checklist) e `ux-retencao.md` (8 itens) |
 | Pronto | `referencias/video-apresentacao.md`, `referencias/publicacao.md` |
+| Gastar crédito ou trocar de ferramenta | `referencias/custos.md` (tabela única datada e cadeia de reserva) |
+| Leis do site (CDC, LGPD, e-commerce) | `negocios/_comum-legal.md` + o específico em `negocios/<tipo>.md` |
 Só se pedido: `modos/higgsfield-video.md` (vídeo/scrub), `modos/hibrido-lovable.md` (loja com Lovable), `referencias/solucao-de-problemas.md` (travou).
 
 ## Modos

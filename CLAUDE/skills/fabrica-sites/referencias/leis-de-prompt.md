@@ -1,4 +1,5 @@
 # As Leis do Vídeo Hero e a Construção de Prompts
+> Uso: só no modo "Higgsfield vídeo" (hero em vídeo ou scrub, pedido pelo usuário). O padrão são boards.
 
 Desenhe cada tomada por estas leis ANTES de gerar. Elas preveem quais conceitos acertam de primeira e quais queimam créditos. Cada uma veio de uma construção real que deu certo por causa dela ou falhou sem ela.
 
@@ -32,7 +33,7 @@ Uma nota de idioma que vale para este arquivo inteiro: a conversa com o usuário
 
 ## Construção de prompts
 
-### Modelo do quadro inicial (imagem, 16:9, 2k, cerca de 2 créditos)
+### Modelo do quadro inicial (imagem, 16:9, 2k; custo em `custos.md`)
 
 Componha a imagem como o quadro um do movimento: o assunto posicionado para a jornada poder começar.
 
@@ -53,7 +54,7 @@ Se o usuário forneceu uma foto real de produto, essa foto pode ser o quadro ini
 
 Quando o assunto é uma pessoa real (o dono, o chef, o artesão), a foto dela entra como imagem de referência em vez de quadro inicial: gere o quadro inicial com um modelo que aceita referências de personagem, reafirme os detalhes reconhecíveis no prompt (cabelo, óculos, roupa), e inspecione o resultado por semelhança do mesmo jeito que inspeciona por marcas registradas. Semelhança é um detalhe de coerência de marca; um rosto quase-certo derruba o site inteiro. E uma regra dura antes de gerar qualquer rosto: só use foto do próprio usuário ou de uma pessoa que concordou em aparecer no site. Se a foto é de outra pessoa, pare e pergunte antes de gerar.
 
-### Modelo do vídeo (imagem-para-vídeo, 1080p, 6 segundos, modo padrão, sem áudio; cerca de 54 créditos no modelo mais caro, bem menos num intermediário)
+### Modelo do vídeo (imagem-para-vídeo, 1080p, 6 segundos, modo padrão, sem áudio; custo em `custos.md`)
 
 ```
 One continuous shot, no cuts. [SUBJECT] [VERB OF THE JOURNEY: pours, descends,
@@ -94,8 +95,8 @@ O gerador às vezes casa o padrão do seu prompt e oferece um preset da casa em 
 
 ## Consulta de custos
 
-Antes de QUALQUER geração, cheque o preço exato da chamada exata que você planeja com `estimate_image_cost` / `estimate_video_cost` (as ferramentas de orçamento do conector). É grátis. Diga cada preço ao usuário em palavras simples antes de ele se mover: o preço do quadro inicial antes do quadro ("A imagem inicial custa cerca de 2 créditos, gerando agora"), depois o cardápio de modelos de vídeo com preços reais quando o quadro for aprovado, antes de qualquer crédito de vídeo se mover. O passo barato primeiro, a decisão grande depois, cada número real.
+Antes de QUALQUER geração, cheque o preço exato da chamada exata que você planeja com `estimate_image_cost` / `estimate_video_cost` (as ferramentas de orçamento do conector). É grátis. Diga cada preço ao usuário em palavras simples antes de ele se mover: o preço do quadro inicial antes do quadro ("A imagem inicial custa X créditos, gerando agora"), depois o cardápio de modelos de vídeo com preços reais quando o quadro for aprovado, antes de qualquer crédito de vídeo se mover. O passo barato primeiro, a decisão grande depois, cada número real.
 
 **O modelo de vídeo é uma escolha real, e o usuário faz.** O conector oferece vários modelos de vídeo, e a diferença de preço em parâmetros idênticos (mesma duração, mesma resolução, mesmo modo) já mediu cerca de cinco para um entre o modelo mais caro e um intermediário. As duas pontas são genuinamente de primeira linha: rankings independentes colocam o padrão comprovado no topo em qualidade geral e fidelidade ao prompt, e o intermediário entre os melhores em física e movimento cinematográfico. Então consulte a MESMA tomada planejada nos dois ou três modelos de cima. Descubra a linha atual com o catálogo de modelos do conector; as ferramentas `estimate_*_cost` são grátis em todos. Depois apresente os números reais com a troca honesta: o padrão comprovado é onde estas leis foram calibradas e compra o teto mais alto; o intermediário é legítimo e transforma um saldo pequeno ou de teste de uma tomada em várias, o que muda o gate do vídeo de assustador para uma decisão criativa normal. O dinheiro é dele, a escolha é dele, feita antes de qualquer gasto.
 
-Nos padrões comprovados uma imagem de hero custa cerca de 2 créditos e um vídeo de hero cerca de 54, que é o topo da faixa de vídeo, e um teste gratuito cobre mais ou menos um pipeline de hero mais uma repetição, mais com um modelo de vídeo mais barato. Para uma jornada encadeada, consulte a corrente inteira e apresente o total completo de frente, por segmento.
+Números de crédito e a reserva sem crédito ficam só em `referencias/custos.md` (com data). Para uma jornada encadeada, consulte a corrente inteira e apresente o total completo de frente, por segmento.

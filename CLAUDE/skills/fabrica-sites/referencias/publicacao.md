@@ -1,16 +1,22 @@
-# Publicação: O Fluxo HostGator (via FTP)
+# Publicação
+
+## Vercel pelo conector (caminho que deu certo nos dois projetos)
+1. `authorize_team_access`: gera um link; o usuário aprova. Sem isso o proxy dá 403 ao subir arquivo.
+2. Projeto na Vercel ligado ao repositório, com Root Directory na pasta do site (`projetos/<slug>`). Um projeto Vercel por site.
+3. Commit e push na branch de trabalho; a Vercel publica. Confira com `list_deployments` / `get_deployment` e uma requisição real à URL.
+4. Meça a velocidade (Passo 5) e anote no `aprendizados.md`. Sem conector e com VERCEL_TOKEN: `scripts/deploy_vercel.py`.
+5. O que entregar ao usuário depois de publicar (vídeo, prints, pendências) está em "Entrega pronta" no `SKILL.md`; não repetir a lista aqui.
+
+## HostGator (FTP)
 
 A HostGator não tem conector para o Claude Code, e não precisa: todo plano dela fala FTP, e o `curl` que já vem instalado no macOS e no Windows 10 em diante fala FTP também. Então a ponte é montada uma única vez, vira um script `publicar` de um comando, e dali em diante atualizar o site no ar custa uma frase. A ordem importa porque as og tags precisam da URL do ar antes de os arquivos subirem.
 
-## A conversa honesta de custos (dê na configuração, repita antes de gastar; o item de hospedagem espera a Fase 10)
+## Custos (dê antes de gastar)
 
-Conversa de dinheiro acontece ANTES de o dinheiro se mover, sempre:
+Conversa de dinheiro acontece ANTES de o dinheiro se mover. Números de crédito e a reserva de mídia ficam só em `referencias/custos.md` (com data); reconfira com `estimate_image_cost` / `estimate_video_cost` e o saldo, e diga o total em palavras simples antes de gerar.
 
-- Uma imagem de hero custa cerca de 2 créditos nos padrões comprovados.
-- Um vídeo de hero custa entre uns 10 e 55 créditos dependendo do modelo escolhido; consulte para números exatos. O conector oferece vários modelos, e as duas pontas dessa faixa são genuinamente de primeira linha. A escolha, e como apresentá-la com honestidade, está na seção de consulta de custos de `leis-de-prompt.md`.
-- O preço exato de toda geração pode ser checado DE GRAÇA antes de gastar com `estimate_image_cost` / `estimate_video_cost` (as ferramentas de orçamento do conector). Consulte tudo: tomadas únicas, imagens de apoio e correntes inteiras. Apresente o total em palavras simples antes de gerar.
-- Comece no teste gratuito do Higgsfield. Ele basta para construir um primeiro site de jornada única, com direito a uma repetição, e uma primeira construção real já embarcou só com créditos de teste. Um modelo de vídeo mais barato estica o teste ainda mais, de uma tomada para várias. Migre para um plano pago ao construir mais sites ou ir maior, e confira os planos atuais em higgsfield.ai em vez de confiar em número escrito aqui. Diga tudo isso com clareza para o usuário poder planejar.
-- Hospedagem é separada, e este é o item que espera: ele pertence à Fase 10, no momento em que o usuário diz que quer o site no ar, nunca à configuração. Qualquer plano da HostGator com cPanel serve um site estático. Os planos de hospedagem de sites custam poucos reais por mês no período promocional e mais na renovação, e o plano anual costuma incluir o domínio grátis no primeiro ano. Confira o preço atual em hostgator.com.br em vez de confiar em número escrito aqui, e se o usuário chegou a esta skill por um vídeo, o link da descrição costuma carregar o melhor preço. Publicar e republicar não custam nada.
+- Comece no teste gratuito do Higgsfield: basta para um primeiro site, com direito a uma repetição. Planos atuais em higgsfield.ai, não em número escrito aqui.
+- Hospedagem é separada e só entra quando o usuário diz que quer o site no ar (F7), nunca na configuração. Qualquer plano da HostGator com cPanel serve um site estático. Confira o preço atual em hostgator.com.br; publicar e republicar não custam nada.
 
 ## Passo 1: Colete o acesso, do jeito mais fácil (primeira publicação apenas)
 
@@ -106,9 +112,9 @@ Rode o script, leia a saída, e confirme que cada arquivo subiu sem erro antes d
 ## Passo 4: Verifique o site no ar você mesmo (antes de dizer ao usuário que está pronto)
 
 - A página carrega por HTTPS com um 200: `curl -sSI "$SITE_URL"` e leia a primeira linha.
-- A URL do vídeo em si serve (busque direto): `curl -sSI "$SITE_URL/assets/hero-scrub.mp4"`.
+- Só se o hero tiver vídeo (modo Higgsfield vídeo): a URL do vídeo serve (busque direto): `curl -sSI "$SITE_URL/assets/hero-scrub.mp4"`.
 - O console do navegador está limpo na URL do ar.
-- Faça o scrub do hero no site no ar: a busca por Blob faz o seek funcionar mesmo sem suporte a Range no servidor, mas confirme.
+- Só se o hero for scrub: faça o scrub no site no ar: a busca por Blob faz o seek funcionar mesmo sem suporte a Range no servidor, mas confirme.
 
 **Um domínio novo tem uma janela de assentamento, em duas camadas.** Primeiro o DNS: um domínio recém-registrado pode levar de minutos a algumas horas para propagar (até 24 no limite), e nesse meio tempo o endereço não abre na máquina do usuário. Isso não trava a verificação: teste através do nome do servidor com `curl --resolve "www.seudominio.com.br:443:IP-DO-SERVIDOR" "$SITE_URL"` (o IP aparece no cPanel e no e-mail de boas-vindas), que conversa com o servidor certo antes de o mundo saber o endereço. Segundo o cadeado: o certificado HTTPS gratuito da HostGator é emitido sozinho depois que o domínio aponta, e pode levar de minutos a algumas horas na primeira vez. Um aviso de segurança logo após a primeira publicação é o certificado sendo emitido, não um site quebrado. Diga isso ao usuário com clareza, espere, e re-verifique antes de declarar pronto. Enquanto o cadeado não sai, a versão `http://` já mostra o site inteiro funcionando.
 

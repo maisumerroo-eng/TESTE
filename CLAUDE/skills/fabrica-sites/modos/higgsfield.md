@@ -14,7 +14,7 @@ Precisa do conector Higgsfield autorizado: claude.ai › Conectores, ou `https:/
 ## Mídia de apoio (opcional, só com aval e custo dito)
 - Imagens de apoio no MESMO mundo do hero (paleta, luz e tratamento no prompt). Elementos paralelos (3 passos = 3 imagens) com tratamento igual.
 - Objeto pequeno por cima de foto: recorte com alfa (`scripts/recorta_fundo.py`, `scripts/quadros_alfa.py`, ambos `--segmentar`), WebM VP9 alfa para Chrome/Edge/Firefox e WebP para Safari e celular.
-- Sem crédito no Higgsfield (testado na Doce Vício): Runway (conector, 500 créditos grátis, Nano Banana Pro com logo de referência).
+- Sem crédito no Higgsfield (testado na Doce Vício): Runway (conector, Nano Banana Pro com logo de referência; saldo e custo em `referencias/custos.md`, conferir com `whoami` antes).
 
 ## Ideias de hero por negócio
 Seção "Ideias de hero" de cada `negocios/<tipo>.md`.
