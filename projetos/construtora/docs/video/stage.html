@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Palco do vídeo de apresentação. 16:9: stage.html (1280x720). 9:16: stage.html?v (720x1280, só celular). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;700&display=swap">
+<style>
+:root{--tinta:#0d1834;--azul:#1f49a0;--amarelo:#f9b406;--creme:#efeae4}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#0d1834;font-family:Poppins,system-ui,sans-serif}
+body{width:1280px;height:720px}
+body.v{width:720px;height:1280px}
+#desk{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;transform:scale(.888889);transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity .6s}
+#desk iframe{width:1440px;height:810px;border:0;display:block}
+#cel{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(circle at 70% 50%,#1f49a0,#0d1834 72%)}
+#cel.on{opacity:1}
+.phone{position:absolute;right:150px;top:22px;width:332px;height:676px;border-radius:46px;background:#060b18;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 2px #2b3650;transform:translateY(40px);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+#cel.on .phone{transform:none}
+.phone .tela{width:308px;height:652px;border-radius:36px;overflow:hidden}
+#fp{width:390px;height:826px;border:0;transform:scale(.7897);transform-origin:0 0}
+.celTxt{position:absolute;left:90px;top:210px;width:540px;color:var(--creme)}
+.celTxt b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:70px;line-height:1;color:var(--amarelo);text-transform:uppercase}
+.celTxt span{display:block;margin-top:20px;font-size:22px;line-height:1.4;opacity:.9}
+/* 9:16: o celular ocupa a tela toda */
+body.v #desk,body.v .celTxt{display:none}
+body.v #cel{opacity:1;background:#0d1834}
+body.v .phone{left:0;top:0;right:auto;width:720px;height:1280px;border-radius:0;padding:0;transform:none;box-shadow:none;background:none}
+body.v .phone .tela{width:720px;height:1280px;border-radius:0}
+body.v #fp{width:390px;height:693.3px;transform:scale(1.84615)}
+svg#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cap{position:absolute;right:30px;top:24px;display:flex;flex-direction:column;gap:6px;padding:16px 22px 18px;background:rgba(239,234,228,.97);
+  border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);outline:2px solid var(--amarelo);outline-offset:-6px;transform:translateY(30px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s;max-width:640px}
+body.v .cap{left:28px;right:28px;top:40px;max-width:none}
+.cap.on{transform:none;opacity:1}
+.cap small{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azul)}
+.cap strong{font-family:Anton,sans-serif;font-weight:400;font-size:36px;line-height:1.05;color:var(--tinta);text-transform:uppercase}
+#fim{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .8s;background:rgba(13,24,52,.84)}
+#fim.on{opacity:1}
+#fim .chips{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:90%}
+#fim .chip{font-family:Anton,sans-serif;font-size:50px;color:var(--creme);text-transform:uppercase;opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+#fim .chip.on{opacity:1;transform:none}
+#fim .chip.acao{color:var(--tinta);background:var(--amarelo);padding:0 22px;border-radius:999px;transform:rotate(-4deg) scale(.6)}
+#fim .chip.acao.on{transform:rotate(-4deg) scale(1)}
+#fim p{margin:26px 0 0;text-align:center;color:var(--creme);font-size:20px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+</style></head><body>
+<div id="desk"><iframe id="fd" src="site/index.html"></iframe></div>
+<div id="cel"><div class="celTxt"><b>Mesmo impacto no celular</b><span>Título e prédio lado a lado, como pôster. Inclinou o telefone, o prédio mexe.</span></div>
+  <div class="phone"><div class="tela"><iframe id="fp" src="site/index.html"></iframe></div></div></div>
+<svg id="ov"><defs><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g id="holes"></g></mask><filter id="sb"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <rect id="dim" width="100%" height="100%" fill="#060b18" opacity="0" mask="url(#m)" style="transition:opacity .6s"/><g id="ink"></g></svg>
+<div id="fim"><div><div class="chips"><span class="chip">Promessa</span><span class="chip">Desejo</span><span class="chip">Confiança</span><span class="chip acao">Ação</span></div><p>Hero · Construtora</p></div></div>
+<div class="cap" id="cap"><small id="capN"></small><strong id="capT"></strong></div>
+<script src="cues.js"></script>
+<script>
+const V = location.search.includes("v"); if(V) document.body.classList.add("v");
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+const fd=$("#fd"), fp=$("#fp"), desk=$("#desk"), ink=$("#ink"), holes=$("#holes"), dim=$("#dim");
+const sleep=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms)));
+// quadro atual: desktop (iframe 1440 escalado) ou celular (iframe 390 escalado)
+let F=V?fp:fd, Z=V?1.84615:.888889, OX=0, OY=0;
+const D=()=>F.contentDocument, W=()=>F.contentWindow;
+function usaCel(){F=fp; const r=fp.getBoundingClientRect(); Z=V?1.84615:.7897; OX=r.left; OY=r.top}
+function zoom(z,tx,ty){Z=z;OX=tx;OY=ty;desk.style.transform=`translate(${tx}px,${ty}px) scale(${z})`}
+function zoomTo(sel,z){const r=D().querySelector(sel).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let tx=640-cx*z,ty=330-cy*z;tx=Math.min(0,Math.max(1280-1440*z,tx));ty=Math.min(0,Math.max(720-810*z,ty));zoom(z,tx,ty)}
+function box(sel,pad=14,frac){const el=D().querySelector(sel);let r=el.getBoundingClientRect();
+  if(frac){const [a,b,c,d]=frac;r={left:r.left+r.width*a,top:r.top+r.height*b,width:r.width*(c-a),height:r.height*(d-b)}}
+  return {x:OX+(r.left-pad)*Z,y:OY+(r.top-pad)*Z,w:(r.width+2*pad)*Z,h:(r.height+2*pad)*Z}}
+function draw(el,dur=.75){ink.appendChild(el);const L=el.getTotalLength?el.getTotalLength():800;el.style.strokeDasharray=L;el.style.strokeDashoffset=L;el.getBoundingClientRect();
+  el.style.transition=`stroke-dashoffset ${dur}s cubic-bezier(.4,0,.2,1)`;el.style.strokeDashoffset=0}
+function pth(d,c="#ffcc33",w=6){const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",w);
+  p.setAttribute("stroke-linecap","round");p.style.filter="drop-shadow(0 3px 4px rgba(0,0,0,.45))";return p}
+function circ(b,c){const cx=b.x+b.w/2,cy=b.y+b.h/2,rx=b.w/2,ry=b.h/2;let d="";for(let i=0;i<=46;i++){const t=-.35+i/40*Math.PI*2,k=1+.04*Math.sin(i*.7);
+  d+=(i?"L":"M")+(cx+rx*k*Math.cos(t)).toFixed(1)+","+(cy+ry*k*Math.sin(t)+i*.25).toFixed(1)}draw(pth(d,c),.9)}
+function under(b,c){const y=b.y+b.h-4;draw(pth(`M${b.x+8},${y} C${b.x+b.w*.35},${y+7} ${b.x+b.w*.65},${y-5} ${b.x+b.w-6},${y+3}`,c),.7)}
+function spot(bs){holes.innerHTML="";for(const b of bs){const e=document.createElementNS(NS,"rect");
+  Object.entries({x:b.x,y:b.y,width:b.w,height:b.h,rx:Math.min(b.w,b.h)/2,fill:"#000",filter:"url(#sb)"}).forEach(([k,v])=>e.setAttribute(k,v));holes.appendChild(e)}
+  dim.setAttribute("opacity",bs.length?.5:0)}
+function clear(){ink.innerHTML="";spot([])}
+function cap(n,t){const c=$("#cap");c.classList.remove("on");setTimeout(()=>{$("#capN").textContent=n;$("#capT").textContent=t;c.classList.add("on")},250)}
+let mexe=false;
+async function mouse(amp=1){mexe=true;const t0=performance.now();while(mexe){const t=(performance.now()-t0)/1000;
+  const h=D().querySelector(".hero"),r=h.getBoundingClientRect();
+  h.dispatchEvent(new (W().PointerEvent)("pointermove",{clientX:r.left+r.width*(.5+.48*amp*Math.sin(t*1.3)),clientY:r.top+r.height*(.5+.4*amp*Math.sin(t*1.9)),bubbles:true,pointerType:"mouse"}));await sleep(33)}}
+async function inclina(){mexe=true;const t0=performance.now();while(mexe){const t=(performance.now()-t0)/1000;
+  W().dispatchEvent(new (W().DeviceOrientationEvent)("deviceorientation",{gamma:24*Math.sin(t*1.6),beta:40+22*Math.sin(t*2.1)}));await sleep(33)}}
+const refaz=()=>D().getElementById("obra").click();
+const corta=()=>D().getElementById("cta").click();
+const DUR=window.DUR, C=window.CUE;
+const cena=f=>async k=>{const t0=performance.now(),at=ms=>sleep((ms??0)-(performance.now()-t0));return f(at,C[k]||{})};
+const PAINEL=[.598,.0,.821,.74];   // painel azul em % do quadro do board
+const S=[
+ cena(async(at,c)=>{cap("Abertura","O prédio sobe do papel");refaz();await at(4200);circ(box(".quadro",-40,[.55,.02,.84,.97]),"#ffcc33")}),
+ cena(async(at,c)=>{clear();cap("Promessa","4 palavras, o serviço inteiro");if(!V){zoomTo(".titulo",1.3);await at(1150)}spot([box(".titulo",18)]);circ(box(".titulo",26))}),
+ cena(async(at,c)=>{clear();if(!V)zoom(.888889,0,0);cap("Tricolor","Concreto, azul de planta, amarelo de obra");await at(c.concreto-200);spot([box(".hero",-6,[0,.86,.5,1])]);
+   await at(c.azul-150);spot([box(".quadro",0,PAINEL)]);circ(box(".quadro",0,PAINEL),"#ffcc33");
+   await at(c.amarelo-150);ink.innerHTML="";spot([box(".cta",10),box("#fita",4)]);circ(box(".cta",16));circ(box("#fita",6),"#ffffff");
+   await at(c.olho-200);spot([box(".cta",10)]);under(box(".cta",10),"#ffcc33")}),
+ cena(async(at,c)=>{clear();cap("Profundidade","Cada camada anda numa distância");V?inclina():mouse(1);await at(c.salta-300);circ(box(".quadro",-30,[.55,.02,.84,.97]),"#ffcc33")}),
+ cena(async(at,c)=>{mexe=false;clear();cap("Momento viral","O clique corta a fita");await at(c.tesoura-350);corta();
+   await at(c.inaugurado-300);const s=D().getElementById("selo");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}),
+ cena(async(at,c)=>{clear();if(!V){desk.style.opacity=0;$("#cel").classList.add("on");await sleep(350)}usaCel();cap("No celular","Pôster lado a lado");refaz();
+   await at(c.poster-200);usaCel();spot([box(".titulo",12),box(".quadro",-10,[.36,.0,.84,.95])]);await at(c.inclina-400);spot([]);inclina()}),
+ cena(async(at,c)=>{mexe=false;$("#cap").classList.remove("on");clear();$("#fim").classList.add("on");const ch=[...document.querySelectorAll("#fim .chip")];
+   [100,c.desejo,c.confianca,c.caminho].forEach((t,i)=>at((t??i*900)-100).then(()=>ch[i].classList.add("on")))})
+];
+window.rodar=async()=>{[fd,fp].forEach(f=>f.contentDocument.documentElement.style.scrollBehavior="auto");
+  window.__ini=Date.now();for(let i=0;i<S.length;i++){const t=performance.now();S[i](i);await sleep(DUR[i]*1000-(performance.now()-t))}window.__fim=Date.now()};
+</script></body></html>
