@@ -168,27 +168,33 @@ F = Still(f'{P}/p6_academia_hq.jpg', 2.6, 1.02, 1.12, 0.42)
 G = Clip(D.f, 4.1)  # fundo subaquático do fecho
 
 
-class PortalIntro:
-    """Zoom no ponto onde a gota pinga; o reflexo na água é a fachada da Fisio,
-    que cresce até ocupar a tela (a transição seguinte desvira e entra na fachada)."""
-    def __init__(self, clip, plate, cx=0.48 * W, cy=0.38 * H):
-        self.clip, self.cx, self.cy = clip, cx, cy
-        im = cv2.imread(plate)
-        s = max(W / im.shape[1], H / im.shape[0])
-        im = cv2.resize(im, (int(im.shape[1] * s) + 1, int(im.shape[0] * s) + 1), interpolation=cv2.INTER_AREA)
-        y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2
-        self.refl = cv2.flip(im[y0:y0 + H, x0:x0 + W], 0).astype(np.float32)  # de ponta-cabeça
+def fit_plate(path):
+    im = cv2.imread(path)
+    s = max(W / im.shape[1], H / im.shape[0])
+    im = cv2.resize(im, (int(im.shape[1] * s) + 1, int(im.shape[0] * s) + 1), interpolation=cv2.INTER_AREA)
+    y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2
+    return im[y0:y0 + H, x0:x0 + W]
+
+
+class Portal:
+    """Cena de água com zoom no ponto de impacto; o reflexo é a próxima cena,
+    que cresce na ondulação até ocupar a tela. flip=True deixa o reflexo de ponta-cabeça."""
+    def __init__(self, src, refl, t0, dur, cx, cy, flip=False, zmax=2.3, ratio0=0.34, refl_cy=0.5):
+        self.src, self.t0, self.dur, self.cx, self.cy = src, t0, dur, cx, cy
+        self.zmax, self.ratio0, self.rcy = zmax, ratio0, refl_cy
+        self.refl = (cv2.flip(refl, 0) if flip else refl).astype(np.float32)
         self.yy, self.xx = np.mgrid[0:H, 0:W].astype(np.float32)
     def get(self, t):
-        base = self.clip.get(t)
-        zp = ease((t - 0.9) / 3.0)
-        z = 1 + 2.3 * zp
+        base = self.src.get(t)
+        zp = ease((t - self.t0) / self.dur)
+        if zp <= 0: return base
+        z = 1 + self.zmax * zp
         tx = self.cx + (W / 2 - self.cx) * zp; ty = self.cy + (H / 2 - self.cy) * zp
         M = np.float32([[z, 0, tx - z * self.cx], [0, z, ty - z * self.cy]])
         bz = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
-        rp = ease((t - 1.05) / 3.05)
+        rp = ease((t - self.t0 - 0.05 * self.dur) / (1.02 * self.dur))
         if rp <= 0: return bz.astype(np.uint8)
-        rx = 45 + rp * 1.75 * H; ry = rx * (0.34 + 0.66 * rp)
+        rx = 45 + rp * 1.75 * H; ry = rx * (self.ratio0 + (1 - self.ratio0) * rp)
         dx = (self.xx - tx) / rx; dy = (self.yy - ty) / ry
         d = np.sqrt(dx * dx + dy * dy)
         mask = np.clip(1 - (d - 0.5) / 0.5, 0, 1); mask = mask * mask * (3 - 2 * mask)
@@ -196,7 +202,7 @@ class PortalIntro:
         wv = np.sin(d * rx / 22 - t * 11) * amp
         sc = 1.3 - 0.3 * rp  # o reflexo "se aproxima"
         sx = W / 2 + (self.xx - tx) / sc + wv * dx / (d + 1e-3)
-        sy = H * 0.41 + (self.yy - ty) / sc + wv * dy / (d + 1e-3)
+        sy = H * self.rcy + (self.yy - ty) / sc + wv * dy / (d + 1e-3)
         rf = cv2.remap(self.refl, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         water = np.array([150, 130, 40], np.float32)  # BGR turquesa
         rf = rf * (0.6 + 0.4 * rp) + water * (0.4 * (1 - rp))
@@ -207,7 +213,10 @@ class PortalIntro:
         return np.clip(out, 0, 255).astype(np.uint8)
 
 
-PI = PortalIntro(A, f'{P}/p2_fachada.png')
+# gota -> fachada: reflexo de ponta-cabeça (só nesta)
+PI = Portal(A, fit_plate(f'{P}/p2_fachada.png'), 0.9, 3.05, 0.48 * W, 0.38 * H, flip=True, zmax=2.3, ratio0=0.34, refl_cy=0.41)
+# piscina (subaquático) -> Pilates: reflexo em pé
+PD = Portal(D, E.get(0.0), 6.0, 1.4, 0.5 * W, 0.47 * H, flip=False, zmax=1.6, ratio0=0.55, refl_cy=0.5)
 
 
 class Montage:
@@ -228,7 +237,7 @@ MT = Montage([(Cc, 3.4), (D, 2.0), (E, 2.0), (D, 6.0)], 0.375)
 
 END0 = 26.1
 SEG = [  # (inicio, fim, fonte)
-    (0.0, 4.2, PI), (4.2, 8.8, B), (8.8, 12.2, Cc), (12.2, 19.6, D),
+    (0.0, 4.2, PI), (4.2, 8.8, B), (8.8, 12.2, Cc), (12.2, 19.6, PD),
     (19.6, 22.0, E), (22.0, 24.6, F), (24.6, END0, MT), (END0, 30.0, G)]
 TR = 0.5  # duração da transição
 TOTAL = 30.0

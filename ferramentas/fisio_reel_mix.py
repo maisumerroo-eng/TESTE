@@ -48,6 +48,7 @@ w1 = load(os.path.join(A, 'sfx_wave1.mp3')); w2 = load(os.path.join(A, 'sfx_wave
 bub = load(os.path.join(A, 'sfx_bubbly.mp3'), 0, 2.5)
 place(sfx, gota, 0.0, 0.9)
 place(sfx, fade(w2, 0.3, 0.6), 1.6, 0.45)  # mergulho no reflexo (portal)
+place(sfx, fade(w2, 0.3, 0.6), 18.0, 0.4)  # portal piscina -> Pilates
 for i, t in enumerate([4.2, 8.8, 12.2, 19.6, 22.0]):  # transições de ondulação
     place(sfx, fade(w1 if i % 2 == 0 else w2[:int(2.6 * SR)], 0.01, 0.4), t - 0.45, 0.55)
 place(sfx, gota[: int(1.5 * SR)], 13.0, 0.5)       # splash na piscina
