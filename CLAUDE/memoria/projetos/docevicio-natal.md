@@ -13,5 +13,6 @@ Caminho do hero (o que funcionou, nesta ordem):
 3. Board do Higgsfield (nano_banana_pro, 3 conceitos) -> pôster B virou HTML: listras creme, painel verde com filete dourado, "doce" e "vício" gigantes em script atrás da caneca (o logo lido em camadas), título serif pesado, selo de lacre vermelho.
 4. Celular: lado a lado como pôster (título à esquerda, caneca à direita sobre faixa verde); empilhar caneca em cima de texto foi rejeitado ("desceu").
 5. Scroll: fotos abrem em recorte, preço sobe como etiqueta (CSS view()).
+6. Produtos: as 6 seções viraram cardápio estilo app (busca, categorias fixas, linha com foto à direita, página de cada doce em <dialog> com #p-id, opções, quantidade, pedido com total no WhatsApp). Página caiu de 12,4 mil para 6,5 mil px no desktop e de 19,7 mil para 9,6 mil no celular.
 Pendências: confirmar porções e conservação (TEMPORÁRIAS no site); DDD 61 x Goiânia; onde publicar. Caneca 3D pronta (foto Runway + profundidade local). Sem CNPJ (decisão do usuário).
 Links: `docs/briefing.md`, `docs/negocio.md`, `docs/caneca.md`.

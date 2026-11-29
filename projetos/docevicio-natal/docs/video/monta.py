@@ -3,7 +3,7 @@ import json, subprocess, sys, os
 d = os.path.dirname(os.path.abspath(__file__))
 j = json.load(open(f"{d}/quadros.json"))
 ini, q = j["inicio"], sorted(j["quadros"])
-fim = ini + 74110
+fim = j["fim"]
 # quadro vigente no instante do início
 antes = [x for x in q if x[0] <= ini]
 seq = ([[ini, antes[-1][1]]] if antes else []) + [x for x in q if ini < x[0] < fim]

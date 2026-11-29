@@ -821,7 +821,7 @@ function setCat(c, rolar){
   catsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected", b.dataset.c===c));
   catsEl.querySelector(`[data-c="${c}"]`).scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
   render();
-  if(rolar){ const y = document.getElementById("cardapio").getBoundingClientRect().top + scrollY - (document.querySelector(".nav").offsetHeight) + 1;
+  if(rolar){ const y = lista.getBoundingClientRect().top + scrollY - document.querySelector(".nav").offsetHeight - document.getElementById("catBar").offsetHeight - 12;
     if(rolar==="sempre" || scrollY > y) scrollTo({top:y, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 }
 catsEl.addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; busca.value=""; setCat(b.dataset.c, true); });
