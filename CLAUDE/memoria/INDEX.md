@@ -6,7 +6,8 @@ Uma linha por projeto: slug · status · resumo. Detalhe em `projetos/<slug>.md`
 - bravo · entregue (ajustes) · BRAVO Menswear, e-commerce de conjuntos masculinos em HTML + JS puro, venda pelo WhatsApp, Vercel.
 - gta-copiloto · em andamento · Copiloto IA para GTA VI: celular lê a tela da TV e conversa por voz (Claude visão), Vercel.
 - catalogo-teste · estudo · primeiro teste de catálogo com Supabase (aprendizado).
-- docevicio-natal · em andamento · cardápio de Natal da Doce Vício melhorado; caneca Higgsfield no canto do hero aguardando créditos.
+- docevicio-natal · em andamento · hero com caneca 3D, vitrine + /cardapio, vídeo narrado; falta publicar na Vercel e confirmar DDD/porções.
+- construtora · conceito · hero mega estilizado (modo Higgsfield): "Do papel à chave", tricolor concreto/azul-planta/amarelo; cliente PENDENTE.
 
 ## Fora do repo (semente da memoria-projetos)
 - site-divino-sabor · entregue · landing do restaurante Divino Sabor (Marabá-PA), dark dourado/creme, React + Tailwind + Lucide.
