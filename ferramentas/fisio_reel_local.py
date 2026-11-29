@@ -165,7 +165,49 @@ Cc = Clip(load_clip(f'{C}/c_recepcao.mp4'), 0.8)
 D = Clip(load_clip(f'{C}/d_piscina.mp4'), 0.0)
 E = Still(f'{P}/p5_pilates_hq.jpg', 2.4, 1.02, 1.12, 0.47)
 F = Still(f'{P}/p6_academia_hq.jpg', 2.6, 1.02, 1.12, 0.42)
-G = Clip(D.f, 4.1)
+G = Clip(D.f, 4.1)  # fundo subaquático do fecho
+
+
+class PortalIntro:
+    """Zoom no ponto onde a gota pinga; o reflexo na água é a fachada da Fisio,
+    que cresce até ocupar a tela (a transição seguinte desvira e entra na fachada)."""
+    def __init__(self, clip, plate, cx=0.48 * W, cy=0.38 * H):
+        self.clip, self.cx, self.cy = clip, cx, cy
+        im = cv2.imread(plate)
+        s = max(W / im.shape[1], H / im.shape[0])
+        im = cv2.resize(im, (int(im.shape[1] * s) + 1, int(im.shape[0] * s) + 1), interpolation=cv2.INTER_AREA)
+        y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2
+        self.refl = cv2.flip(im[y0:y0 + H, x0:x0 + W], 0).astype(np.float32)  # de ponta-cabeça
+        self.yy, self.xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    def get(self, t):
+        base = self.clip.get(t)
+        zp = ease((t - 0.9) / 3.0)
+        z = 1 + 2.3 * zp
+        tx = self.cx + (W / 2 - self.cx) * zp; ty = self.cy + (H / 2 - self.cy) * zp
+        M = np.float32([[z, 0, tx - z * self.cx], [0, z, ty - z * self.cy]])
+        bz = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+        rp = ease((t - 1.05) / 3.05)
+        if rp <= 0: return bz.astype(np.uint8)
+        rx = 45 + rp * 1.75 * H; ry = rx * (0.34 + 0.66 * rp)
+        dx = (self.xx - tx) / rx; dy = (self.yy - ty) / ry
+        d = np.sqrt(dx * dx + dy * dy)
+        mask = np.clip(1 - (d - 0.5) / 0.5, 0, 1); mask = mask * mask * (3 - 2 * mask)
+        amp = 26 * (1 - rp) ** 1.5 + 3
+        wv = np.sin(d * rx / 22 - t * 11) * amp
+        sc = 1.3 - 0.3 * rp  # o reflexo "se aproxima"
+        sx = W / 2 + (self.xx - tx) / sc + wv * dx / (d + 1e-3)
+        sy = H * 0.41 + (self.yy - ty) / sc + wv * dy / (d + 1e-3)
+        rf = cv2.remap(self.refl, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        water = np.array([150, 130, 40], np.float32)  # BGR turquesa
+        rf = rf * (0.6 + 0.4 * rp) + water * (0.4 * (1 - rp))
+        k = (0.15 + 0.85 * rp ** 1.4) * mask
+        out = bz * (1 - k[..., None]) + rf * k[..., None]
+        spec = np.clip(bz - 190, 0, None) * (0.9 * (1 - rp))  # brilhos da água por cima
+        out += spec * mask[..., None]
+        return np.clip(out, 0, 255).astype(np.uint8)
+
+
+PI = PortalIntro(A, f'{P}/p2_fachada.png')
 
 
 class Montage:
@@ -182,11 +224,11 @@ class Montage:
         return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
-MT = Montage([(Cc, 3.4), (D, 2.0), (E, 2.0), (D, 6.0)], 0.375)  # fundo subaquático do fecho
+MT = Montage([(Cc, 3.4), (D, 2.0), (E, 2.0), (D, 6.0)], 0.375)
 
 END0 = 26.1
 SEG = [  # (inicio, fim, fonte)
-    (0.0, 4.2, A), (4.2, 8.8, B), (8.8, 12.2, Cc), (12.2, 19.6, D),
+    (0.0, 4.2, PI), (4.2, 8.8, B), (8.8, 12.2, Cc), (12.2, 19.6, D),
     (19.6, 22.0, E), (22.0, 24.6, F), (24.6, END0, MT), (END0, 30.0, G)]
 TR = 0.5  # duração da transição
 TOTAL = 30.0
@@ -258,7 +300,8 @@ def frame_at(t):
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                       '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
 N = int(TOTAL * FPS)
-for n in range(N):
+RNG = range(int(float(os.environ.get('T0', 0)) * FPS), int(float(os.environ.get('T1', TOTAL)) * FPS))
+for n in RNG:
     t = n / FPS
     f = frame_at(t)
     f = grade(f, t)
