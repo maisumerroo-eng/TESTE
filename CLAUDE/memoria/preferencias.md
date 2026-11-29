@@ -18,3 +18,4 @@ Só o que o usuário disse ou corrigiu. Datas absolutas.
 - Toda hero tem uma "ação na hero": momento assinatura ligado ao nicho (ex.: cortar a fita "EM OBRA"). (2026-11-29)
 - Hero tem que ficar idêntico ao board aprovado, fonte inclusive; ele compara e cobra. (2026-11-29)
 - "Pronto" = entrega completa (QA, publicar, vídeo narrado 16:9 + 9:16, prints). (2026-11-29)
+- Foco 100% na parte em construção: animação só com motivo, diferencial visível, design 100%, tudo a serviço da mensagem que prende; nada de adiantar outra parte. (2026-11-29)

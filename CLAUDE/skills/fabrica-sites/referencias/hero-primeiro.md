@@ -2,6 +2,16 @@
 
 O site é feito por partes. Primeiro só o hero, com foco total, até o usuário aprovar. Depois cada seção, do hero ao footer, uma por rodada, sob medida e pesquisada para o nicho. Todas as regras da skill (sem dado inventado, 60-30-10, QA, celular, GATE) continuam valendo dentro de cada parte. Origem: construtora "Do papel à chave" e Doce Vício.
 
+## Foco 100% na parte em construção (vale para o hero e para cada seção)
+Antes de gerar ou codar, preencha a ficha `docs/partes/<nn>-<nome>.md` (`templates/ficha-da-parte.md`) e mostre em 5 linhas ao usuário:
+1. **Mensagem**: a única coisa que a pessoa tem que sentir/entender aqui (1 frase). Tudo na parte serve a ela; o que não serve sai.
+2. **Gancho**: o que prende o olho nos primeiros 2 segundos da parte (objeto, contraste, movimento).
+3. **Diferencial**: o que só este negócio tem e o concorrente não mostra (da pesquisa do nicho). Tem que aparecer, não ficar no texto.
+4. **Animação com motivo**: cada movimento conta a mensagem (o prédio se constrói = "do papel à chave"; a fita cortada = "inauguração"). Movimento só decorativo, genérico ou repetido de outra parte: corta. No máximo 1 momento forte por parte; o resto, sutil.
+5. **Design 100%**: fiel ao board aprovado, fonte medida, 60-30-10, celular em pôster, estados de hover/toque, movimento reduzido, nada de "depois eu ajusto".
+6. **Teste de pronto da parte**: (a) desfoque o print, e o foco ainda é a mensagem? (b) alguém de fora diz o diferencial em 1 frase? (c) cada animação tem motivo escrito na ficha? (d) bate com o board na sobreposição? Só então a pergunta "posso seguir?".
+Não trabalhar em duas partes ao mesmo tempo; não adiantar a próxima seção "de bônus".
+
 ## Etapa 1: o hero
 1. **Questionário** (`templates/questionario-hero.md`): perguntas clicáveis, uma por vez, só o que ainda não se sabe. Grave em `docs/hero-briefing.md`.
 2. **Pesquisa do nicho focada no hero** (subagente `pesquisa-negocio`, 10 linhas): o que os 3 concorrentes mostram no topo, a promessa que o comprador quer ouvir, o objeto-símbolo do nicho (planta e fita de obra, caneca, chave, maleta) e o clichê a evitar.
