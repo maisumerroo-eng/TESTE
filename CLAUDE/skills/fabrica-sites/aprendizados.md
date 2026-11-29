@@ -1,7 +1,7 @@
 # Aprendizados da fabrica-sites
 
 Ler o tema da fase em curso. Regra que se provou em 2 projetos sobe para o modo, o playbook ou `qualidade.md` e sai daqui. Resumir ao passar de 80 linhas.
-Promovidas em 2026-11-29: celular lado a lado (`modos/image-to-html.md`), vitrine + /cardapio (`negocios/restaurante.md`), vídeo narrado (`referencias/video-apresentacao.md`), board para código (`referencias/board-para-codigo-3d.md`).
+Promovidas em 2026-11-29: hero primeiro + método do hero idêntico (`referencias/hero-primeiro.md`), celular lado a lado (`modos/image-to-html.md`), vitrine + /cardapio (`negocios/restaurante.md`), vídeo narrado (`referencias/video-apresentacao.md`), board para código (`referencias/board-para-codigo-3d.md`).
 
 ## Imagem e foto de produto
 - **Produto real do cliente** (fotos de celular): copie para `<projeto>/referencias/` (no `.gitignore`) e peça edição fiel: mesma peça, textura e cor, sem etiqueta ou logo de terceiros (BRAVO veio com ZARA). Apague do catálogo o que não for do cliente.
@@ -34,3 +34,4 @@ Promovidas em 2026-11-29: celular lado a lado (`modos/image-to-html.md`), vitrin
 - **Contas diferentes por caminho**: a chave injetada pelo proxy (ElevenLabs, Vercel) pode ser de outra conta, zerada ou limitada; o conector MCP do mesmo serviço costuma ser a conta do usuário. Teste um e passe para o outro antes de desistir.
 - **Vercel**: proxy limitado dá 403 ao subir arquivo. Use o conector (`authorize_team_access` gera link que o usuário aprova; depois projeto ligado ao repo com Root Directory na pasta do site) ou `scripts/deploy_vercel.py` com VERCEL_TOKEN.
 - **Bash**: o check de segurança barra heredoc enorme e encadeamento longo; grave script em arquivo no scratchpad. `window.fim` devolve o elemento de `id="fim"`: nomeie variáveis globais com prefixo (`__fim`).
+- **Edição do board no Nano Banana Pro (construtora)**: a edição desloca a imagem uns 8 px (a 1376) e muda o tom do azul em 10 a 20 pontos; meça e compense antes de empilhar camadas. Peça cada estado a partir da mesma base (não em cadeia), senão o erro soma.

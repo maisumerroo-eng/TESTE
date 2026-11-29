@@ -7,7 +7,7 @@ Uma linha por projeto: slug · status · resumo. Detalhe em `projetos/<slug>.md`
 - gta-copiloto · em andamento · Copiloto IA para GTA VI: celular lê a tela da TV e conversa por voz (Claude visão), Vercel.
 - catalogo-teste · estudo · primeiro teste de catálogo com Supabase (aprendizado).
 - docevicio-natal · em andamento · hero com caneca 3D, vitrine + /cardapio, vídeo narrado; falta publicar na Vercel e confirmar DDD/porções.
-- construtora · conceito · hero mega estilizado (modo Higgsfield): "Do papel à chave", tricolor concreto/azul-planta/amarelo; cliente PENDENTE.
+- construtora · em andamento · hero "Do papel à chave" pronto e idêntico ao board (ação: cortar a fita); próximas seções aguardam aprovação; cliente PENDENTE.
 
 ## Fora do repo (semente da memoria-projetos)
 - site-divino-sabor · entregue · landing do restaurante Divino Sabor (Marabá-PA), dark dourado/creme, React + Tailwind + Lucide.

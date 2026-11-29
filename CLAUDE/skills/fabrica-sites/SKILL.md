@@ -1,6 +1,6 @@
 ---
 name: fabrica-sites
-description: Porta única para criar ou refazer qualquer site, landing page ou loja (e-commerce, restaurante, clínica, advogado, escola, SaaS, portfólio, evento, qualquer negócio). Pesquisa o tipo de negócio a cada projeto e tem 3 modos que se combinam, Híbrido (Lovable/Figma geram CSS e imagens, HTML + JS puro), Higgsfield (produto em alta resolução e hero cinematográfico revelado no scroll) e Image to HTML (print, mockup ou board vira HTML fiel). Use para "faz um site", "landing", "loja", "site estilo X", "site cinematográfico", "hero com vídeo", "transforma esse print em site", "prompt pro Lovable", "o projeto tá pronto".
+description: Porta única para criar ou refazer qualquer site, landing page ou loja (e-commerce, restaurante, clínica, advogado, escola, SaaS, portfólio, evento, qualquer negócio). Pesquisa o tipo de negócio a cada projeto e tem 3 modos que se combinam, Híbrido (Lovable/Figma geram CSS e imagens, HTML + JS puro), Higgsfield (produto em alta resolução e hero cinematográfico revelado no scroll) e Image to HTML (print, mockup ou board vira HTML fiel). Use para "faz um site", "landing", "loja", "site estilo X", "site cinematográfico", "hero com vídeo", "transforma esse print em site", "prompt pro Lovable", "o projeto tá pronto". Trabalha por partes: hero primeiro (questionário + board no Higgsfield + ação na hero), pergunta se pode seguir, depois seção por seção até o footer.
 ---
 
 # Fábrica de sites
@@ -34,6 +34,8 @@ Uniu: operacao-site, site-hibrido-ia, regras-sites, site-de-10k, site-sem-cara-d
 Combinação típica: Higgsfield faz o hero, Image to HTML desenha as seções, o Híbrido entrega a loja com catálogo.
 
 ## Fluxo (handoff por arquivo em `<projeto>/docs/`)
+
+**Por partes (padrão desde 2026-11-29)**: siga `referencias/hero-primeiro.md`. Etapa 1 só o hero: questionário (`templates/questionario-hero.md`), pesquisa do nicho focada no topo, boards no Higgsfield (Runway se não der), hero idêntico ao board com uma **ação na hero** (momento assinatura ligado ao nicho), celular em pôster, prévia e a pergunta clicável "posso seguir para o resto do site?". Etapa 2: uma seção por rodada, do hero ao footer, cada uma pesquisada para o nicho, com board na linguagem do hero aprovado e aprovação antes da próxima. As fases F0 a F7 abaixo valem dentro de cada parte.
 
 **F0 Briefing + modo** — copie `templates/briefing.md` para `docs/briefing.md`, preencha com o que já foi dito e pergunte (clicável, uma por vez) só o que falta. Inclui os 4 ramos de material (produto real com fotos, marca inventada, negócio real sem fotos, software com capturas) e, se as imagens forem geradas, se o site declara isso. Defina modo, nível e hospedagem provável. **GATE 1: usuário aprova o briefing.**
 
@@ -71,4 +73,4 @@ Combinação típica: Higgsfield faz o hero, Image to HTML desenha as seções, 
 - Screenshots em deviceScaleFactor 1; no máximo 2 abertos por rodada.
 
 ## Arquivos
-`modos/` (3 modos) · `negocios/` (playbooks por tipo) · `qualidade.md` (proibidos, design, texto, acessibilidade) · `ux-retencao.md` (cor 60-30-10, contraste, foco, retenção ética, personalização; checklist de 8 itens, ler na F2 e na F5) · `referencias/` (board para código 3D, vídeo de apresentação narrado, scrub, leis de prompt, ffmpeg, HostGator, problemas, pacote de design) · `templates/` · `scripts/` (qa.mjs, comprimir.py, compara.py, deploy_vercel.py, video/) · `cliches.txt` · `extensoes.md` · `aprendizados.md`
+`modos/` (3 modos) · `negocios/` (playbooks por tipo) · `qualidade.md` (proibidos, design, texto, acessibilidade) · `ux-retencao.md` (cor 60-30-10, contraste, foco, retenção ética, personalização; checklist de 8 itens, ler na F2 e na F5) · `referencias/` (hero primeiro e seção por seção, board para código 3D, vídeo de apresentação narrado, scrub, leis de prompt, ffmpeg, HostGator, problemas, pacote de design) · `templates/` (briefing, questionário do hero) · `scripts/` (qa.mjs, comprimir.py, compara.py, deploy_vercel.py, video/) · `cliches.txt` · `extensoes.md` · `aprendizados.md`

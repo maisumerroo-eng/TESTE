@@ -14,3 +14,7 @@ Só o que o usuário disse ou corrigiu. Datas absolutas.
 - Comida/produto sempre exposto na home para dar desejo (vitrine 3 por fileira), com o catálogo completo em página separada. (2026-11-29)
 - Narração de vídeo: voz de vendedor, forte, amigável, confiante e humana; nada de tom calmo. (2026-11-29)
 - Quer prévia dentro do Claude (Artifact) e, para cliente, publicação na Vercel. (2026-11-29)
+- Sites por partes: hero primeiro com questionário e board no Higgsfield, foco total; só depois de ele aprovar, seção por seção até o footer, cada uma pesquisada para o nicho. Sempre perguntar se pode seguir. (2026-11-29)
+- Toda hero tem uma "ação na hero": momento assinatura ligado ao nicho (ex.: cortar a fita "EM OBRA"). (2026-11-29)
+- Hero tem que ficar idêntico ao board aprovado, fonte inclusive; ele compara e cobra. (2026-11-29)
+- "Pronto" = entrega completa (QA, publicar, vídeo narrado 16:9 + 9:16, prints). (2026-11-29)
