@@ -55,5 +55,5 @@ Procedimento para o modo Higgsfield + Image to HTML: o que a imagem mostra (faix
 5. Faixas: ângulo, largura e cor iguais; corte seco onde o board tem corte seco.
 6. Sem elemento extra e sem seção simplificada em "linha genérica" (imagegen).
 7. Movimento: só transform/opacity, hero entra uma vez, scroll volta ao rolar para cima, reduced-motion testado.
-8. Celular 390 px: mesma linguagem empilhada, sem canvas pesado, sem rolagem horizontal; peso total dentro do orçamento.
+8. Celular 390 px: pôster lado a lado (título | objeto), como pede o usuário, sem canvas pesado, sem rolagem horizontal; peso total dentro do orçamento.
 9. Quadros-chave em contact sheet (início, meio, fim) conferidos antes de entregar (iart: seek-shot/contact-sheet como ideia; rodar só scripts nossos).
