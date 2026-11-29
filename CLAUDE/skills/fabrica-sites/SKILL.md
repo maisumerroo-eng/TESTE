@@ -1,6 +1,6 @@
 ---
 name: fabrica-sites
-description: Porta única para criar ou refazer qualquer site, landing page ou loja (e-commerce, restaurante, clínica, advogado, escola, SaaS, portfólio, evento, qualquer negócio). Pesquisa o tipo de negócio a cada projeto e tem 3 modos que se combinam, Híbrido (Lovable/Figma geram CSS e imagens, HTML + JS puro), Higgsfield (produto em alta resolução e hero cinematográfico revelado no scroll) e Image to HTML (print, mockup ou board vira HTML fiel). Use para "faz um site", "landing", "loja", "site estilo X", "site cinematográfico", "hero com vídeo", "transforma esse print em site", "prompt pro Lovable".
+description: Porta única para criar ou refazer qualquer site, landing page ou loja (e-commerce, restaurante, clínica, advogado, escola, SaaS, portfólio, evento, qualquer negócio). Pesquisa o tipo de negócio a cada projeto e tem 3 modos que se combinam, Híbrido (Lovable/Figma geram CSS e imagens, HTML + JS puro), Higgsfield (produto em alta resolução e hero cinematográfico revelado no scroll) e Image to HTML (print, mockup ou board vira HTML fiel). Use para "faz um site", "landing", "loja", "site estilo X", "site cinematográfico", "hero com vídeo", "transforma esse print em site", "prompt pro Lovable", "o projeto tá pronto".
 ---
 
 # Fábrica de sites
@@ -21,6 +21,8 @@ Uniu: operacao-site, site-hibrido-ia, regras-sites, site-de-10k, site-sem-cara-d
 4. Velocidade medida e mostrada.
 5. O usuário disse que ficou como imaginou (a palavra dele).
 6. Ele sabe que a próxima mudança está a uma frase de distância: você vira o desenvolvedor de plantão.
+
+**Gatilho "o projeto tá pronto" (ou "finaliza", "pode entregar")**: sem perguntar, faça a entrega completa: (1) QA nas 2 larguras; (2) publicar (F7) e testar no ar; (3) **vídeo de apresentação narrado** com voz de vendedor (`referencias/video-apresentacao.md`), uma estratégia por cena; (4) **mostrar no celular**: cena do site rodando numa moldura de celular dentro do vídeo + versão vertical 9:16 só do celular (rolando a página real, mesma narração cortada) para o cliente ver e repassar no WhatsApp; (5) prints 390 e 1440. Entregue o link, os 2 vídeos e as pendências do cliente numa mensagem.
 
 ## Os 3 modos (escolha na F0, podem se combinar)
 | Modo | Quando | Arquivo |
