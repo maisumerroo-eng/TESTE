@@ -69,4 +69,4 @@ Combinação típica: Higgsfield faz o hero, Image to HTML desenha as seções, 
 - Screenshots em deviceScaleFactor 1; no máximo 2 abertos por rodada.
 
 ## Arquivos
-`modos/` (3 modos) · `negocios/` (playbooks por tipo) · `qualidade.md` (proibidos, design, texto, acessibilidade) · `ux-retencao.md` (cor 60-30-10, contraste, foco, retenção ética, personalização; checklist de 8 itens, ler na F2 e na F5) · `referencias/` (scrub, leis de prompt, ffmpeg, HostGator, problemas, pacote de design) · `templates/` · `scripts/` (qa.mjs, comprimir.py, compara.py) · `cliches.txt` · `extensoes.md` · `aprendizados.md`
+`modos/` (3 modos) · `negocios/` (playbooks por tipo) · `qualidade.md` (proibidos, design, texto, acessibilidade) · `ux-retencao.md` (cor 60-30-10, contraste, foco, retenção ética, personalização; checklist de 8 itens, ler na F2 e na F5) · `referencias/` (board para código 3D, scrub, leis de prompt, ffmpeg, HostGator, problemas, pacote de design) · `templates/` · `scripts/` (qa.mjs, comprimir.py, compara.py) · `cliches.txt` · `extensoes.md` · `aprendizados.md`

@@ -18,6 +18,8 @@ Nas duas rotas, briefing, pesquisa, copy e qualidade são desta skill.
 - **N2 jornada encadeada**: 4 a 7 trechos, cada um começando no último quadro real do anterior (`referencias/leis-de-prompt.md` › receita de encadeamento). Só quando o roteiro atravessa mundos diferentes. Minutos extras por trecho; diga antes.
 - **N3 coreografado**: o vídeo é desenhado para a página (pausas onde os títulos pousam). Loop do Diretor Criativo completo e `docs/pacote-de-design.md`.
 
+Board de imagem para código (faixas, painéis, texto atrás e na frente do produto, foto 3D, animação): siga `referencias/board-para-codigo-3d.md`.
+
 ## Passo a passo (N1, o caso da caneca)
 1. **Leis antes de tudo**: leia `referencias/leis-de-prompt.md`. Prompts para o gerador em inglês; conversa em português.
 2. **Imagem do produto em alta resolução**:
