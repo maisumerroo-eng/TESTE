@@ -7,21 +7,16 @@ Três entradas, um método:
 
 Saída: HTML + CSS + JS puro, encaixado na estrutura do modo Híbrido quando for loja.
 
-## Boards gerados (entrada 3)
-- **Um board horizontal por seção** (16:9 ou 3:2), nunca uma página inteira alta (o detalhe vira mingau). 6 seções = 6 boards.
-- Modelo forte de imagem (`models_explore` type image; prefira o de melhor qualidade de layout), qualidade HIGH explícita. Orce com `estimate_image_cost` e mande todos juntos com `generate_image_batch`.
-- **Escolha combinatória, gravada em `docs/briefing.md` antes do primeiro prompt** (uma opção por categoria, a mesma em todos os boards):
-  - Tema: claro imaculado (papel, creme, tinta escura) · escuro profundo (o mais gasto; precisa de um desvio) · cor sólida de estúdio (verde-garrafa, bordô, azul royal, vermelhão) · neutro premium quieto (osso, areia, pedra).
-  - Fundo: grade técnica · sólido com profundidade suave · imagem cinematográfica sangrada · textura tátil de papel/material.
-  - Tipografia: grotesca limpa · grotesca refinada · display expressiva · condensada de impacto · serifa editorial + sans · suíça racional.
-  - Hero: minimalista centralizado · dividido assimétrico · polaroids espalhadas · tipografia gigante em linha · editorial deslocado · imagem enorme com texto contido.
-  - Sistema de seções: bento modular · blocos editoriais alternados · pôsteres empilhados · galeria · grade suíça · fluxo premium assimétrico.
-  - Fio narrativo (1, em tudo): artefato/colecionável · jornada/marcos · ferramenta de precisão · sistema vivo · palco/holofote · arquivo/dossiê.
-  - Momento de segunda leitura (exatamente 1): sangria assimétrica · numeral gigante como estrutura · troca de material · nota lateral vertical · macro na cor da marca.
-- Variedade obrigatória: pelo menos 3 âncoras de composição diferentes no site. O hero **não** abre em texto à esquerda e imagem à direita (o padrão mais gasto de IA).
-- Receita do prompt: `website design mockup, desktop landing page section, [PAPEL DA SEÇÃO], [tema + palavras exatas da paleta], [tipografia] typography, [âncora de composição], [fundo], [fio narrativo], professional layout, clear hierarchy and spacing, award-winning web design, no watermark, no browser chrome`, com o título real que vai ser usado.
-- Hero: no máximo 4 elementos de texto, um ponto focal, nada de dashboard falso.
-- **Re-roll** (olhe cada board uma vez, em folha de contato): "sobreviveria no Dribbble de um estúdio ou parece template?" Genérico = re-role com direção mais forte. Até 2 re-rolls; falhou 2 vezes, troque a escolha da categoria.
+## Boards por parte (entrada 3)
+- **Hero primeiro**: 2 ou 3 boards do hero; depois **um board por seção, na rodada dela**, em tamanho grande, com o board do hero aprovado como referência (mesma paleta, faixas, fonte e tratamento). Horizontal (16:9 ou 3:2), nunca uma página alta (o detalhe vira mingau). Lote com `generate_image_batch` só se o usuário pediu o site inteiro de uma vez, com o custo dito antes.
+- **Modelo fixo**: Higgsfield `nano_banana_pro` (2 créditos, 2K), ou Runway Nano Banana Pro se o Higgsfield cair. `models_explore` só se esses falharem. Orce com `estimate_image_cost`.
+- **Decisões (7 categorias) vêm do questionário do hero**, uma opção por categoria, a mesma em todos os boards, gravadas em `docs/hero-briefing.md`:
+  - Tema, fundo, tipografia e hero: saem das perguntas de paleta, camadas e tom do título (tema: claro imaculado · escuro profundo, o mais gasto, pede um desvio · cor sólida de estúdio · neutro premium quieto).
+  - Sistema de seções (bento modular · blocos editoriais alternados · pôsteres empilhados · galeria · grade suíça · fluxo assimétrico) e fio narrativo (artefato · jornada · ferramenta de precisão · sistema vivo · palco · dossiê): decida ao fim do hero.
+  - Momento de segunda leitura (exatamente 1): sangria assimétrica · numeral gigante · troca de material · nota lateral vertical · macro na cor da marca.
+- **Por seção**: âncora de composição e modo de fundo na ficha da parte (`templates/ficha-da-parte.md`), com a regra de reprovar repetição. O hero não abre em texto à esquerda e imagem à direita em 2 colunas genéricas.
+- Receita do prompt: `website design mockup, desktop landing page section, [PAPEL DA SEÇÃO], [tema + palavras exatas da paleta], [tipografia] typography, [âncora de composição], [fundo], [fio narrativo], professional layout, clear hierarchy and spacing, award-winning web design, no watermark, no browser chrome`, com o título real. Hero: no máximo 4 elementos de texto, um ponto focal, nada de dashboard falso.
+- **Re-roll** (olhe cada board uma vez, em folha de contato): "sobreviveria no Dribbble de um estúdio ou parece template?" Genérico = re-role com direção mais forte, até 2 re-rolls; falhou 2 vezes, troque a escolha da categoria.
 - Boards ficam em `referencias/boards/` (fora da publicação e do git).
 
 ## Análise antes de codar (por seção, olhando a imagem de novo)
@@ -45,12 +40,11 @@ Saída: HTML + CSS + JS puro, encaixado na estrutura do modo Híbrido quando for
 - CTA: o board decide posição e composição; o briefing decide o rótulo. Cada CTA com identidade própria (ver `qualidade.md` › CTA).
 - Ambiguidade, nesta ordem: preserve a linguagem visual, a lógica de layout, a família de componentes, o nível de polimento; gere um close; regenere o board; só então escolha a leitura fiel mais fácil de implementar. Nunca preencha dúvida com padrão genérico.
 
-## Laço de fidelidade (entradas 1 e 2 sempre; 3 quando o board é a especificação)
-1. Monte a seção.
-2. `python3 <esta skill>/scripts/compara.py <imagem.png> <url> --saida docs/compara-<secao>` dá a similaridade (0-100), as faixas mais diferentes e uma imagem lado a lado (referência | render | diferença).
-3. Abra **só** o lado a lado, corrija as faixas apontadas, rode de novo. Máximo 3 voltas por seção.
-4. Meta: 85 ou mais em print do usuário. Boards gerados são direção, não pixel: meta é "parece o mesmo site", com o lado a lado conferido por você.
-5. Depois, 390 px: o board é desktop; o celular mantém a composição do foco lado a lado (título | produto, menor, como pôster) e só empilha o que vem depois (ações, confiança). Empilhar produto em cima do texto foi rejeitado: "desceu" o impacto (Doce Vício).
+## Laço de fidelidade
+O teste e o limite de rodadas moram na ficha: `templates/ficha-da-parte.md` › Teste de pronto (até 3 rodadas por parte). Aqui só o que é específico:
+- Print ou mockup do usuário: `python3 <esta skill>/scripts/compara.py <imagem.png> <url> --saida docs/compara-<secao>` dá similaridade (meta 85 ou mais), as faixas mais diferentes e o lado a lado; abra só o lado a lado.
+- Board gerado é a especificação visual: vale o teste da ficha, não a similaridade.
+- Celular: o board é desktop. O celular segue a pergunta 10 do questionário (testar lado a lado e outra composição a 390 px); só empilha o que vem depois (ações, confiança).
 
 ## Limites honestos
 - Print de site real: copie estrutura e ritmo, nunca textos, fotos, logo ou nome da marca.

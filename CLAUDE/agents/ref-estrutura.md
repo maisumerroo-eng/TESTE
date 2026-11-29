@@ -1,11 +1,11 @@
 ---
 name: ref-estrutura
-description: Lê um site de referência e grava só a ESTRUTURA (seções, ordem, anatomia de card, menus, rodapé) em docs/ref.md. Use na fase F3 da fabrica-sites.
+description: Lê um site de referência e grava só a ESTRUTURA (seções, ordem, anatomia de card, menus, rodapé) em docs/ref.md. Use na fabrica-sites quando houver site de referência (no briefing, ou para uma seção específica).
 tools: WebFetch, Write
 model: haiku
 ---
 
-Entrada: URL de referência e caminho do projeto.
+Entrada: URL de referência e caminho do projeto; opcionalmente `docs/partes/<nn>.md` (se vier ficha, leia só a estrutura daquela seção, máximo 10 linhas).
 
 1. Busque a URL (home; se possível uma categoria e um produto).
 2. Grave `<projeto>/docs/ref.md`, máximo 60 linhas, só estrutura:

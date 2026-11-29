@@ -1,5 +1,7 @@
 # Modo Híbrido (Lovable/Figma geram o visual, Claude gera a estrutura)
 
+**Só se o usuário pedir** loja com catálogo e deixar o visual para o Lovable. Em site por partes com board (o padrão), o CSS vem do board e este modo não entra; a estrutura de catálogo da seção 5 pode ser reaproveitada. O fluxo por partes continua valendo: hero primeiro, ficha da parte, aprovação (`referencias/hero-primeiro.md`).
+
 Por quê: CSS bonito e imagens são onde o Claude é mais fraco; estrutura fiel e JS são onde é forte. Entrega: **HTML + CSS + JS puro (ES modules), sem build**, para o usuário continuar codando.
 
 | Quem | Faz |
@@ -25,10 +27,7 @@ Por quê: CSS bonito e imagens são onde o Claude é mais fraco; estrutura fiel 
 - O conector não cancela: mensagem na fila roda e gasta. Confira se o pedido ainda vale antes de enfileirar.
 
 ## 3. Rodízio de créditos (autorizado pelo usuário)
-Em `out_of_credits`:
-1. **Não faça remix de projeto que parou no meio**: o remix retoma o prompt original inteiro e queima o crédito novo. Faça `create_project` no próximo workspace com **só** o que falta (anexe CSS e referências). Remix só para projeto com `agentFinished: true` e nada pendente.
-2. Peça só o que falta, por prioridade, com "não mexa em código".
-3. Anote qual workspace gastou o quê e conte ao usuário no fim.
+Em `out_of_credits`: não faça remix de projeto parado no meio (retoma o prompt inteiro e queima o crédito novo); `create_project` no próximo workspace com só o que falta, pedindo por prioridade e "não mexa em código". Remix só com `agentFinished: true` e nada pendente. Anote qual workspace gastou o quê. Detalhes em `aprendizados.md`.
 
 ## 4. Puxar os assets
 - Preview `id-preview--*.lovable.app` é privado (401). Faça `deploy_project` com slug `<marca>-assets` e baixe `https://<slug>.lovable.app/assets/img/<arquivo>`.
@@ -36,6 +35,7 @@ Em `out_of_credits`:
 - Baixe para `referencias/lovable/` (fora do git), inspecione em folha de contato (`montage *.jpg -thumbnail 260x260 -tile 5x`): logo de terceiros, anatomia, **cor da peça = catálogo** (ajuste `products.js` à foto). Só então promova para `assets/img/` e rode `scripts/comprimir.py`.
 
 ## 5. Estrutura
+Duas variantes. **Catálogo pequeno** (até cerca de 12 itens): as páginas abaixo. **Catálogo grande** (cardápio, loja com muitas categorias): vitrine na home (1 foto por categoria, 3 colunas também no celular) + uma página própria (`/cardapio`) com busca e categorias fixas + item em `<dialog>` com endereço próprio (`#p-id`) e pedido pronto no WhatsApp; sem `categoria.html` nem `produto.html`. Detalhes do restaurante: `negocios/restaurante.md`.
 ```
 <projeto>/
   index.html  categoria.html  produto.html  [checkout.html  admin.html]

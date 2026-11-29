@@ -1,6 +1,6 @@
 # O Pacote de Design
 
-A entrega única do Loop do Diretor Criativo da Fase 5. Um documento que segura cada decisão criativa, escrito completo ANTES de qualquer geração, e consumido pela construção na Fase 8. Quem pegar este documento não deve precisar de mais nada para construir a página certa.
+A entrega única do Loop do Diretor Criativo da etapa do hero (modo Higgsfield vídeo). Um documento que segura cada decisão criativa, escrito completo ANTES de qualquer geração, e consumido pela montagem. Quem pegar este documento não deve precisar de mais nada para construir a página certa.
 
 Duas regras governam:
 
@@ -58,7 +58,7 @@ As seções depois do assentamento, em ordem, cada uma com o texto ao pé da let
 - O momento interativo único e em qual seção ele vive.
 - O FAQ, respondendo as objeções reais encontradas na pesquisa, nas palavras dos próprios compradores.
 - O texto de citações ou depoimentos.
-- O microtexto do formulário: rótulos, placeholders, rótulo do botão, e o estado de sucesso, mais a escolha de destino do formulário num site estático (estado de sucesso só em JS, link mailto, um serviço de formulário gratuito, ou nenhum formulário; as opções vivem na Fase 8 da skill).
+- O microtexto do formulário: rótulos, placeholders, rótulo do botão, e o estado de sucesso, mais a escolha de destino do formulário num site estático (estado de sucesso só em JS, link mailto, um serviço de formulário gratuito, ou nenhum formulário; as opções vivem na montagem da skill).
 - O rodapé, com a declaração de marca fictícia quando a marca é inventada.
 
 ## 7. O plano da camada vetorial
@@ -67,8 +67,8 @@ Os elementos SVG que você vai desenhar à mão (motivos, linhas que se traçam 
 
 ## 8. A lista de engenharia
 
-Nomeie o padrão completo para a construção não poder lembrar pela metade: a busca por Blob com o anel de carregamento, a interpolação normalizada por dt, os seeks travados, as escritas de DOM com delta, o ritmo de faixas com o teste de flick, o sistema de legibilidade de quatro camadas, os cinco portões do hero estático mantidos vivos com listeners de mudança, completo-sem-o-vídeo, e o piso de qualidade, tudo em `pipeline-scrub.md`, mais o padrão site-inteiro-animado na Fase 8 da skill.
+Nomeie o padrão completo para a construção não poder lembrar pela metade: a busca por Blob com o anel de carregamento, a interpolação normalizada por dt, os seeks travados, as escritas de DOM com delta, o ritmo de faixas com o teste de flick, o sistema de legibilidade de quatro camadas, os cinco portões do hero estático mantidos vivos com listeners de mudança, completo-sem-o-vídeo, e o piso de qualidade, tudo em `pipeline-scrub.md`, mais o padrão site-inteiro-animado na montagem de `modos/higgsfield-video.md`.
 
 ## 9. A linha do gate de texto
 
-Termine o pacote com o gate, declarado para a construção herdar: cada linha voltada ao visitante acima embarca ao pé da letra, e a página construída precisa passar o gate de grep da Fase 9 (zero travessões, zero palavras de estoque, mais a varredura do corpo por sinais de IA) antes de alguém ver. Dispositivos de marca deliberados escritos neste pacote (um trio desenhado, um staccato planejado) são ofício e ficam; a varredura caça o que derivou sem convite.
+Termine o pacote com o gate, declarado para a construção herdar: cada linha voltada ao visitante acima embarca ao pé da letra, e a página construída precisa passar o gate de texto do QA (zero travessões, zero palavras de estoque, mais a varredura do corpo por sinais de IA) antes de alguém ver. Dispositivos de marca deliberados escritos neste pacote (um trio desenhado, um staccato planejado) são ofício e ficam; a varredura caça o que derivou sem convite.

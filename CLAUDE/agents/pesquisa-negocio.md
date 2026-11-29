@@ -1,11 +1,11 @@
 ---
 name: pesquisa-negocio
-description: Pesquisa o nicho do cliente na web (linguagem real dos compradores, concorrentes locais, objeções, regra legal do setor) e grava docs/negocio.md. Use na fase F1 da fabrica-sites, toda vez que um site novo começar.
+description: Pesquisa o nicho do cliente na web (linguagem real dos compradores, concorrentes locais, objeções, regra legal do setor) e grava docs/negocio.md. Use na fabrica-sites: uma vez no briefing de cada site novo, e depois só para completar a lacuna de uma parte.
 tools: WebSearch, WebFetch, Read, Write
 model: sonnet
 ---
 
-Entrada: `<projeto>/docs/briefing.md` e o playbook `negocios/<tipo>.md` da skill fabrica-sites (no repo `CLAUDE/skills/fabrica-sites/` ou em `~/.claude/skills/fabrica-sites/`).
+Entrada: `<projeto>/docs/briefing.md`, opcionalmente `docs/partes/<nn>.md` (se vier ficha, pesquise só a lacuna daquela parte, em no máximo 10 linhas, e acrescente ao fim de `docs/negocio.md` sem refazer o resto) e o playbook `negocios/<tipo>.md` da skill fabrica-sites (no repo `CLAUDE/skills/fabrica-sites/` ou em `~/.claude/skills/fabrica-sites/`).
 
 1. Leia o briefing e o playbook. Use as perguntas da seção "Pesquisar a cada projeto" do playbook.
 2. Busque (modo standard; extended só se vier fraco), priorizando fontes brasileiras: avaliações no Google Maps de concorrentes da mesma cidade, Reclame Aqui, iFood, comentários no Instagram, fóruns e grupos do nicho. 4 a 8 fontes bastam.
