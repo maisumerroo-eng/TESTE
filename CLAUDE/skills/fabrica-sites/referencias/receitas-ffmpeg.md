@@ -4,7 +4,7 @@ Comandos exatos para cada passo de processamento. Estes parâmetros são padrõe
 
 ## Disciplina de pastas
 
-Primeiro, a pasta do projeto em si: crie uma pasta nomeada para o site (o nome da marca funciona bem) num lugar combinado com o usuário, com `index.html` e `assets/` dentro, e diga ao usuário onde ela vive. Gerações brutas e cópias de revisão vivem FORA dessa pasta de publicação (por exemplo em `review/` ao lado da pasta do projeto, ou um nível acima). Só arquivos processados entram em `assets/`. Nada na pasta de publicação que não deva embarcar, nunca. O arquivo `hostgator.env` e os scripts `publicar` da Fase 10 também vivem FORA dela.
+Primeiro, a pasta do projeto em si: crie uma pasta nomeada para o site (o nome da marca funciona bem) num lugar combinado com o usuário, com `index.html` e `assets/` dentro, e diga ao usuário onde ela vive. Gerações brutas e cópias de revisão vivem FORA dessa pasta de publicação (por exemplo em `review/` ao lado da pasta do projeto, ou um nível acima). Só arquivos processados entram em `assets/`. Nada na pasta de publicação que não deva embarcar, nunca. O arquivo `hostgator.env` e os scripts `publicar` da a publicação (`referencias/publicacao.md`) também vivem FORA dela.
 
 ## O encode de scrub (o que mais importa)
 
@@ -137,3 +137,6 @@ ffmpeg -i raw-still.png -vf scale=1920:-2 -q:v 2 assets/nome-da-secao.jpg
 ## Verifique depois de cada encode
 
 Reproduza ou extraia um quadro da saída antes de usar. Uma falha silenciosa de encode pega agora é de graça; pega depois da publicação é uma republicação.
+
+## Áudio da narração (vídeo de apresentação)
+Normalize e case com o vídeo: `ffmpeg -i video.mp4 -i narra.mp3 -filter_complex "[1:a]loudnorm=I=-14:TP=-1.5,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest saida.mp4`. `loudnorm` deixa o volume de rede social (-14 LUFS); `apad` com `-shortest` evita áudio cortado ou vídeo que acaba antes da última palavra.

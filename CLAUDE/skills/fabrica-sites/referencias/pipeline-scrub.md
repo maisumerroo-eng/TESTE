@@ -1,6 +1,6 @@
 # O Pipeline de Scrub e o Padrão de Engenharia
 
-Este é o padrão comprovado para o hero controlado por scroll e o piso de qualidade ao redor dele. Use tudo, sempre. Cada regra ou criou o polimento ou preveniu um bug que realmente embarcou e foi pego.
+**Ler só se o hero for scrub** (modo "Higgsfield vídeo"; o padrão da fábrica é board, sem vídeo). Padrão comprovado para o hero controlado por scroll; o piso geral de qualidade está em `qualidade.md`. Rolagem: nativa por padrão; Lenis ou smooth-scroll só quando a seção pinada exigir, com o motivo escrito na ficha, desligado em movimento reduzido e no celular, com `ScrollTrigger.refresh()` depois de fontes e imagens (o `scroll-behavior: smooth` do site também atrapalha medição e gravação). Dentro do scrub, use tudo. Cada regra ou criou o polimento ou preveniu um bug que realmente embarcou e foi pego.
 
 ## A estrutura do hero
 
@@ -456,63 +456,23 @@ A mecânica que faz parecer desenhado em vez de truque:
 
 O segurar é um exemplo, não uma lei. Qualquer interação funciona se ela encena a ideia única da marca.
 
-## Overflow e movimento reduzido
-
-- `overflow-x: clip` no `html` E no `body`, com `hidden` declarado antes como recuo. `hidden` sozinho ainda deixa código rolar a página de lado, e um link de âncora pode deixar a página inteira deslocada.
-- Movimento reduzido é honrado POR COMPLETO: mate animações e transições em elementos e em `::before`/`::after`, zere todo `transition-delay`, mostre cada elemento coreografado no estado final pronto, e re-aplique transforms posicionais por breakpoint (um `transform: none !important` geral pode jogar um elemento posicionado de mobile para fora da tela). O vídeo não é carregado (é um dos cinco portões do hero estático).
-- Movimento reduzido é honrado AO VIVO, nas DUAS direções. Escute o evento de mudança da media query. Na virada para dentro, fixe cada elemento desenhado por scroll no estado final e pare os motores JS: linhas que se traçam terminam, contadores pulam para os alvos, interações de segurar completam. Na virada de volta, re-arme o scrub pela mesma função de portão que as cinco queries usam, para os caches resetarem e as legendas recomputarem em vez de ficarem fixadas. E desfaça tudo que o pinToFinalStates aplicou: remova as classes fixadas ou estilos inline das linhas desenhadas, dos contadores e das interações de segurar, para os motores de scroll voltarem a comandar. Re-armar o hero deixando o resto da página fixado é o meio-conserto que parece pronto e não está.
-
+## Movimento reduzido e piso (só o que é do scrub)
+Regras gerais (movimento reduzido nos 3 níveis, overflow, direção, piso de qualidade, checklist de entrega) vivem em `qualidade.md`. Aqui só o que o motor de scrub exige:
+- Reduzido: o vídeo não é carregado (é um dos cinco portões do hero estático); estado final instantâneo, sem segurar.
+- Ao vivo, nas duas direções: ao ligar, fixe cada elemento desenhado por scroll no estado final e pare os motores JS (linhas traçadas, contadores no alvo, holds prontos); ao desligar, re-arme o scrub pela MESMA função de portão das cinco queries e desfaça o que o `pinToFinalStates` aplicou. Re-armar só o hero e deixar o resto fixado é o meio-conserto que parece pronto.
 ```js
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
   if (e.matches) pinToFinalStates();   // linhas traçadas, contadores no alvo, holds prontos, motores parados
   else applyHeroMode();                // o movimento voltou: re-arma o scrub, nunca deixe os pinos para trás
 });
 ```
+- Vídeo de scrub é decorativo: `aria-hidden="true"`, sem `controls`, fora da ordem de tab (`tabindex="-1"` ou `inert` na camada do palco sticky).
+- Texto em bloco com `ch` no elemento de texto; rabos de letra (g, y, p) conferidos em todo texto mascarado.
 
-## Direção de design (o que "caro" significa)
-
-O piso de engenharia impede o site de quebrar. Esta barra impede ele de parecer feito por IA:
-
-- **Comprometa-se com UMA direção tirada do mundo do assunto** e deixe ela comandar paleta, tipo, movimento e imagem juntos, para a página e a filmagem lerem como um mundo só.
-- **Invente um elemento assinatura** único deste site e gaste o orçamento de ousadia nele. Todo o resto fica quieto para a assinatura ler. Depois teste o volume dela: se a assinatura fosse removida, a página mudaria de verdade? Se mal mudaria, não é assinatura. Gaste o orçamento de ousadia em algo cuja ausência seria notada.
-- **Duas seções vizinhas nunca dividem o mesmo esqueleto de layout.** Se duas vizinhas abrem ambas com kicker, título, lede sobre a mesma grade, remodele uma. Um visitante nunca deve sentir o mesmo molde carimbado duas vezes seguidas.
-- **Proíba os visuais que gritam "IA fez isso",** a menos que o usuário brife um explicitamente: tela creme com serifa e acento terracota, quase-preto com verde-ácido, quase-preto com acento âmbar quente e serifa de alto contraste (o padrão seguinte da fila sempre que alguém diz escuro, rico ou cinematográfico), e brutalismo de borda fininha. Uma exceção: eles são proibidos como reflexos padrão, não como assuntos. Quando um deles genuinamente É o mundo material do próprio assunto (um ateliê de cerâmica vive mesmo em creme e terracota), comprometer-se com o mundo do assunto vence. Mereça: amostre os tons da própria filmagem, invente o elemento assinatura, e fique longe do layout de molde de estoque, para a página ler como o mundo desta marca e não como o visual padrão. Diga o desvio em voz alta.
-- **O acento aparece em doses raras:** a chamada para ação, estados de foco, e um ou dois momentos de ênfase. Um acento que está em tudo não é acento.
-- **A tela nunca é `#000` ou `#fff` puros.** Tinja na direção do tratamento da filmagem.
-- **Faça a página ser um ambiente:** uma camada de fundo fixa atrás de tudo (uma deriva lenta, grão, ou brilho suave no mundo da filmagem), ciclando a 60 segundos ou mais, para rolar parecer atravessar um lugar em vez de passar por seções empilhadas.
-
-## O piso de qualidade (tudo, sempre)
-
-- Fontes enxugadas só para os pesos em uso, com `preconnect`. Display com personalidade real, texto quieto, mono para rótulos pequenos. Nunca Inter ou Roboto como display.
-- Dimensione blocos de texto em unidades `ch` no próprio elemento de texto, nunca num contêiner. Um `ch` resolve contra a fonte que o elemento herda, não a display dentro dele, então um teto de `ch` no contêiner é medido na fonte errada. Contêineres levam `px` ou `min()`. Uma construção real limitou um bloco de assentamento ao `ch` da fonte de texto e o título quebrou em três linhas.
-- Contraste real na tela: compute, não chute. 4.5:1 texto de corpo, 3:1 texto grande e bordas de interface. Cores de linha fina geralmente falham para bordas interativas; dê a elas um valor próprio mais forte.
-- Marcos semânticos: `<nav>`, `<main id="main" tabindex="-1">`, `<footer>`, um link de pular para `#main`, uma hierarquia real de títulos, e `aria-hidden="true"` nas decorações.
-- O vídeo de scrub é decorativo, então trate assim: `aria-hidden="true"` no elemento de vídeo, sem atributo `controls`, e fora da ordem de tab (`tabindex="-1"` no vídeo, ou `inert` na camada decorativa do palco sticky) para usuários de leitor de tela e teclado pousarem nas legendas e no conteúdo.
-- `:focus-visible` estilizado no acento. Alvos de toque de pelo menos 44px sob `(pointer: coarse)`, adicionados sem mudar layout: `@media (pointer:coarse){ .btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center } }`. Nunca troque o display de um elemento sem re-declarar o alinhamento; um `display:inline-flex` solto alinha rótulos de botão à esquerda e encolhe fileiras de largura cheia para o texto.
-- `<title>` real, meta description, `theme-color`, e um favicon SVG inline da marca.
-- `og:image` e `og:url` precisam de URLs absolutas, que não existem até a publicação. Deixe um comentário claro `<!-- DEPLOY STEP -->` e ajuste com a URL do ar na hora de publicar (veja `publicacao.md`).
-- Decorações nunca colidem com conteúdo: elementos posicionados absolutos ganham espaço reservado e se escondem em telas baixas com uma media query de `max-height`.
-- Fileiras de texto alinham na linha de base (`align-items: baseline`), não caixas centradas.
-
-## O checklist de autoteste (rode antes de mostrar qualquer coisa ao usuário)
-
-Audite de forma adversarial. Prove, não presuma:
-
-1. Capture o site construído em tamanho desktop e em larguras de celular (375px no mínimo; cheque 1280x800, 1440x900, 375x812, 375x667).
-2. Exercite cada botão e link. Envie o formulário e confirme o estado de resposta.
-3. Faça o scrub do hero no topo, no meio e no fim. Depois rápido. Observe engasgos, especialmente no Chrome.
-4. Rode o teste de flick no mapa de batidas: passos de roda de 120px, 240px e 360px. Cada legenda legível por 5 a 6 flicks normais, nenhuma batida pulável em 360px.
-5. Rode a auditoria de legibilidade do pior quadro: o pior pixel de cada faixa sob o texto, com o scrim aplicado, em 3.5:1 de contraste ou melhor.
-6. Prove que cada entrada realmente toca (a ordem da cascata pode matá-las em silêncio).
-7. Tente forçar a página para o lado: links de âncora, decorações largas, larguras estreitas.
-8. Rode com movimento reduzido ligado: estados finais visíveis, nenhuma requisição de vídeo. Depois vire o movimento reduzido LIGADO com a página aberta, não só antes de carregar: cada elemento desenhado por scroll fixa no estado final e os motores JS param.
-9. Carregue com o vídeo faltando: página ainda completa sobre o pôster.
-10. Cheque o console do navegador em tamanhos de desktop e celular: zero erros.
-11. Cheque os rabos das letras (g, y, p) em todo texto mascarado ou cortado em zoom de 100 por cento.
-12. **O passe de olhos frescos, por último.** Largue o checklist e olhe a página como um visitante de primeira vez com zero contexto. Cada elemento tem o lugar dele, ou algo flutua sem explicação? Algum elemento paralelo é desigual: um passo sem imagem, um cartão estilizado diferente dos irmãos? A página lê como premium e feita sob medida para esta marca, ou algum trecho lê como enchimento? Conserte o que o olho fresco pegar antes de o usuário ver. Este é um ato diferente de auditar, e pega o que auditorias não pegam.
-
-**Quando existe um navegador controlável, rode as checagens reais, não aproximações.** A rota de Chrome headless em `solucao-de-problemas.md` dá controle total de um navegador real, e quatro checagens acima só podem ser testadas de verdade assim: a emulação de toque faz `(pointer: coarse)` realmente casar, o único teste verdadeiro de três dos cinco portões do hero estático; a mídia emulada vira `prefers-reduced-motion` ao vivo no meio da sessão, o único teste verdadeiro da exigência das duas direções no passo 8; bloquear a URL do vídeo com `Network.setBlockedURLs` testa completo-sem-vídeo sem renomear arquivo nenhum; e um pressionar e soltar de mouse reais, com intervalo entre eles, testa o momento de pressionar-e-segurar como um visitante executa.
-
-Se o ambiente puder escalar revisores independentes (um segundo agente, um par de olhos fresco), aponte-os para a construção pronta também. O checklist prova o que você pensou em checar; adversários acham o que você não pensou.
-
-Reporte o que encontrou e o que consertou. A última checagem é do usuário, mas ele nunca deve ser quem acha os seus bugs.
+## Autoteste do scrub (some ao checklist de `qualidade.md`)
+1. Scrub no topo, no meio e no fim, depois rápido; observe engasgos, em especial no Chrome.
+2. Teste de flick no mapa de batidas: passos de roda de 120, 240 e 360 px; cada legenda legível em 5 a 6 flicks normais, nenhuma batida pulável em 360 px.
+3. Legibilidade do pior quadro: pior pixel de cada faixa sob o texto, com scrim, em 3.5:1 ou mais.
+4. Prove que cada entrada toca (a ordem da cascata pode matá-la em silêncio).
+5. Movimento reduzido ligado ANTES e DEPOIS de carregar; vídeo ausente (bloqueie a URL com `Network.setBlockedURLs`): página completa sobre o pôster.
+6. Emulação de toque real para `(pointer: coarse)`, mídia emulada ao vivo e pressionar/soltar de mouse real: receita de Chrome headless em `solucao-de-problemas.md`.

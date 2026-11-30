@@ -31,6 +31,7 @@ Mensagem e movimento:
 - [ ] alguém de fora diz o diferencial em 1 frase
 - [ ] cada movimento tem papel e motivo na tabela
 - [ ] movimento reduzido, hover e toque, nada de "depois eu ajusto"
+- [ ] ação na hero sobrevive a: clicar duas vezes, clicar no meio da animação, voltar no navegador e repetir (`referencias/acao-na-hero.md`)
 - [ ] `qa.mjs` zerado (falsos positivos em `docs/qa-renuncias.md`)
 
 ## Fecho

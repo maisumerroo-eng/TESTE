@@ -17,9 +17,9 @@ Esta skill governa o projeto inteiro. frontend-design, impeccable, emil-design-e
 | Momento | Leia |
 |---|---|
 | Início | `negocios/<tipo>.md`, `templates/briefing.md`, `memoria/fabrica-historico.md` (se existir) |
-| Hero | `referencias/hero-primeiro.md`, `templates/questionario-hero.md`, `templates/ficha-da-parte.md`, `modos/higgsfield.md`, `modos/image-to-html.md` (Fonte idêntica), `referencias/board-para-codigo-3d.md` A e E |
+| Hero | `referencias/hero-primeiro.md`, `referencias/hero-identico.md` (+ `scripts/hero/`), `referencias/acao-na-hero.md`, `referencias/celular.md`, `templates/questionario-hero.md`, `templates/ficha-da-parte.md`, `modos/higgsfield.md`, `modos/image-to-html.md` (Fonte idêntica), `referencias/board-para-codigo-3d.md` A e E |
 | Cada seção | `templates/ficha-da-parte.md`, o playbook do negócio, `modos/image-to-html.md` |
-| QA | `qualidade.md` (checklist) e `ux-retencao.md` (8 itens) |
+| QA | `qualidade.md` (checklist) e `ux-retencao.md` (8 itens); scripts e uso em `scripts/README.md` |
 | Pronto | `referencias/video-apresentacao.md`, `referencias/publicacao.md` |
 | Gastar crédito ou trocar de ferramenta | `referencias/custos.md` (tabela única datada e cadeia de reserva) |
 | Leis do site (CDC, LGPD, e-commerce) | `negocios/_comum-legal.md` + o específico em `negocios/<tipo>.md` |
@@ -47,7 +47,7 @@ Cada parte, nesta ordem: ficha (`templates/ficha-da-parte.md`) > dados que falta
 
 ## Entrega pronta (a única lista; os outros arquivos só apontam)
 Gatilho "o projeto tá pronto", "finaliza", "pode entregar": faça tudo sem perguntar.
-1. QA nas 2 larguras (390 e 1440), `qa.mjs` zerado e gate de texto zerado.
+1. `qa.mjs` com status OK (7 larguras, sem JS, movimento reduzido, toque, peso; falsos positivos em `docs/qa-renuncias.md`) e gate de texto zerado.
 2. Publicar (Vercel pelo conector ou HostGator, `referencias/publicacao.md`), verificar no ar com requisição real, medir e mostrar a velocidade.
 3. Vídeo de apresentação narrado 16:9, mais o 9:16 só do celular com a página real rolando (`referencias/video-apresentacao.md`).
 4. Prints 390 e 1440.

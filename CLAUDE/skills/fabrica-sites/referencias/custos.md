@@ -8,7 +8,7 @@ Fonte única. Números mudam sem aviso: antes de gastar, reconfira com `estimate
 | Base + 2 estados do board (3 edições) | 6 créditos no Higgsfield, 60 no Runway | nov/2026 |
 | Vídeo de hero (1080p, 6 s, sem áudio, só se o usuário pedir vídeo) | de uns 10 a 55 créditos conforme o modelo; cerca de 54 no mais caro | nov/2026 |
 | Narração do vídeo de apresentação (ElevenLabs) | cerca de 1 crédito por caractere | nov/2026 |
-| Runway, plano grátis | 125 créditos uma vez, com marca d'água (visto em extensoes); outro arquivo cita 500: verificar no conector antes de contar com isso | nov/2026, conflito aberto |
+| Runway, plano grátis (conta do usuário) | saldo visto pelo `whoami`: 460 antes da construtora, 320 depois (29/11/2026); quanto o plano dá de início: verificar. Nano Banana Pro 2K = 20 por imagem | 29/11/2026, conferir com `whoami` antes de gastar |
 | MuAPI | saldo 0 | 2026-11-28 |
 | Hospedagem HostGator | poucos reais por mês na promoção, mais na renovação; conferir em hostgator.com.br | verificar |
 | Publicar e republicar | sem custo | |
