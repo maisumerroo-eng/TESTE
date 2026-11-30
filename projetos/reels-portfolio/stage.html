@@ -25,6 +25,20 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(70%
 .cel .vis{position:relative;width:276px;height:616px;border-radius:33px;overflow:hidden;background:#fff}
 .cel iframe{width:390px;height:870px;border:0;transform:scale(.70769);transform-origin:0 0;position:absolute;left:0;top:0;transition:opacity .4s}
 .cel{z-index:5}
+/* capa (primeiros frames e capa do Reels): tudo importante dentro do recorte 3:4 do perfil (y 160 a 1120) */
+#capa{position:absolute;inset:0;z-index:50;overflow:hidden;transition:opacity .35s;
+  background:radial-gradient(55% 38% at 70% 58%,rgba(31,73,160,.85),transparent 72%),radial-gradient(45% 30% at 18% 70%,rgba(35,76,56,.9),transparent 70%),radial-gradient(60% 30% at 50% 8%,rgba(249,180,6,.16),transparent 70%),#0b1220}
+#capa.sai{opacity:0}
+#capa .kick{position:absolute;left:44px;top:176px;font-weight:700;font-size:22px;letter-spacing:.18em;color:#0b1220;background:#f9b406;padding:5px 14px;border-radius:6px}
+#capa h1{position:absolute;left:40px;right:30px;top:222px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:104px;line-height:.94;text-transform:uppercase;color:#f3eee7;letter-spacing:-.005em}
+#capa h1 em{font-style:normal;color:#f9b406}
+#capa .predio{position:absolute;left:262px;top:520px;width:450px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+#capa .caneca{position:absolute;left:22px;top:600px;width:310px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.65));transform:rotate(-6deg)}
+#capa .fita{position:absolute;left:-40px;top:826px;width:820px;height:66px;transform:rotate(-8deg);background:linear-gradient(180deg,#ffc928,#f9b406 45%,#e2a000);display:flex;align-items:center;overflow:hidden;box-shadow:0 14px 22px -8px rgba(0,0,0,.6);z-index:1}
+#capa .fita span{font-family:Anton,sans-serif;font-size:40px;color:#0b1220;white-space:nowrap;letter-spacing:.02em;transform:skewX(-6deg);padding-left:20px}
+#capa .caneca{z-index:2}#capa .predio{z-index:0}
+#capa .sub{position:absolute;left:44px;right:44px;top:944px;font-weight:600;font-size:27px;color:#f3eee7}
+#capa .cta{position:absolute;left:44px;top:990px;font-weight:700;font-size:30px;color:#0b1220;background:#f9b406;padding:13px 28px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(249,180,6,.6)}
 /* marcas */
 svg#ov{position:absolute;inset:0;width:720px;height:1280px;pointer-events:none;z-index:15}
 /* lista do diferencial */
@@ -46,6 +60,15 @@ svg#ov{position:absolute;inset:0;width:720px;height:1280px;pointer-events:none;z
 <div id="duo">
   <div class="tela cel" id="c1"><div class="vis"><iframe id="dvP" src="dv/index.html"></iframe><iframe id="dvC" src="dv/cardapio/index.html" style="opacity:0"></iframe></div></div>
   <div class="tela cel" id="c2"><div class="vis"><iframe id="csP" src="cs/index.html"></iframe></div></div>
+</div>
+<div id="capa">
+  <span class="kick">DOCERIA + CONSTRUTORA</span>
+  <h1>Site com cara<br>de <em>marca<br>grande</em></h1>
+  <img class="predio" src="capa/predio.webp" alt="">
+  <img class="caneca" src="capa/caneca.webp" alt="">
+  <div class="fita"><span>EM OBRA • EM OBRA • EM OBRA • EM OBRA • EM OBRA</span></div>
+  <span class="sub">Veja o clique que corta a fita</span>
+  <span class="cta">Manda QUERO no direct</span>
 </div>
 <svg id="ov"><g id="ink"></g></svg>
 <div id="fim"><div><b>Seu site<br>pode ser<br>assim</b><span class="pill" id="pill">Chama no direct</span></div></div>
@@ -76,7 +99,7 @@ function rola(id,y,ms){const w=win(id),y0=w.scrollY,t0=performance.now();return 
 const DUR=window.DUR, C=window.CUE;
 const cena=f=>async k=>{const t0=performance.now(),at=ms=>sleep((ms??0)-(performance.now()-t0));return f(at,C[k]||{})};
 const S=[
- cena(async(at,c)=>{leg("Portfólio","Sites com cara de marca grande");tam("c1","mini");tam("c2","mini");mostra("jd","c1");mouse("dvD");inclina("dvP");await at((DUR[0]*1000)/2-150);mostra("jc","c2");doc("csD").getElementById("obra").click();doc("csP").getElementById("obra").click()}),
+ cena(async(at,c)=>{setTimeout(()=>$("#capa").classList.add("sai"),1500);leg("Portfólio","Sites com cara de marca grande");tam("c1","mini");tam("c2","mini");mostra("jd","c1");mouse("dvD");inclina("dvP");await at((DUR[0]*1000)/2-150);mostra("jc","c2");doc("csD").getElementById("obra").click();doc("csP").getElementById("obra").click()}),
  cena(async(at,c)=>{leg("Doce Vício · PC e celular","A caneca virou a estrela");mostra("jd","c1");await at(c.vapor-200);circ(box("dvD",".mug3d",-10));await at(c.titulo-200);limpa();circ(box("dvD",".hero__titulo",14),"#ffffff")}),
  cena(async(at,c)=>{mexe.dvD=false;limpa();leg("Doce Vício · celular","Mesmo impacto no bolso");tam("c1","grande");mostra("c1");
    await at(1000);const v=doc("dvP").getElementById("vitrine");rola("dvP",v.getBoundingClientRect().top+win("dvP").scrollY-40,900);
