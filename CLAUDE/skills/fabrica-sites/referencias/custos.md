@@ -19,3 +19,5 @@ Ordem: Higgsfield `nano_banana_pro` > Runway Nano Banana Pro (logo do cliente co
 - Modelos pequenos rodam em CPU local, sem cota: profundidade (Depth Anything V2 Small em ONNX), recorte (rembg), Whisper tiny.
 - Lovable: crédito pode acabar no meio do build e mensagem na fila gasta mesmo assim. O que fazer está em `modos/hibrido-lovable.md`.
 - Contas diferentes por caminho: a chave injetada pelo proxy (ElevenLabs, Vercel) pode ser de outra conta, zerada ou limitada; o conector MCP do mesmo serviço costuma ser a conta do usuário. Teste um e passe para o outro antes de desistir.
+
+Saldos vistos em 01/12/2026: Runway no limite da conta; Krea 0; ElevenLabs 2 de 10000 (renova no ciclo mensal); Canva gerou imagem (limite renovado em 01/12); Higgsfield pede reautorização em claude.ai > Conectores.

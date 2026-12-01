@@ -29,3 +29,8 @@ Uma linha por projeto: slug · status · resumo. Detalhe em `projetos/<slug>.md`
 - prompt-vendedor-chatgpt · ideia · treinar o ChatGPT como vendedor de elite.
 
 Status dos itens "fora do repo" vieram da semente da skill; corrigir quando o usuário falar deles.
+- bungeegyn · conceito · 2 boards de hero (A "Leve como voar." recomendado; B "Se exercitar pode ser leve."); paleta creme/ameixa/rosa; WhatsApp do site atual parece de teste. Aguarda escolha.
+- bazel-variedades · conceito · 2 boards (A "Uma loja inteira numa caixa." recomendado; B tem marcas reais nos produtos, não usar sem editar); paleta branco/azul royal/tangerina. Aguarda escolha.
+- domingarden · conceito · 1 board no Canva (media MAHcgnSMQlg) "Flores que dizem por você."; nenhum dado público achado; paleta creme rosado/verde-azulado/coral.
+- reels-portfolio · pronto · Reels 9:16 narrado (Doce Vício + construtora) com capa e legenda do post.
+
