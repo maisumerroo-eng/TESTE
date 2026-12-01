@@ -29,7 +29,7 @@
 | Assunto | Skill |
 |---|---|
 | código, bug, git, deploy, terminal | `regras-codigo` |
-| site, loja, landing, UI, CSS, print para HTML | `fabrica-sites` (porta única; modos Híbrido, Higgsfield, Image to HTML) |
+| site, loja, landing, UI, CSS, print para HTML | `fabrica-sites` (porta única; modos Higgsfield, Image to HTML, Fluido, Híbrido) |
 | imagem, vídeo, áudio, 3D, IA generativa | `regras-midia` |
 | texto, copy, post, e-mail, anúncio, roteiro | `regras-texto` |
 | pesquisa, comparação, "qual o melhor", notícias | `regras-pesquisa` |
