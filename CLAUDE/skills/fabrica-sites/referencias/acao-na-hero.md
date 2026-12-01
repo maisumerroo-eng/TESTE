@@ -5,11 +5,13 @@ A ação é o momento assinatura (construtora corta a fita no botão; Doce Víci
 ## 1. Função pura do tempo e máquina de estados (E01)
 - Escreva cada beat como `pose(t_ms)` pura, sem encadear tweens. Um relógio mestre; o mesmo código serve ao site, ao QA (congelar quadros) e ao vídeo.
 - Estados: `parado > antecipação > ação > assentar`. Um toque = um beat; o botão ignora clique enquanto ocupado. Cada execução cancela a anterior em vez de empilhar.
+- Se a ação se arrasta (puxar a fita, girar o objeto com o dedo), a parte do dedo é mola interrompível com velocidade de soltura e borda elástica (`modos/fluido.md`); o beat de clique continua `pose(t)`.
 - Repetição depois de pronta: pula a antecipação, e a peça volta (a fita reaparece).
 
 ## 2. Números a 50% de intensidade (E02)
 - Antecipação: 5 a 15% do movimento principal, 150 a 400 ms, em direção oposta.
 - Impacto: acelera para dentro do contato (potência 2,6 a 3,2), nunca ease-out. Golpe de 1 a 3 quadros: flash com opacidade máxima 0,85 caindo em 40 a 90 ms, tremor curto.
+- Vibração opcional no impacto, no mesmo quadro do visual: `navigator.vibrate?.(10)`.
 - Sobra (follow-through) de 60 a 150 ms. Atraso por peça de 0 a 150 ms, amplitude ±30%, semente fixa (o vídeo repete igual).
 
 ## 3. Laço de convite sem cansar (E04)
@@ -18,6 +20,7 @@ A ação é o momento assinatura (construtora corta a fita no botão; Doce Víci
 
 ## 4. Estado estático e relógio de segurança (E18)
 - Classe `mo-js` no `<head>`; `setTimeout` de uns 2,5 s marca `mo-safe`, que mostra o estado final se o módulo falhar. Entrada da hero com guarda de uns 700 ms (palavra nunca fica escondida esperando JS).
+- Giroscópio: no iOS só funciona depois de `DeviceOrientationEvent.requestPermission()` chamado dentro de um toque (ex. primeiro toque na hero); sem permissão, segue no mouse/dedo. Android e desktop não pedem.
 - Cada momento tem versão fixa para celular e para movimento reduzido; pode rodar leve no celular quando for só transform, clip ou cor.
 
 ## 5. Congelar em qualquer instante (E05)

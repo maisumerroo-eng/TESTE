@@ -32,6 +32,7 @@ Mensagem e movimento:
 - [ ] cada movimento tem papel e motivo na tabela
 - [ ] movimento reduzido, hover e toque, nada de "depois eu ajusto"
 - [ ] ação na hero sobrevive a: clicar duas vezes, clicar no meio da animação, voltar no navegador e repetir (`referencias/acao-na-hero.md`)
+- [ ] gesto (se houver): segue o dedo 1:1, pode ser agarrado no meio da volta, solta com a velocidade do dedo, resiste na borda (`modos/fluido.md` §11)
 - [ ] `qa.mjs` zerado (falsos positivos em `docs/qa-renuncias.md`)
 
 ## Fecho

@@ -23,7 +23,7 @@ Esta skill governa o projeto inteiro. frontend-design, impeccable, emil-design-e
 | Pronto | `referencias/video-apresentacao.md`, `referencias/publicacao.md` |
 | Gastar crédito ou trocar de ferramenta | `referencias/custos.md` (tabela única datada e cadeia de reserva) |
 | Leis do site (CDC, LGPD, e-commerce) | `negocios/_comum-legal.md` + o específico em `negocios/<tipo>.md` |
-Só se pedido: `modos/higgsfield-video.md` (vídeo/scrub), `modos/hibrido-lovable.md` (loja com Lovable), `referencias/solucao-de-problemas.md` (travou).
+Parte com gesto (arrastar, gaveta, sheet, carrossel): `modos/fluido.md`. Só se pedido: `modos/higgsfield-video.md` (vídeo/scrub), `modos/hibrido-lovable.md` (loja com Lovable), `referencias/solucao-de-problemas.md` (travou).
 
 ## Modos
 | Modo | Quando | Arquivo |
@@ -31,6 +31,7 @@ Só se pedido: `modos/higgsfield-video.md` (vídeo/scrub), `modos/hibrido-lovabl
 | **Higgsfield** (padrão) | todo site: boards nano_banana_pro, hero idêntico ao board, ação na hero | `modos/higgsfield.md` |
 | **Higgsfield vídeo** | só se o usuário pedir vídeo ou hero que revela no scroll | `modos/higgsfield-video.md` |
 | **Image to HTML** | o usuário manda print, mockup ou Figma; também é o método de montagem dos boards | `modos/image-to-html.md` |
+| **Fluido** | camada sobre qualquer modo: "estilo Apple", gaveta, sheet, carrossel ou ação arrastável | `modos/fluido.md` |
 | **Híbrido** | só se o usuário pedir loja com catálogo e visual pelo Lovable | `modos/hibrido-lovable.md` |
 
 ## Fluxo: por partes, sem pedir o site inteiro de uma vez

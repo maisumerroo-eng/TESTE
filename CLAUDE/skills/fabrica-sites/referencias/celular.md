@@ -14,6 +14,7 @@ Vale para a hero e para cada parte. O celular é parte do design, não consequê
 - `-webkit-tap-highlight-color: transparent`; `touch-action: manipulation` em controles; campos com `font-size: 16px` (senão o iOS dá zoom); `user-select: none` só em controles; `theme-color` por esquema claro e escuro.
 - `:hover` só em `(hover:hover) and (pointer:fine)`; feedback no `:active` ou `pointerdown`.
 - Canvas e WebGL: `touch-action: pan-y` (não rouba a rolagem), sem canvas pesado (WebGL vira still), 0x0 guardado na primeira carga.
+- Gaveta, sheet e carrossel arrastáveis: limiar de 10 px, arraste 1:1, soltura com velocidade e destino projetado, borda elástica (`modos/fluido.md`).
 - Fileira de miniaturas: `flex: 1 1 0; min-width: 0`. Overflow horizontal zero a 320 px (`qa.mjs`).
 - Teste em aparelho de verdade quando possível; emulação não pega barra de endereço nem teclado.
 

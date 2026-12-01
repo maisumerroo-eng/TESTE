@@ -31,12 +31,12 @@ Fonte única de proibidos e checklist. Lista de palavras: `cliches.txt` (o `qa.m
 
 ## Fazer
 - **Estrutura**: seções escolhidas pelo que converte este negócio (`negocios/<tipo>.md`), não por receita. Ritmo variado: larga e estreita, texto à esquerda e à direita, lista e editorial. Pelo menos 3 âncoras de composição. Escala fixa de espaço (4/8/16/24/48/96).
-- **Tipografia**: no máximo 2 famílias (mais uma mono para rótulos, se fizer sentido). Nunca Inter/Roboto/Arial como display. Hierarquia por tamanho, peso e espaço, não por cor e sombra.
+- **Tipografia**: no máximo 2 famílias (mais uma mono para rótulos, se fizer sentido). Nunca Inter/Roboto/Arial como display. Hierarquia por tamanho, peso e entrelinha juntos, não por cor e sombra. Espaçamento por tamanho, nunca um valor só: display grande negativo (cerca de -0,02em), corpo 0, texto pequeno levemente positivo; entrelinha inversa (título 1,0 a 1,1, corpo 1,5). Espaços em `rem` para o texto ampliado não quebrar o layout.
 - **Cor**: tricolor 60-30-10 explicada pela teoria das cores (60 = cor do material do nicho, 30 = marca ou painel, 10 = complementar só na ação; `ux-retencao.md` §1). Contraste AA, inclusive texto sobre objeto ou faixa. Tokens no `:root`; nenhuma cor solta no meio do CSS.
 - **Texto**: específico do negócio (serviço real, bairro, diferencial verificável), na voz da marca e nas palavras dos compradores (`docs/negocio.md`). Frases curtas. Uma luxuosa e uma streetwear são ambas simples, mas não soam iguais.
 - **Imagem**: fotos reais do cliente sempre que houver; geradas no mesmo mundo (paleta, luz, tratamento) entre si; `object-position` por imagem para o celular não cortar o rosto; `width`/`height` ou `aspect-ratio`; `loading="lazy"` abaixo da dobra.
 - **CTA com identidade**: nada de `.btn-primary` carimbado na página toda. Cada CTA desenhado no componente dono dele, com interação própria (link cuja seta percorre uma linha, rótulo que se abre revelando o destino, carimbo que "imprime" no clique, cupom que "rasga" no hover, alvo de visor que fecha em volta do rótulo). Teste: cubra o rótulo, dá para saber de qual site é o botão?
-- **Microinteração** discreta que mostra o que é clicável (hover, foco, transição curta).
+- **Microinteração** discreta que mostra o que é clicável (hover, foco, transição curta). Feedback no `pointerdown` (`:active`), não no fim do clique. Menu e popover nascem do botão (`transform-origin` no gatilho) e saem pelo mesmo caminho que entraram. Gesto de arrastar: `modos/fluido.md`.
 
 ## Técnica
 - HTML semântico, títulos em ordem, `alt` em toda imagem, foco visível, área de toque de 44 px (`qa.mjs` mede), Esc fecha drawer e modal. Marcos: `<nav>`, `<main id="main" tabindex="-1">`, `<footer>`, link de pular para `#main`, `aria-hidden="true"` em decoração.
@@ -53,7 +53,7 @@ Fonte única de proibidos e checklist. Lista de palavras: `cliches.txt` (o `qa.m
 - Escreva o efeito elaborado dentro de `@media (prefers-reduced-motion: no-preference)` (opt-in). Rede global com `0.01ms`, nunca `0s` (quebra JS que espera `transitionend`). Nunca `transform: none !important` geral: reaplique os transforms posicionais por breakpoint.
 - Três níveis: remove parallax, zoom grande, rotação 3D, pino, marquee, giroscópio e rotação automática; encurta o resto para fade de até 200 ms; mantém fade de cor e foco. Vídeo e WebGL pesado não carregam: vale o still.
 - Estado final visível: sem JS e com movimento reduzido nada fica invisível (`qa.mjs` confere os dois). Mecanismo e relógio de segurança: `referencias/acao-na-hero.md`.
-- Vale ao vivo, nas duas direções: ouça `matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', ...)`; ao ligar, fixe os estados finais e pare os motores JS; ao desligar, desfaça o que fixou. Vidro e blur: trate `prefers-reduced-transparency` e `prefers-contrast: more`.
+- Vale ao vivo, nas duas direções: ouça `matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', ...)`; ao ligar, fixe os estados finais e pare os motores JS; ao desligar, desfaça o que fixou. Vidro e blur: trate `prefers-reduced-transparency` (vira sólido) e `prefers-contrast: more` (fundo quase sólido e borda marcada); nunca vidro claro sobre vidro claro (`modos/fluido.md` §8).
 
 ## Direção e piso (vale para todo site, vídeo ou não)
 - Uma direção tirada do mundo do assunto comanda paleta, tipo, movimento e imagem. Um elemento assinatura: se o removesse e a página mal mudasse, não é assinatura. Duas seções vizinhas nunca com o mesmo esqueleto. Acento em dose rara (ação, foco, 1 ou 2 ênfases). Tela nunca `#000` ou `#fff` puros.

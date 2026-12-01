@@ -6,3 +6,6 @@
 - `recorta_fundo.py`, `quadros_alfa.py`: objeto sobre fundo liso para PNG/WebM com alfa (scrub, foto quase 3D).
 - `video/`: `cues.py` (cenas por `cenas.json`), `stage.html` (palco), `grava.js`, `monta.py` (`referencias/video-apresentacao.md`).
 - `deploy_vercel.py`: publicação (`referencias/publicacao.md`).
+
+## fluido/
+- `mola.js`: mola interrompível estilo Apple (amortecimento + resposta), `projeta` (destino do gesto), `elastico` (borda), `velocidadeDe` (soltura). Uso em `modos/fluido.md`.
