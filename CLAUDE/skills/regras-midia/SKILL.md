@@ -13,6 +13,7 @@ description: Regras para gerar imagem, vídeo, áudio, voz e 3D com IA (Lovable,
 5. Higgsfield precisa estar autorizado nos conectores do claude.ai. Sem autorização: Lovable ou Figma.
 
 ## Prompt de imagem
+5b. Prompt longo e detalhado, nunca curto (curto sai fraco): cena, cada elemento com posição, material, luz, paleta com hex, texto exato entre aspas e o que não pode aparecer. Economizar token na conversa, não no prompt.
 6. Uma direção de arte fixa, repetida igual em todo prompt (luz, paleta, fundo, lente, grão).
 7. Descrever a peça/produto igual em todos os prompts; trocar só a variável (cor, pose).
 8. Sem texto, sem logo, sem marca real na imagem: dizer isso no prompt.

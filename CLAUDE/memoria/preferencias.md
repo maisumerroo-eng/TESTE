@@ -21,3 +21,4 @@ Só o que o usuário disse ou corrigiu. Datas absolutas.
 - Foco 100% na parte em construção: animação só com motivo, diferencial visível, design 100%, tudo a serviço da mensagem que prende; nada de adiantar outra parte. (2026-11-29)
 - Paleta: o Claude estuda a teoria das cores e propõe; sempre 3 cores com contraste forte no hero, explicando o porquê. (2026-11-29)
 - Modo padrão de site: Higgsfield (board -> hero idêntico). "Higgsfield vídeo" e Híbrido (Lovable) só quando ele pedir. (2026-11-29)
+- Prompt de imagem sempre longo e detalhado (camadas, posições, hex, texto exato, luz, material, proibidos); prompt curto fica fraco. (2026-12-01)
