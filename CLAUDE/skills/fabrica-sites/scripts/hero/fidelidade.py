@@ -3,6 +3,7 @@ Faz sozinho a análise que o usuário fazia à mão (prints lado a lado, "o dent
 
 Uso:
   python3 fidelidade.py BOARD.png URL SAIDA_DIR [--largura 1440] [--regioes regioes.json] [--espera 3500]
+         [--seletor '#s1'] [--coluna-texto 0.55,0.95]   (seção: o elemento deve ter a proporção do board)
 
 - Captura a URL na MESMA proporção do board (largura x largura*H/W), deviceScaleFactor 1,
   com prefers-reduced-motion: reduce (estado final, sem paralaxe nem entrada), e uma segunda
@@ -27,7 +28,7 @@ import argparse, json, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
-def captura(url, w, h, saida, espera, reduz):
+def captura(url, w, h, saida, espera, reduz, seletor=None):
     js = f"""
 const {{chromium}}=require('playwright');
 (async()=>{{const b=await chromium.launch();
@@ -35,7 +36,9 @@ const p=await b.newPage({{viewport:{{width:{w},height:{h}}},deviceScaleFactor:1,
 const erros=[];p.on('pageerror',e=>erros.push(e.message));
 await p.goto({json.dumps(url)},{{waitUntil:'networkidle'}});await p.waitForTimeout({espera});
 await p.mouse.move(-10,-10);await p.waitForTimeout(400);
-await p.screenshot({{path:{json.dumps(saida)}}});
+const sel={json.dumps(seletor)};
+if(sel){{const el=p.locator(sel);await el.scrollIntoViewIfNeeded();await p.waitForTimeout(1200);await el.screenshot({{path:{json.dumps(saida)}}});}}
+else await p.screenshot({{path:{json.dumps(saida)}}});
 console.log(JSON.stringify({{erros}}));await b.close();}})();"""
     f = tempfile.NamedTemporaryFile('w', suffix='.js', delete=False); f.write(js); f.close()
     env = dict(os.environ); env['NODE_PATH'] = subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()
@@ -52,10 +55,10 @@ def fase(a, b):
     if x > W // 2: x -= W
     return -int(x), -int(y)
 
-def linhas_texto(arr, x_max):
+def linhas_texto(arr, x_min, x_max):
     r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
     ink = (arr.mean(2) < 110) | ((r > 200) & (g < 120) & (b < 100))
-    ink[:, x_max:] = False
+    ink[:, x_max:] = False; ink[:, :x_min] = False
     rows = np.where(ink.sum(1) > 2)[0]
     if not len(rows): return []
     out = []; s = p = rows[0]
@@ -72,14 +75,16 @@ def main():
     ap.add_argument('board'); ap.add_argument('url'); ap.add_argument('saida')
     ap.add_argument('--largura', type=int, default=1440); ap.add_argument('--regioes')
     ap.add_argument('--desfoque', type=float, default=1.5); ap.add_argument('--limiar', type=int, default=32)
-    ap.add_argument('--espera', type=int, default=3500); ap.add_argument('--coluna-texto', type=float, default=0.39,
-                    help='fração da largura onde termina a coluna de texto (padrão 0.39)')
+    ap.add_argument('--espera', type=int, default=3500); ap.add_argument('--coluna-texto', default='0,0.39',
+                    help='faixa x da coluna de texto em fração da largura, "ini,fim" (padrão 0,0.39)')
+    ap.add_argument('--seletor', help='compara só este elemento (seção) em vez do topo da página')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
     bd = Image.open(a.board).convert('RGB'); W = a.largura; H = round(W * bd.height / bd.width)
     cap = os.path.join(a.saida, 'captura.png'); cap_mov = os.path.join(a.saida, 'captura-movimento.png')
-    info = captura(a.url, W, H, cap, a.espera, True); captura(a.url, W, H, cap_mov, a.espera, False)
+    info = captura(a.url, W, H, cap, a.espera, True, a.seletor); captura(a.url, W, H, cap_mov, a.espera, False, a.seletor)
     bdr = bd.resize((W, H), Image.LANCZOS); bdr.save(os.path.join(a.saida, 'board.png'))
     st = Image.open(cap).convert('RGB')
+    if st.size != (W, H): st = st.resize((W, H), Image.LANCZOS)
     Image.blend(bdr, st, .5).save(os.path.join(a.saida, 'mistura-50.png'))
     from PIL import ImageFilter
     # desfoque leve nos dois: mede forma e posição, não serrilhado de fonte nem ruído JPEG do board
@@ -106,7 +111,8 @@ def main():
     for t in tiles: P.paste(t, (0, y)); y += t.height + 8
     P.save(os.path.join(a.saida, 'piores.png'))
     # texto
-    xm = int(W * a.coluna_texto); B = linhas_texto(np.asarray(bdr).astype(int), xm); S = linhas_texto(np.asarray(st).astype(int), xm)
+    c0, c1 = [float(v) for v in str(a.coluna_texto).split(',')] if ',' in str(a.coluna_texto) else (0.0, float(a.coluna_texto))
+    B = linhas_texto(np.asarray(bdr).astype(int), int(W * c0), int(W * c1)); S = linhas_texto(np.asarray(st).astype(int), int(W * c0), int(W * c1))
     tx = []
     for k in range(max(len(B), len(S))):
         b = B[k] if k < len(B) else None; s = S[k] if k < len(S) else None
