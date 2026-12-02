@@ -176,3 +176,14 @@
   .rodape p,.rodape a{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.s1-dente,.s1-braco,.s7-dente{animation:none}}
+
+/* barra de agendar: só celular, entra quando a hero sai da tela */
+.barra-agendar{display:none}
+@media (max-width:720px){
+  .barra-agendar{display:flex;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:58px;justify-content:center;
+    font-size:18px;--sh:5px;border-width:2.5px;gap:12px;translate:0 140%;transition:translate .45s var(--mola)}
+  .barra-agendar .cta-seta{width:22px;height:22px}
+  body.passou-hero .barra-agendar{translate:0 0}
+  body.no-fim .barra-agendar{translate:0 140%}
+}
+@media (prefers-reduced-motion:reduce){.barra-agendar{transition:none}}

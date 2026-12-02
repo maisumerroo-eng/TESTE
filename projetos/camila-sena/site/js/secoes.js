@@ -49,3 +49,10 @@ if (frase) {
   if (reduz.matches || !('IntersectionObserver' in window)) frase.classList.add('acesa');
   else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { frase.classList.add('acesa'); o.disconnect(); } }, { threshold: .6 }).observe(frase);
 }
+
+// barra de agendar (celular): aparece depois da hero e some no bloco final, que já tem o botão grande
+const heroEl = document.querySelector('[data-hero]'), fimEl = document.querySelector('.s7');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => document.body.classList.toggle('passou-hero', !e.isIntersecting), { threshold: .15 }).observe(heroEl);
+  if (fimEl) new IntersectionObserver(([e]) => document.body.classList.toggle('no-fim', e.isIntersecting), { threshold: .25 }).observe(fimEl);
+}

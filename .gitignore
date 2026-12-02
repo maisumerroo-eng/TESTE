@@ -7,3 +7,7 @@ __pycache__/
 projetos/*/docs/fidelidade/r*/
 projetos/*/docs/fidelidade/final/*.png
 projetos/*/docs/fidelidade/*-r*/
+projetos/*/docs/video/quadros*
+projetos/*/docs/video/*.mp4
+projetos/*/docs/video/*.mp3
+projetos/*/docs/video/lista-*

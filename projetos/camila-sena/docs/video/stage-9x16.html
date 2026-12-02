@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;1000&display=swap">
+<style>
+:root{--ceu:#DCEBFF;--tomate:#F04A2E;--limao:#E6F23A;--tinta:#14204A}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:var(--ceu);font-family:Nunito,sans-serif}
+#fp{position:absolute;left:0;top:0;width:390px;height:558px;border:0;border-bottom:4px solid var(--tinta);transform:scale(1.84615);transform-origin:0 0}
+.cap{position:absolute;left:40px;right:40px;top:1072px;padding:16px 24px 18px;background:var(--limao);border:4px solid var(--tinta);border-radius:24px;box-shadow:8px 8px 0 var(--tinta);opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tomate)}
+.cap strong{display:block;font-weight:1000;font-size:44px;line-height:1.02;color:var(--tinta)}
+#fim{position:absolute;inset:0;display:grid;place-items:center;background:rgba(220,235,255,.95);opacity:0;transition:opacity .8s;text-align:center;color:var(--tinta)}
+#fim.on{opacity:1}
+#fim h2{margin:0 0 26px;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--tomate)}
+#fim ul{list-style:none;padding:0;margin:0 0 40px;display:grid;gap:14px;justify-items:center}
+#fim li{background:#fff;border:4px solid var(--tinta);border-radius:999px;padding:12px 30px;font-weight:800;font-size:32px}
+#fim .seguir{display:inline-block;background:var(--limao);border:5px solid var(--tinta);border-radius:999px;box-shadow:10px 10px 0 var(--tinta);padding:22px 44px;font-weight:1000;font-size:54px;rotate:-3deg}
+</style></head><body>
+<iframe id="fp" src="../../site/index.html"></iframe>
+<div class="cap" id="cap"><small id="n"></small><strong id="t"></strong></div>
+<div id="fim"><div><h2>Falta só</h2><ul><li>WhatsApp</li><li>CRO</li><li>Endereço e horários</li></ul><div class="seguir">Podemos seguir?</div></div></div>
+<script src="cues.js"></script>
+<script>
+const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms)), F=()=>$("#fp").contentWindow, D=()=>$("#fp").contentDocument;
+function cap(n,t){const c=$("#cap");c.classList.remove("on");setTimeout(()=>{$("#n").textContent=n;$("#t").textContent=t;c.classList.add("on")},250)}
+function rola(to,ms){return new Promise(res=>{const w=F(),from=w.scrollY,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;w.scrollTo(0,from+(to-from)*e);k<1?requestAnimationFrame(f):res()})()})}
+const topo=s=>D().querySelector(s).getBoundingClientRect().top+F().scrollY;
+function toque(sel){const b=D().querySelector(sel).getBoundingClientRect(),x=b.left+b.width*.45,y=b.top+b.height*.35;
+  for(const ty of ["pointerdown","pointerup"])D().querySelector(sel).dispatchEvent(new (F().PointerEvent)(ty,{clientX:x,clientY:y,bubbles:true,pointerType:"touch",pointerId:1,isPrimary:true}))}
+const DUR=window.DUR;
+const S=[
+ async()=>{cap("Dra. Camila Sena","Um oi na hora")},
+ async()=>{cap("Ação na hero","A criança brinca antes de chegar");await sleep(1800);toque(".dente-toque");await sleep(2500);toque(".dente-toque")},
+ async()=>{cap("Confiança","Gente de verdade, sorrindo")},
+ async()=>{cap("Mensagem + ação","Uma cor só para agendar")},
+ async()=>{cap("Objeção nº 1","Medo respondido antes da dúvida");await rola(topo("#primeira-consulta")-10,1500)},
+ async()=>{cap("Ultracustomização","A idade já vai na mensagem");await rola(topo("#idades")-10,1300);await sleep(1600);D().querySelector("#idades .chip.c3").click();await sleep(1400);D().querySelector("#idades .chip.c2").click()},
+ async()=>{cap("Quem cuida","Registro que se confere");await rola(topo("#sobre")-10,1300)},
+ async()=>{cap("Logística e dúvidas","Nenhuma dúvida trava o contato");await rola(topo("#onde")+380,1500);await sleep(2500);await rola(topo("#duvidas")-10,1500)},
+ async()=>{cap("Polegar","Agendar a um toque, sempre embaixo");await rola(F().scrollY+500,2500)},
+ async()=>{cap("Fechamento","Até já!");await rola(topo(".s7")-10,1500)},
+ async()=>{$("#cap").classList.remove("on");$("#fim").classList.add("on")}
+];
+window.rodar=async()=>{D().documentElement.style.scrollBehavior="auto";window.__ini=Date.now();
+  for(let i=0;i<S.length;i++){const t=performance.now();S[i]();await sleep(DUR[i]*1000-(performance.now()-t))}window.__fim=Date.now()};
+</script></body></html>
