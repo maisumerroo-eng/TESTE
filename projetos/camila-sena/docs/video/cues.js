@@ -1,3 +1,3 @@
-// Sem narração ainda: durações fixas por cena (s). Com a voz, gerar por scripts/video/cues.py (palavras da narração).
-window.DUR=[6,8,6.5,7.5,8.5,8,6.5,8,7,7,9];
+// sincronizado com narra.mp3 (Kaique, eleven_v4), tempos do Whisper
+window.DUR=[4.3, 8.1, 5.88, 7.72, 9.6, 6.68, 3.92, 6.02, 6.18, 4.98, 8.22];
 window.CUE={};
