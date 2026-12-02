@@ -12,6 +12,35 @@ Regras:
 - Escolher só o que serve ao conteúdo, ao tom e ao público do vídeo.
 - Dizer na entrega quais referências e templates inspiraram a edição.
 
+# Roteiro e copy viral (SEMPRE, antes de qualquer reel/anúncio)
+
+Skills do Ootto instaladas em `.claude/skills/` (MIT). Fluxo:
+1. **Referência real primeiro**: Viral Swipe File (`find-viral-videos`, `write-hooks`: reels virais do nicho com gancho e fator viral) e ViralHunt (`trending`: tendências, áudios, horários). Sem plugin: buscar no Instagram/TikTok. Modelar o FORMATO, nunca copiar texto.
+2. **Estratégia** (`going-viral`): escolher UM objetivo → emoção. Salvar = alívio + lista numerada. Compartilhar = espanto/indignação/status. Seguir = FOMO. Lead = palavra no comentário + entrega no DM.
+3. **9 boxes** (`virality`), só com fatos reais do cliente: quem exato · dor · dor maior · o que os outros erram · por que você · prova real (de quem) · o que faz · sentimento depois · UMA ação. Box sem fato fica de fora, nunca inventar.
+4. **Gancho** (`viral-hook-writer`, checklist do `virality`): 3 a 10 opções e testar as 3 melhores. O gancho tem que passar nos 8 pontos:
+   - quadro 0 já em movimento;
+   - algo reconhecível na tela;
+   - elemento ≥40% da tela;
+   - evento extraordinário antes de 3s;
+   - frase-gancho entra em ~1,2–1,6s, palavra por palavra;
+   - 1ª palavra falada em ≤0,5s;
+   - funciona no mudo;
+   - fala da vida do espectador ("você/seu"), não da ferramenta.
+5. **Roteiro** (`reel-scripter`/`reel-builder`), em duas colunas: FALA | NA TELA. Toda linha com visual próprio, nada parado.
+   - Promessa no gancho, pagamento só no fim ("a última é a que…").
+   - Etapas numeradas com linha de chegada visível.
+   - Re-gancho em ~4/9/15s.
+   - Cadeia problema → solução → novo problema (estilo "Como fazer… Fator").
+   - 35–75 palavras para 15–30s; ~110–140 para 45s.
+   - Ler em voz alta e cortar 20%.
+6. **Texto na tela** (`on-screen-text-writer`): manchete por batida (≤7 palavras), palavra-chave em destaque, teste no mudo.
+7. **CTA** (`cta-writer`): um pedido só, com frase de motivo antes. Palavra fácil ("Comenta X") e que entregue algo real no DM. Link nunca no comentário público.
+8. **Revisão**: `humanizer` (tirar cara de IA: triades forçadas, travessões, aberturas encenadas) + legenda (`caption-and-hashtags`) com a palavra-chave na 1ª linha.
+- Sinais do algoritmo: tempo assistido/conclusão, envios por DM, curtidas por alcance. Loop final que volta ao gancho ajuda o replay.
+- Variar o ângulo a cada post: resultado primeiro · contrário · dor primeiro · autoprova · "algo quebra".
+- Saúde (COFFITO/CFM): sem promessa de cura, sem antes/depois de paciente; usar "ajuda", "pode", "objetivo".
+
 # Gosto da cliente (aprendido nas revisões do reel @anajcilios)
 
 Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
