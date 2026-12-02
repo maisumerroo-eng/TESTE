@@ -33,4 +33,4 @@ Status dos itens "fora do repo" vieram da semente da skill; corrigir quando o us
 - bazel-variedades · conceito · 2 boards (A "Uma loja inteira numa caixa." recomendado; B tem marcas reais nos produtos, não usar sem editar); paleta branco/azul royal/tangerina. Aguarda escolha.
 - domingarden · conceito · 1 board no Canva (media MAHcgnSMQlg) "Flores que dizem por você."; nenhum dado público achado; paleta creme rosado/verde-azulado/coral.
 - reels-portfolio · pronto · Reels 9:16 narrado (Doce Vício + construtora) com capa e legenda do post.
-- camila-sena · conceito · hero de perfil pessoal da odontopediatra, 2 boards Higgsfield com a foto real (A arco claro "Camila | Sena"; B palco azul-noite). Falta pesquisa do nicho, paleta 60-30-10 e ação na hero. Aguarda escolha.
+- camila-sena · conceito · hero de perfil pessoal da odontopediatra, 2 boards Higgsfield com a foto real (A arco claro "Camila | Sena"; B palco azul-noite). Rodada 2 pelo fluxo completo: board C (menta/framboesa/girassol, dente de leite que cai). Aguarda G2.

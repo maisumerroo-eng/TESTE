@@ -1,6 +1,6 @@
 # Hero: Dra. Camila Sena (odontopediatra)
 
-Status: 2 boards gerados no Higgsfield (`nano_banana_pro`, 2K, 16:9, 2 créditos cada), foto real como referência. Aguarda escolha. Boards em `referencias/boards/` (fora do git).
+Status (rodada 2, fluxo completo): board C gerado com questionário, pesquisa e paleta; aguarda G2. Rodada 1: 2 boards gerados no Higgsfield (`nano_banana_pro`, 2K, 16:9, 2 créditos cada), foto real como referência. Aguarda escolha. Boards em `referencias/boards/` (fora do git).
 
 ## Ideia A: "Camila | Sena" (arco editorial claro)
 - Foto dela dentro de um arco alto no centro (eco dos arcos dourados da estante do consultório); nome gigante serifado dividido pelo arco; selo amarelo "DENTISTA DE CRIANÇA"; CTA "Marcar a primeira consulta".
@@ -25,3 +25,8 @@ Foto como `image_references` e a descrição literal dela repetida no prompt: "r
 
 ## Pendências
 CRO e inscrição de especialista (não entraram nos boards), cidade, WhatsApp, Instagram, logo.
+
+## Board C (rodada 2, fluxo completo): "Dentista que dá vontade de voltar."
+- Decisões em `docs/hero-briefing.md`. Painel framboesa à direita com filete girassol, "sorriso" gigante tom sobre tom, a Dra. recortada (rosto fiel), título serifado macio, selo girassol com dente de leite e a caixinha da fada do dente (ação na hero).
+- Crítica: ainda lê perto de 2 colunas; "voltar." não sobrepôs a manga como pedido. Na montagem dá para puxar ela sobre o filete e o título sobre o ombro.
+- Arquivo: `referencias/boards/hero-c.jpg` (fora do git). Custo: 2 créditos; saldo cerca de 1,2.
