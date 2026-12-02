@@ -36,3 +36,8 @@ Paleta violeta elétrico + tangerina descartada (lista de banidos). Saldo Runway
 - **D "Parque do sorriso"** (`referencias/boards/hero-d.jpg`): pêssego #FFE2D1 / magenta #E03C8A / cobalto #2338E8 só na ação. "sorriso" inflado em vinil 3D atrás dela, fita de espuma saindo da pasta em arco, dente de leite com estrela, escova inflada, bolhas, stickers recortados, selo cobalto com dente + caixinha da fada.
 - **E "Porta-dente"** (`referencias/boards/hero-e.jpg`): pistache #EEF8CF / verde-floresta #1E7F5C / mel #FFB020 só na ação. Dente de leite gigante de massinha como portal atrás dela, título passando na frente, dentinho com asas deixando rastro de estrelas, selo mel com dente + caixinha.
 - Rosto fiel nos dois; texto em português certo. Ação na hero (dente cai na caixinha) com mola do modo Fluido.
+
+## Rodada 4 (pedido: sem CRO PENDENTE, CTA "Agendar consulta" estilizado normal, mais referência)
+- D2 (`hero-d2.jpg`) e E2 (`hero-e2.jpg`): edições de D e E sem o sticker do CRO e sem selo/caixinha; botão pílula. Em D2 o botão saiu grande e em 2 linhas (na montagem vira 1 linha, menor).
+- F (`hero-f.jpg`), novo, das referências (Byooooob 2 cores fortes, Toca Boca personagem, Domino contenção): céu #DCEBFF / tomate #F04A2E / limão #E6F23A só no botão; sol vermelho retrô, rabiscos à mão, ela com contorno de adesivo, mascote dentinho de vinil dando "oi!", botão neo-brutalista com cursor de escova. Atenção: em F a pose dos braços mudou um pouco (braços cruzados em pé).
+- Runway: 60 créditos nesta rodada, saldo 400.
