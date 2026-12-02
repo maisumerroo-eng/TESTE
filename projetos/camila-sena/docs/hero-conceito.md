@@ -30,3 +30,9 @@ CRO e inscrição de especialista (não entraram nos boards), cidade, WhatsApp, 
 - Decisões em `docs/hero-briefing.md`. Painel framboesa à direita com filete girassol, "sorriso" gigante tom sobre tom, a Dra. recortada (rosto fiel), título serifado macio, selo girassol com dente de leite e a caixinha da fada do dente (ação na hero).
 - Crítica: ainda lê perto de 2 colunas; "voltar." não sobrepôs a manga como pedido. Na montagem dá para puxar ela sobre o filete e o título sobre o ombro.
 - Arquivo: `referencias/boards/hero-c.jpg` (fora do git). Custo: 2 créditos; saldo cerca de 1,2.
+
+## Rodada 3 (Runway nano-banana-pro 2K, 20 créditos cada; pesquisa em docs/pesquisa-*.md)
+Paleta violeta elétrico + tangerina descartada (lista de banidos). Saldo Runway: 460.
+- **D "Parque do sorriso"** (`referencias/boards/hero-d.jpg`): pêssego #FFE2D1 / magenta #E03C8A / cobalto #2338E8 só na ação. "sorriso" inflado em vinil 3D atrás dela, fita de espuma saindo da pasta em arco, dente de leite com estrela, escova inflada, bolhas, stickers recortados, selo cobalto com dente + caixinha da fada.
+- **E "Porta-dente"** (`referencias/boards/hero-e.jpg`): pistache #EEF8CF / verde-floresta #1E7F5C / mel #FFB020 só na ação. Dente de leite gigante de massinha como portal atrás dela, título passando na frente, dentinho com asas deixando rastro de estrelas, selo mel com dente + caixinha.
+- Rosto fiel nos dois; texto em português certo. Ação na hero (dente cai na caixinha) com mola do modo Fluido.
