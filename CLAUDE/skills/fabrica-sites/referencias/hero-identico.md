@@ -38,3 +38,15 @@ python3 scripts/hero/recorta_pecas.py board.png logo.png --caixa x0,y0,x1,y1 --f
 python3 scripts/hero/sobrepoe.py board.png captura.png docs/compara/hero --roi x0,y0,x1,y1
 ```
 Captura na mesma proporção do board (ex. 1440x804). Gera `-50.png` (mistura 50%) e `-diff.png` (claro = diferente) e imprime `pct_diferente`. Meta: sobrar só borda de 1 a 3 px. Mancha larga = peça no lugar errado ou tom diferente. Texto removido e peças que animam aparecem no mapa de propósito: confira que SÓ elas aparecem. `scripts/compara.py` serve para achar as faixas mais diferentes, não como meta de número.
+
+## 6. Loop de fidelidade (OBRIGATÓRIO, o Claude faz sozinho; pedido do usuário, 2026-12-02)
+O usuário não deve precisar apontar "a escova está diferente", "o dentinho não está do mesmo tamanho". O Claude roda o loop até zerar:
+```
+python3 scripts/hero/fidelidade.py referencias/boards/<board>.jpg http://localhost:PORTA/ docs/fidelidade/rN --regioes docs/fidelidade/regioes-hero.json
+```
+- Captura na proporção do board (1440 x 1440*H/W), movimento reduzido (estado final) e com movimento; compara com desfoque 1,5 px e limiar 32 (mede forma e posição, não serrilhado).
+- Relatório: global, grade 6x4, cada linha de texto (topo, esquerda, largura, altura) e cada peça nomeada (% diferente e deslocamento = site menos board, em px). Arquivos: `mistura-50.png`, `diff.png`, `piores.png` (board | site).
+- A cada passada: corrija o maior desvio do relatório (posição pelo deslocamento medido; tamanho pela razão de larguras; fonte pela razão altura/largura), rode de novo. Depois de cada 2 passadas, abra só `piores.png` ou um recorte lado a lado das regiões que sobraram e olhe (forma, inclinação, peso da fonte, cor).
+- Metas: texto a menos de 1% na largura e <=2-3 px no topo/esquerda; peças com deslocamento <=1 px e região <=10%; global <=6%. Texto em HTML nunca dá 0% (fonte diferente da do board é o piso).
+- Regras que o loop ensinou (Camila Sena): tudo que não é texto sai do board (escova, balão "oi!" em repouso, sol, ela); a edição da base muda a escala ~1% (meça em 4 regiões com `alinha.py` e corrija com afim, estendendo a borda); objeto gerado à parte (mascote) se calibra pela distância entre os olhos e pela inclinação; fonte do board fora do Google: a mais parecida + `-webkit-text-stroke` da mesma cor para o peso + `letter-spacing` por linha para a largura; correção de cor global estraga o acento (não use `iguala_cor` com ROI só do fundo).
+- Antes de mostrar ao usuário: relatório OK ou só pisos explicados, celular 390 olhado, `qa.mjs` OK, ação testada por script (toque, arraste, hover, movimento reduzido).

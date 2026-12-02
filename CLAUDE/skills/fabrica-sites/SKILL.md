@@ -40,7 +40,7 @@ Parte com gesto (arrastar, gaveta, sheet, carrossel): `modos/fluido.md`. Só se 
 3. **Seção por seção** até o footer: uma por rodada, board na linguagem do hero, aprovação antes da próxima. Copy só da parte em curso (`docs/copy.md` cresce por parte).
 4. **Pronto** (abaixo).
 
-Cada parte, nesta ordem: ficha (`templates/ficha-da-parte.md`) > dados que faltam > board > montagem > QA (`scripts/qa.mjs`, agente `qa-site`) > prévia > aprovação. Rótulos de gate: G1 briefing, G2 board, G3 texto (`qa.mjs` zera emoji, travessão e `cliches.txt`; releia o corpo atrás dos sinais de `qualidade.md`), G4 aprovação da parte. Conceito e paleta saem do questionário, não de uma fase à parte.
+Cada parte, nesta ordem: ficha (`templates/ficha-da-parte.md`) > dados que faltam > board > montagem > **loop de fidelidade** (`scripts/hero/fidelidade.py`, `referencias/hero-identico.md` §6: o Claude compara captura x board sozinho até zerar, sem esperar o usuário apontar) > QA (`scripts/qa.mjs`, agente `qa-site`) > prévia > aprovação. Rótulos de gate: G1 briefing, G2 board, G3 texto (`qa.mjs` zera emoji, travessão e `cliches.txt`; releia o corpo atrás dos sinais de `qualidade.md`), G4 aprovação da parte. Conceito e paleta saem do questionário, não de uma fase à parte.
 
 **Prévia = Artifact**: publique a pasta estática com a ferramenta Artifact (`index.html` + `files` com os assets, `root` na pasta). Limite 16 MB por arquivo e 255 por publicação: comprima antes (`scripts/comprimir.py`), vídeo pesado vai por URL. Passou do limite: preview da Vercel. Servidor local só para depurar (`file://` mostra só o hero estático).
 
@@ -50,7 +50,7 @@ Cada parte, nesta ordem: ficha (`templates/ficha-da-parte.md`) > dados que falta
 Gatilho "o projeto tá pronto", "finaliza", "pode entregar": faça tudo sem perguntar.
 1. `qa.mjs` com status OK (7 larguras, sem JS, movimento reduzido, toque, peso; falsos positivos em `docs/qa-renuncias.md`) e gate de texto zerado.
 2. Publicar (Vercel pelo conector ou HostGator, `referencias/publicacao.md`), verificar no ar com requisição real, medir e mostrar a velocidade.
-3. Vídeo de apresentação narrado 16:9, mais o 9:16 só do celular com a página real rolando (`referencias/video-apresentacao.md`).
+3. Vídeo de apresentação narrado pela ElevenLabs (voz natural, humana) mostrando cada ponto positivo do site e por que ele converte, fechando com CTA ao cliente no tom do nicho ("Podemos seguir para o próximo passo?"); 16:9, mais o 9:16 só do celular com a página real rolando (`referencias/video-apresentacao.md`).
 4. Prints 390 e 1440.
 5. O usuário abriu no celular dele e disse que ficou como imaginou.
 6. Uma mensagem com link, os 2 vídeos e as pendências do cliente. A próxima mudança está a uma frase: você é o desenvolvedor de plantão.

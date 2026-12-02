@@ -1,0 +1,290 @@
+{
+ "tamanho": [
+  1440,
+  804
+ ],
+ "erros_js": [],
+ "global_pct": 5.92,
+ "grade_piores": [
+  {
+   "celula": "c1l1",
+   "caixa": [
+    240,
+    201,
+    480,
+    402
+   ],
+   "pct": 25.2
+  },
+  {
+   "celula": "c1l2",
+   "caixa": [
+    240,
+    402,
+    480,
+    603
+   ],
+   "pct": 20.8
+  },
+  {
+   "celula": "c0l1",
+   "caixa": [
+    0,
+    201,
+    240,
+    402
+   ],
+   "pct": 13.5
+  },
+  {
+   "celula": "c0l2",
+   "caixa": [
+    0,
+    402,
+    240,
+    603
+   ],
+   "pct": 11.7
+  },
+  {
+   "celula": "c3l1",
+   "caixa": [
+    720,
+    201,
+    960,
+    402
+   ],
+   "pct": 9.9
+  },
+  {
+   "celula": "c3l0",
+   "caixa": [
+    720,
+    0,
+    960,
+    201
+   ],
+   "pct": 6.9
+  }
+ ],
+ "texto": [
+  {
+   "linha": 0,
+   "board": [
+    36,
+    59,
+    109,
+    560
+   ],
+   "site": [
+    36,
+    59,
+    109,
+    560
+   ],
+   "d_topo_px": 0,
+   "d_esq_px": 0,
+   "d_altura_pct": 0.0,
+   "d_largura_pct": 0.0,
+   "ok": true
+  },
+  {
+   "linha": 1,
+   "board": [
+    175,
+    189,
+    110,
+    494
+   ],
+   "site": [
+    174,
+    188,
+    110,
+    495
+   ],
+   "d_topo_px": -1,
+   "d_esq_px": 0,
+   "d_altura_pct": 0.0,
+   "d_largura_pct": 0.3,
+   "ok": true
+  },
+  {
+   "linha": 2,
+   "board": [
+    211,
+    282,
+    112,
+    515
+   ],
+   "site": [
+    211,
+    282,
+    112,
+    513
+   ],
+   "d_topo_px": 0,
+   "d_esq_px": 0,
+   "d_altura_pct": 0.0,
+   "d_largura_pct": -0.5,
+   "ok": true
+  },
+  {
+   "linha": 3,
+   "board": [
+    291,
+    444,
+    109,
+    501
+   ],
+   "site": [
+    288,
+    441,
+    108,
+    500
+   ],
+   "d_topo_px": -3,
+   "d_esq_px": -1,
+   "d_altura_pct": 0.0,
+   "d_largura_pct": 0.0,
+   "ok": false
+  },
+  {
+   "linha": 4,
+   "board": [
+    455,
+    525,
+    110,
+    560
+   ],
+   "site": [
+    454,
+    521,
+    109,
+    560
+   ],
+   "d_topo_px": -1,
+   "d_esq_px": -1,
+   "d_altura_pct": -4.3,
+   "d_largura_pct": 0.2,
+   "ok": false
+  },
+  {
+   "linha": 5,
+   "board": [
+    557,
+    574,
+    111,
+    516
+   ],
+   "site": [
+    555,
+    572,
+    110,
+    513
+   ],
+   "d_topo_px": -2,
+   "d_esq_px": -1,
+   "d_altura_pct": 0.0,
+   "d_largura_pct": -0.5,
+   "ok": true
+  },
+  {
+   "linha": 6,
+   "board": [
+    618,
+    746,
+    108,
+    452
+   ],
+   "site": [
+    619,
+    745,
+    108,
+    452
+   ],
+   "d_topo_px": 1,
+   "d_esq_px": 0,
+   "d_altura_pct": -1.6,
+   "d_largura_pct": 0.0,
+   "ok": true
+  }
+ ],
+ "regioes": [
+  {
+   "regiao": "dentinho",
+   "pct": 10.6,
+   "desloc_px": [
+    0,
+    -1
+   ],
+   "ok": 0
+  },
+  {
+   "regiao": "doutora",
+   "pct": 2.4,
+   "desloc_px": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "regiao": "escova",
+   "pct": 9.6,
+   "desloc_px": [
+    0,
+    0
+   ],
+   "ok": 0
+  },
+  {
+   "regiao": "balao",
+   "pct": 0.0,
+   "desloc_px": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "regiao": "botao",
+   "pct": 11.2,
+   "desloc_px": [
+    0,
+    0
+   ],
+   "ok": 0
+  },
+  {
+   "regiao": "titulo",
+   "pct": 21.7,
+   "desloc_px": [
+    -1,
+    3
+   ],
+   "ok": 0
+  },
+  {
+   "regiao": "nav",
+   "pct": 5.6,
+   "desloc_px": [
+    0,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "veredito": "AJUSTAR",
+ "ajustar": [
+  "texto linha 3: topo -3 px, esq -1 px, largura 0.0%, altura 0.0%",
+  "texto linha 4: topo -1 px, esq -1 px, largura 0.2%, altura -4.3%",
+  "regi\u00e3o dentinho: 10.6% diferente, deslocada [0, -1] px",
+  "regi\u00e3o escova: 9.6% diferente, deslocada [0, 0] px",
+  "regi\u00e3o botao: 11.2% diferente, deslocada [0, 0] px",
+  "regi\u00e3o titulo: 21.7% diferente, deslocada [-1, 3] px",
+  "c\u00e9lula c1l1: 25.2% diferente",
+  "c\u00e9lula c1l2: 20.8% diferente",
+  "c\u00e9lula c0l1: 13.5% diferente",
+  "c\u00e9lula c0l2: 11.7% diferente"
+ ]
+}
