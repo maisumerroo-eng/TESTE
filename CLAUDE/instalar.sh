@@ -22,3 +22,9 @@ for s in operacao-site site-hibrido-ia regras-sites token-optimizer megacave wri
   rm -rf "${K:?}/${s:?}"
 done
 echo "config instalada de $RAIZ/CLAUDE em $H/.claude"
+# skill externa sem licença no repo de origem: baixa direto da fonte a cada instalação (não fica no git)
+if [ ! -f "$K/image-to-html/SKILL.md" ]; then
+  T=$(mktemp -d) && git clone -q --depth 1 https://github.com/DEFRA/claude-legacy-reveng-plugin "$T/defra" 2>/dev/null \
+    && mkdir -p "$K/image-to-html" && cp -r "$T/defra/skills/image-to-html/." "$K/image-to-html/" && echo "image-to-html (DEFRA) instalada"
+  rm -rf "$T"
+fi
