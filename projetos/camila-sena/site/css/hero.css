@@ -86,12 +86,12 @@ main:focus{outline:none}
 
 /* ---------- entrada (uma vez; nada começa escondido sem JS) ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.mo-safe) .titulo .linha>span{translate:0 105%}
+  .js:not(.mo-safe) .hero:not(.entrou) .titulo .linha>span{translate:0 105%}
   .js .titulo .linha>span{transition:translate .7s var(--saida)}
   .js .titulo .linha:nth-child(2)>span{transition-delay:.08s}
   .js .titulo .linha:nth-child(3)>span{transition-delay:.16s}
   .js .titulo .linha:nth-child(4)>span{transition-delay:.24s}
-  .js:not(.mo-safe) .kicker,.js:not(.mo-safe) .sub,.js:not(.mo-safe) .acao{opacity:0;translate:0 12px}
+  .js:not(.mo-safe) .hero:not(.entrou) .kicker,.js:not(.mo-safe) .hero:not(.entrou) .sub,.js:not(.mo-safe) .hero:not(.entrou) .acao{opacity:0;translate:0 12px}
   .js .kicker,.js .sub,.js .acao{transition:opacity .52s var(--saida) .45s,translate .52s var(--saida) .45s}
   .entrou .titulo .linha>span{translate:0 0}
   .entrou .kicker,.entrou .sub,.entrou .acao{opacity:1;translate:0 0}
