@@ -22,3 +22,6 @@ Só o que o usuário disse ou corrigiu. Datas absolutas.
 - Paleta: o Claude estuda a teoria das cores e propõe; sempre 3 cores com contraste forte no hero, explicando o porquê. (2026-11-29)
 - Modo padrão de site: Higgsfield (board -> hero idêntico). "Higgsfield vídeo" e Híbrido (Lovable) só quando ele pedir. (2026-11-29)
 - Prompt de imagem sempre longo e detalhado (camadas, posições, hex, texto exato, luz, material, proibidos); prompt curto fica fraco. (2026-12-01)
+- Board da hero: a própria Higgsfield gera a imagem inteira da ideia (layout, texto e foto) com prompt longo; nada de montar em HTML nem compor no Python para mostrar a ideia. (2026-12-02)
+- Foto real do cliente (autorizada) entra como referência e fica igual, como elemento principal da hero. (2026-12-02)
+- Antes do board, sempre: pesquisa do nicho, paleta pela teoria das cores (60-30-10) e olhar os projetos e commits antigos (`fabrica-historico.md`) para não repetir. Usar a versão da skill que está no repo (`CLAUDE/skills/`), não uma cópia antiga. (2026-12-02)
