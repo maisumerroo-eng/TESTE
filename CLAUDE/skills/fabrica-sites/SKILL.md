@@ -36,7 +36,7 @@ Parte com gesto (arrastar, gaveta, sheet, carrossel): `modos/fluido.md`. Só se 
 
 ## Fluxo: por partes, sem pedir o site inteiro de uma vez
 1. **Briefing leve**: `templates/briefing.md` (só fatos do negócio, `docs/briefing.md`) e pesquisa do nicho uma vez (agente `pesquisa-negocio` grava `docs/negocio.md`). Nada de copy ou board do site todo.
-2. **Hero** (`referencias/hero-primeiro.md`): questionário unificado, conceitos, boards, **GATE board**, montagem idêntica, ação na hero, celular, QA, prévia, **GATE "posso seguir?"**.
+2. **Hero** (`referencias/hero-primeiro.md`): ANTES de qualquer board, pesquisa obrigatória salva em `docs/pesquisa-*.md` (cor pela teoria para o nicho, referências do nicho, ultracustomização com IA, design do ano, 3D, página viva); sem isso o board sai fraco (usuário reprovou). Depois: questionário unificado, conceitos, boards, **GATE board**, montagem idêntica, ação na hero, celular, QA, prévia, **GATE "posso seguir?"**.
 3. **Seção por seção** até o footer: uma por rodada, board na linguagem do hero, aprovação antes da próxima. Copy só da parte em curso (`docs/copy.md` cresce por parte).
 4. **Pronto** (abaixo).
 
