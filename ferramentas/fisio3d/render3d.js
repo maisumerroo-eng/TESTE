@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', m => { if (m.type() === 'error') console.log('ERR', m.text()); });
   p.on('pageerror', e => console.log('PAGEERR', e.message));
-  await p.goto('http://127.0.0.1:8765/scene.html'); await p.waitForFunction(() => window.ready, null, { timeout: 120000 });
+  await p.goto('http://127.0.0.1:8765/' + (process.env.SCENE || 'scene.html') + ''); await p.waitForFunction(() => window.ready, null, { timeout: 120000 });
   if (mode === 'preview') {
     const ts = process.argv[3].split(',').map(Number); const out = process.argv[4];
     for (const t of ts) { await p.evaluate(t => window.renderAt(t), t); await p.screenshot({ path: path.join(out, `p_${t}.jpg`), type: 'jpeg', quality: 85 }); }
