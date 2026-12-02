@@ -29,3 +29,5 @@ Ler o tema da fase em curso. Regra que se provou em 2 projetos sobe para o modo,
 - **Pessoa real como objeto da hero (Camila Sena)**: `nano_banana_pro` com a foto em `image_references` e a descrição literal dela repetida no prompt ("reproduced exactly as she is... do not alter") manteve o rosto fiel e escreveu o português certo. No plano free do Higgsfield, `gpt_image_2_6` é recusado.
 - **Foto recortada por cima de objeto interativo (Camila)**: a caixa transparente do `<img>` rouba o toque; `pointer-events:none` na camada de foto.
 - **Mascote vivo a partir de 1 imagem (Camila)**: gere o personagem isolado em verde chroma, peça uma edição "sem olhos" e cole só os remendos; corte o braço pela linha do ombro (não reta vertical) e gire em `transform-origin` no ombro; olhos em SVG seguem o cursor e piscam.
+- **`container-type` prende `position:fixed` (Camila)**: botão "fixo" dentro de um palco com `container-type` rola junto. Barra de agendar do celular fica fora do palco, no `body`. O vídeo de apresentação revelou o bug.
+- **Voz do vídeo (dez/2026)**: usuário prefere voz masculina; Kaique (VSL conversacional, pt-BR) no eleven_v4 aprovado para gravar.
