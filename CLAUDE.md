@@ -41,6 +41,19 @@ Skills do Ootto instaladas em `.claude/skills/` (MIT). Fluxo:
 - Variar o ângulo a cada post: resultado primeiro · contrário · dor primeiro · autoprova · "algo quebra".
 - Saúde (COFFITO/CFM): sem promessa de cura, sem antes/depois de paciente; usar "ajuda", "pode", "objetivo".
 
+**Pesquisa pesada antes de escrever (obrigatório):**
+- Ler o site, o Instagram e os posts/comentários do cliente: dores com as palavras do público, números reais, diferenciais, nomes.
+- 3 a 5 reels virais do nicho (Swipe File/ViralHunt/IG/TikTok), dissecados com `reel-analyzer`: gancho, batidas, ritmo, visual.
+- Tendência atual do nicho (`trend-spotter`) e dúvidas reais (comentários, Reddit, Google "as pessoas perguntam").
+- Mostrar na entrega a pesquisa resumida e de onde veio cada fato.
+
+**Nada de cara de IA (passar `humanizer` + estas regras em PT-BR):**
+- Fato concreto do cliente em toda frase: nome, bairro, número real, objeto da cena. Nada de "transforme sua vida", "eleve", "descubra o poder", "jornada", "incrível", "revolucionário".
+- Sem "não é X, é Y" de efeito, sem trinca forçada ("rápido, fácil e eficaz"), sem frase de efeito no fim repetindo a ideia, sem travessão em tudo, sem aberturas encenadas ("Sabe aquele momento em que…?").
+- Fala de gente: frases curtas, gíria leve do público, verbos concretos, uma ideia por frase. Ler em voz alta; se soar locutor de comercial antigo, reescrever.
+- Gancho específico > genérico: "Seu calcanhar dói no 1º passo da manhã?" e não "Você sofre com dores?".
+- Toda promessa paga no vídeo; todo número verificável.
+
 # Gosto da cliente (aprendido nas revisões do reel @anajcilios)
 
 Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
