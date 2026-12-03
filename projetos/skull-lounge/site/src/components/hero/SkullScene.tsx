@@ -95,8 +95,9 @@ function stageEnvironment() {
     env.add(m);
   };
   add(30, 0.6, glow("#FF2E7E", 6), 0, -2.2, -8); // faixa de LED atrás
-  add(30, 0.6, glow("#9B4DFF", 5), -8, -2.2, 0, Math.PI / 2);
-  add(30, 0.6, glow("#FF3D8B", 5), 8, -2.2, 0, -Math.PI / 2);
+  add(30, 3, glow("#FFC872", 2.2), -8, 1.5, 0, Math.PI / 2); // paredes quentes: o latão brilha dourado
+  add(30, 3, glow("#FFB45C", 1.6), 8, 1.5, 0, -Math.PI / 2);
+  add(8, 0.6, glow("#FF3D8B", 5), 8, -2.2, -3, -Math.PI / 2); // só um pedaço do LED rosa à direita
   add(10, 8, glow("#FFD9A0", 4), 6, 7, 4, -0.8); // feixe quente do alto à direita
   add(6, 3, glow("#FFE7C2", 0.9), -3, 4, 9, Math.PI); // luz suave da frente, só um recorte
   add(40, 40, glow("#2a1424", 0.6), 0, -6, 0); // chão roxo escuro
@@ -142,7 +143,7 @@ export default function SkullScene({ progress, className }: Props) {
     renderer.domElement.style.cssText = `width:100%;height:100%;display:block;filter:${
       mobile
         ? "drop-shadow(0 0 8px rgba(255,196,110,.55))"
-        : "drop-shadow(0 0 6px rgba(255,204,120,.6)) drop-shadow(0 0 26px rgba(255,46,126,.32))"
+        : "drop-shadow(0 0 5px rgba(255,214,130,.75)) drop-shadow(0 0 24px rgba(255,120,110,.4))"
     }`;
     host.appendChild(renderer.domElement);
 
@@ -167,9 +168,9 @@ export default function SkullScene({ progress, className }: Props) {
     key.position.set(4, 5, 4);
     scene.add(key, new THREE.AmbientLight("#2a1a14", 0.5));
     // Magenta raspando a borda direita (como no board) e violeta por baixo, vindo do LED.
-    const pink = new THREE.PointLight(MAGENTA, 14, 7, 1.8);
-    pink.position.set(2.8, 1.0, -2.4);
-    const violet = new THREE.PointLight("#8A4DFF", 7, 10, 1.8);
+    const pink = new THREE.PointLight(MAGENTA, 4, 6, 1.8);
+    pink.position.set(3.6, 0.6, -3.2);
+    const violet = new THREE.PointLight("#8A4DFF", 4, 10, 1.8);
     violet.position.set(-2.6, -2.2, 1.2);
     scene.add(pink, violet);
 
@@ -177,16 +178,16 @@ export default function SkullScene({ progress, className }: Props) {
     const skull = new THREE.Group();
 
     const brass = new THREE.MeshStandardMaterial({
-      color: "#C99A3E",
+      color: "#A9792C",
       metalness: 1,
-      roughness: 0.18,
+      roughness: 0.24,
       envMapIntensity: 1.05,
       emissive: GOLD,
-      emissiveIntensity: 0.06,
+      emissiveIntensity: 0.02,
     });
-    const neonMat = new THREE.MeshBasicMaterial({ color: NEON.clone().multiplyScalar(2.4) });
+    const neonMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#FFE08A").multiplyScalar(3) });
     const eyeMat = new THREE.MeshBasicMaterial({
-      color: NEON.clone().multiplyScalar(1.35),
+      color: new THREE.Color("#FFE3A0").multiplyScalar(1.9),
       transparent: true,
       opacity: 0.95,
       side: THREE.DoubleSide,
@@ -195,7 +196,7 @@ export default function SkullScene({ progress, className }: Props) {
 
     const geoms = [
       barGeometry(lines, 0.075, 0.16), // tiras de latão
-      tubeGeometry(lines, 0.022, 0.085), // tubo de neon na face da frente
+      tubeGeometry(lines, 0.012, 0.082), // tubo de neon na face da frente
       eyeGeometry(lines),
     ];
     const body = new THREE.Mesh(geoms[0], brass);
@@ -206,8 +207,8 @@ export default function SkullScene({ progress, className }: Props) {
     scene.add(skull);
 
     // Pedestal preto brilhante onde a caveira pousa.
-    const pedestalGeo = new THREE.BoxGeometry(1.95, 0.3, 1.2);
-    const pedestalMat = new THREE.MeshStandardMaterial({ color: "#100d0c", metalness: 0.7, roughness: 0.15 });
+    const pedestalGeo = new THREE.BoxGeometry(1.95, 0.24, 1.2);
+    const pedestalMat = new THREE.MeshStandardMaterial({ color: "#2a211b", metalness: 0.8, roughness: 0.12 });
     const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
     scene.add(pedestal);
 
@@ -230,7 +231,7 @@ export default function SkullScene({ progress, className }: Props) {
         layout.x = 0;
         layout.y = visibleH * 0.2;
       }
-      layout.pedestalY = layout.y - layout.scale * 1.16;
+      layout.pedestalY = layout.y - layout.scale * 1.1;
     };
     resize();
     const ro = new ResizeObserver(resize);

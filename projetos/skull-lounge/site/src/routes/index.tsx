@@ -165,6 +165,11 @@ function ScrollHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
         <StageBackdrop progress={scrollYProgress} />
         <HollowWord progress={scrollYProgress} />
         <SkullLayer progress={scrollYProgress} />
+        {/* No celular o texto fica sobre o LED do chão: um degradê escuro garante a leitura. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-background/90 via-background/60 to-transparent md:hidden"
+        />
         {ev.subtitle && <Ribbon text={ev.subtitle} progress={scrollYProgress} />}
         <TitleBeat ev={ev} categories={categories} progress={scrollYProgress} />
         <Caption progress={scrollYProgress} range={[0.3, 0.38, 0.5, 0.56]}>
@@ -240,7 +245,7 @@ function Caption({
     <motion.p
       style={{ opacity, y }}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto max-w-6xl -translate-y-1/2 px-5 font-display text-[clamp(2.2rem,7vw,5.5rem)] font-bold leading-[1.02] text-ivory"
+      className="pointer-events-none absolute inset-x-0 top-[70%] mx-auto max-w-6xl -translate-y-1/2 px-5 md:top-1/2 font-display text-[clamp(2.2rem,7vw,5.5rem)] font-bold leading-[1.02] text-ivory"
     >
       <span className="block max-w-[14ch]">{children}</span>
     </motion.p>
