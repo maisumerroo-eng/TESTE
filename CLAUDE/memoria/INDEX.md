@@ -34,3 +34,4 @@ Status dos itens "fora do repo" vieram da semente da skill; corrigir quando o us
 - domingarden · conceito · 1 board no Canva (media MAHcgnSMQlg) "Flores que dizem por você."; nenhum dado público achado; paleta creme rosado/verde-azulado/coral.
 - reels-portfolio · pronto · Reels 9:16 narrado (Doce Vício + construtora) com capa e legenda do post.
 - camila-sena · conceito · hero de perfil pessoal da odontopediatra, 2 boards Higgsfield com a foto real (A arco claro "Camila | Sena"; B palco azul-noite). Hero F (céu/tomate/limão, dentinho vivo) + 6 seções montadas; aguarda dados da Dra. (briefing) e crédito ElevenLabs para o vídeo.
+- skull-lounge: site de ingressos da festa Skull (Goiânia); hero fixa nova no Runway, ingresso falso a apagar. `projetos/skull-lounge.md`
