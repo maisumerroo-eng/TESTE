@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Ticket, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { useMe } from "@/lib/use-me";
 import { WhatsAppIcon } from "@/components/icons";
 import { WHATSAPP_URL } from "@/lib/social";
@@ -29,8 +29,8 @@ export function SiteHeader(_props: { cta?: boolean }) {
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-0 top-0 h-32 bg-linear-to-b from-background from-55% to-transparent transition-opacity duration-300",
-          scrolled ? "opacity-100" : "opacity-0",
+          "absolute inset-x-0 top-0 h-20 bg-[#120E0C] transition-shadow duration-300",
+          scrolled && "shadow-[0_12px_30px_-12px_oklch(0_0_0/80%)]",
         )}
       />
       <a
@@ -39,7 +39,7 @@ export function SiteHeader(_props: { cta?: boolean }) {
       >
         Pular para o conteúdo
       </a>
-      <div className="relative mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5">
+      <div className="relative flex h-20 items-center justify-between gap-4 px-5 md:px-[11vw] xl:px-[14.5vw]">
         <Link
           to="/"
           className="pointer-events-auto block drop-shadow-[0_2px_10px_oklch(0_0_0/70%)]"
@@ -50,7 +50,7 @@ export function SiteHeader(_props: { cta?: boolean }) {
             alt="Skull Lounge"
             width={40}
             height={50}
-            className="h-14 w-auto"
+            className="h-12 w-auto md:h-14"
           />
         </Link>
         <nav aria-label="Ações" className="pointer-events-auto flex items-center gap-2.5">
@@ -60,18 +60,17 @@ export function SiteHeader(_props: { cta?: boolean }) {
             rel="noreferrer"
             aria-label={group ? "Entrar no grupo do WhatsApp" : "Falar com a Skull no WhatsApp"}
             title={group ? "Grupo do WhatsApp" : "WhatsApp da Skull"}
-            className="grid h-11 w-11 place-items-center rounded-full bg-[#1f9d55] text-white shadow-[0_6px_18px_-6px_oklch(0_0_0/70%)] transition hover:brightness-110"
+            className="grid h-10 w-10 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-[#25d366] hover:text-[#25d366]"
           >
-            <WhatsAppIcon className="h-6 w-6" />
+            <WhatsAppIcon className="h-5 w-5" />
           </a>
           <Link
             to="/ingressos"
             hash="comprar"
-            aria-label="Comprar ingressos"
-            title="Ingressos"
-            className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_18px_-6px_oklch(0_0_0/70%)] transition hover:brightness-110"
+            title="Comprar ingressos"
+            className="inline-flex h-10 items-center rounded-md border border-primary px-5 font-display text-lg font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
           >
-            <Ticket className="h-5 w-5 -rotate-12" strokeWidth={2.2} />
+            Comprar
           </Link>
           {/* Perfil sempre na ponta direita: a foto da conta, ou um ícone de usuário até a pessoa pôr a dela. */}
           <Link
@@ -80,8 +79,8 @@ export function SiteHeader(_props: { cta?: boolean }) {
             title={me ? "Minha conta" : "Entrar ou criar conta"}
             className={
               me?.avatar_url
-                ? "block h-11 w-11 overflow-hidden rounded-full ring-2 ring-primary shadow-[0_6px_18px_-6px_oklch(0_0_0/70%)] transition hover:ring-ivory"
-                : "grid h-11 w-11 place-items-center rounded-full border border-ivory/40 bg-background/60 text-ivory shadow-[0_6px_18px_-6px_oklch(0_0_0/70%)] backdrop-blur transition hover:border-primary hover:text-primary"
+                ? "block h-10 w-10 overflow-hidden rounded-full ring-2 ring-primary transition hover:ring-ivory"
+                : "grid h-10 w-10 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-primary hover:text-primary"
             }
           >
             {me?.avatar_url ? (

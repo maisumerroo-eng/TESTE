@@ -9,7 +9,8 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { HollowWord, Ribbon, SkullLayer, StageBackdrop, TicketCta } from "@/components/hero/Stage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { EventMapSection } from "@/components/EventMapSection";
 import { BlurFade } from "@/components/fx";
@@ -123,9 +124,9 @@ function MetaRow({ ev }: { ev: PublicEvent }) {
     ev.city,
   ].filter(Boolean);
   return (
-    <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm font-medium text-ivory/85 md:text-base">
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-lg font-semibold text-primary md:text-2xl">
       {parts.map((part, i) => (
-        <span key={part} className="flex items-baseline gap-4 first-letter:uppercase">
+        <span key={part} className={`flex items-baseline gap-3 ${part === ev.city ? "uppercase" : ""}`}>
           {i > 0 && (
             <span
               aria-hidden="true"
@@ -161,7 +162,10 @@ function ScrollHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
   return (
     <section ref={ref} aria-label={ev.title} className="relative h-[340svh] md:h-[240svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <HeroImage src={ev.cover} progress={scrollYProgress} />
+        <StageBackdrop progress={scrollYProgress} />
+        <HollowWord progress={scrollYProgress} />
+        <SkullLayer progress={scrollYProgress} />
+        {ev.subtitle && <Ribbon text={ev.subtitle} progress={scrollYProgress} />}
         <TitleBeat ev={ev} categories={categories} progress={scrollYProgress} />
         <Caption progress={scrollYProgress} range={[0.3, 0.38, 0.5, 0.56]}>
           A Skull não tem festa toda semana.
@@ -175,29 +179,6 @@ function ScrollHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
   );
 }
 
-function HeroImage({ src, progress }: { src: string; progress: MotionValue<number> }) {
-  const scale = useTransform(progress, [0, 1], [1.02, 1.22]);
-  const shade = useTransform(progress, [0, 0.35, 0.8, 1], [0.35, 0.55, 0.75, 0.82]);
-  return (
-    <>
-      <motion.img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        style={{ scale }}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <motion.div
-        aria-hidden="true"
-        style={{ opacity: shade }}
-        className="absolute inset-0 bg-background"
-      />
-      <div aria-hidden="true" className="bg-hero-fade absolute inset-x-0 bottom-0 h-1/2" />
-    </>
-  );
-}
-
 function TitleBeat({
   ev,
   categories,
@@ -207,34 +188,39 @@ function TitleBeat({
   categories: TicketCategory[];
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, [0, 0.22, 0.32], [1, 1, 0]);
-  const y = useTransform(progress, [0, 0.32], [0, -80]);
-  const pointerEvents = useTransform(progress, (p) => (p < 0.26 ? "auto" : "none"));
+  const opacity = useTransform(progress, [0, 0.2, 0.3], [1, 1, 0]);
+  const y = useTransform(progress, [0, 0.3], [0, -80]);
+  const pointerEvents = useTransform(progress, (p) => (p < 0.24 ? "auto" : "none"));
   return (
     <motion.div
       style={{ opacity, y, pointerEvents }}
-      className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-5 pb-14 md:pb-20"
+      className="absolute inset-x-0 bottom-0 px-5 pb-12 md:inset-y-0 md:flex md:flex-col md:justify-center md:px-[11vw] md:pb-0 md:pt-24 xl:px-[14.5vw]"
     >
-      <h1 className="mt-4 text-[clamp(3.5rem,min(23vw,21svh),16rem)] font-black uppercase leading-[0.86] tracking-tight">
-        <TitleLines title={ev.title} />
-      </h1>
-      {ev.subtitle && (
-        <p className="mt-5 font-display text-2xl text-ivory md:text-3xl">{ev.subtitle}</p>
-      )}
-      <div className="mt-6">
-        <MetaRow ev={ev} />
+      <div className="max-w-[40rem]">
+        {ev.subtitle && (
+          <p className="font-display text-xl font-bold uppercase tracking-wide text-primary md:text-3xl">
+            {ev.subtitle}
+          </p>
+        )}
+        <h1 className="mt-1 font-display text-[clamp(4rem,min(19vw,19.5svh),12rem)] font-black uppercase leading-[0.86] tracking-tight text-[#F6EBD3] [paint-order:stroke_fill] [-webkit-text-stroke:3px_#B8893A] [text-shadow:0_2px_0_#6E4E1E,0_10px_28px_rgb(0_0_0/55%)]">
+          {ev.title.trim().split(/\s+/).map((word, i) => (
+            <span key={i} className="block">
+              {word}
+            </span>
+          ))}
+        </h1>
+        <div className="mt-4">
+          <MetaRow ev={ev} />
+        </div>
+        <div className="mt-8">
+          <TicketCta />
+        </div>
+        {categories.length > 0 && (
+          <p className="mt-4 font-display text-lg font-semibold text-primary md:text-xl">
+            {priceLine(categories)}
+          </p>
+        )}
       </div>
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link
-          to="/ingressos"
-          hash="comprar"
-          className="inline-flex h-14 items-center gap-2 rounded-full bg-primary px-8 font-bold text-primary-foreground transition hover:brightness-110"
-        >
-          Garantir meu ingresso <ArrowRight className="h-4 w-4" />
-        </Link>
-        {categories.length > 0 && <p className="text-sm text-ivory/80">{priceLine(categories)}</p>}
-      </div>
-      <ArrowDown aria-hidden="true" className="mt-10 h-5 w-5 animate-bounce text-primary/70" />
     </motion.div>
   );
 }
@@ -326,22 +312,34 @@ function StaticHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
     <>
       <section aria-label={ev.title} className="relative flex min-h-svh items-end overflow-hidden">
         <img
-          src={ev.cover}
+          src="/assets/hero-palco.webp"
+          srcSet="/assets/hero-palco-1024.webp 1024w, /assets/hero-palco.webp 1920w"
+          sizes="100vw"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-background/45" />
-        <div aria-hidden="true" className="bg-hero-fade absolute inset-x-0 bottom-0 h-2/3" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pb-16">
-          <h1 className="mt-4 text-[clamp(3.5rem,min(23vw,21svh),16rem)] font-black uppercase leading-[0.86]">
+        <img
+          src="/assets/skull-mark-gold.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute right-[8%] top-[18%] hidden w-[min(30vw,26rem)] drop-shadow-[0_0_30px_rgba(255,46,126,0.45)] md:block"
+        />
+        <div aria-hidden="true" className="bg-hero-fade absolute inset-x-0 bottom-0 h-1/2" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 md:px-10 lg:px-16">
+          {ev.subtitle && (
+            <p className="font-display text-xl font-bold uppercase text-primary md:text-3xl">
+              {ev.subtitle}
+            </p>
+          )}
+          <h1 className="mt-1 font-display text-[clamp(4rem,min(19vw,17svh),11rem)] font-black uppercase leading-[0.84] text-ivory">
             <TitleLines title={ev.title} />
           </h1>
-          {ev.subtitle && (
-            <p className="mt-5 font-display text-2xl text-ivory md:text-3xl">{ev.subtitle}</p>
-          )}
-          <div className="mt-6">
+          <div className="mt-4">
             <MetaRow ev={ev} />
+          </div>
+          <div className="mt-8">
+            <TicketCta />
           </div>
         </div>
       </section>
@@ -368,7 +366,16 @@ function FinalCall({ ev, categories }: { ev: PublicEvent; categories: TicketCate
           </span>
         </div>
       </div>
-      <BlurFade className="relative mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:py-28">
+      <BlurFade className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto] md:items-center md:py-28">
+        {/* Flyer da noite: a capa enviada no painel ganha lugar de cartaz, fora da hero. */}
+        <figure className="mx-auto w-full max-w-[17rem] -rotate-3 overflow-hidden rounded-md border border-primary/40 bg-background shadow-[0_30px_60px_-30px_rgb(0_0_0/80%),0_0_40px_-12px_rgb(255_46_126/35%)] transition-transform duration-500 hover:rotate-0 md:mx-0">
+          <img
+            src={ev.cover}
+            alt={`Flyer da ${ev.title}`}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover"
+          />
+        </figure>
         <div>
           <h2 className="text-4xl font-bold leading-[1.02] md:text-6xl">
             Chega com o QR Code
