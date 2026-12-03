@@ -1,9 +1,8 @@
-# 2026-12-03 · 3 roteiros de serviço Fisio Aquática (série Aquinho)
-Arquivo: referencias/fisioaquatica/roteiros/2026-12-03_3_roteiros_servicos.md (+ .pdf pra enviar ao cliente)
-- Pedido: cada roteiro fecha SÓ no serviço tratado (sem tour da clínica inteira no fim); doc explicado pra apresentar/enviar.
-- 1 Gestante (Programa Rosana Alves) · dor-first "Barriga pesando na lombar?" · Comenta GESTANTE
-- 2 Natação bebês · pergunta real "Seu bebê já pode entrar na piscina?" (6 meses + vacinas + pediatra; 1ª aula no colo) · Comenta BEBÊ
-- 3 Pilates dor nas costas · contrário "sem avaliação pode piorar" (frase do blog) · payoff 2–3x/semana · Comenta COLUNA
-- Fatos confirmados no bundle do site: bebê "A partir dos 6 meses"; Pilates "Duas a três aulas por semana".
-- Pendente do cliente: horários das turmas de bebê, máx. alunos/turma Pilates, sessão gestante 50 min individual, autorização Dra. Rosana virar personagem.
-- Cena 3D nova necessária: estúdio de Pilates (reformer, barrel, bola, Gravity) — serve p/ roteiros 1 e 3.
+# 2026-12-03 · 3 roteiros que faltam (Fisio Aquática)
+Pacote do cliente: 5 vídeos (aquática ✓, ondas de choque ✓, Pilates, Natação bebê/infantil, Ortopédica/reabilitação). Proposta R$350 pelos 5.
+Entrega = SÓ PDF: referencias/fisioaquatica/roteiros/Fisio_Aquatica_3_roteiros.pdf
+- Natação: 3D com Dra. Rosana protagonista (não Aquinho) · "Seu bebê já pode entrar na piscina?" · Comenta BEBÊ
+- Pilates: real + raio-X animado · trend "marombeiro treme no Pilates" (Fox News jan/2026) · Comenta COLUNA
+- Ortopédica: transmissão esportiva/VAR (locutor, telestrador, prancheta tática) · Comenta VAR
+Aprendido: usuário quer formatos variados (não só mascote 3D), pesquisa do que os grandes postam, e SEMPRE invocar skills Ootto via Skill.
+Viral de referência: idosa 104 anos (progresso), criança na prancha 58M, mantra natação 39M, bebê jogado (polêmica, evitar).

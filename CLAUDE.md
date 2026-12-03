@@ -14,6 +14,9 @@ Regras:
 
 # Roteiro e copy viral (SEMPRE, antes de qualquer reel/anúncio)
 
+- **SEMPRE invocar as skills do Ootto pela ferramenta Skill** (não só seguir de cabeça): virality, going-viral, viral-hook-writer, reel-scripter, on-screen-text-writer, cta-writer, caption-and-hashtags, humanizer. Dizer na entrega quais foram usadas.
+- Ideia de vídeo não é só mascote/3D: pesquisar o que clínicas grandes e virais postam e inovar no formato de gravação (comercial, desafio, trend), modelando a técnica.
+
 Skills do Ootto instaladas em `.claude/skills/` (MIT). Fluxo:
 1. **Referência real primeiro**: Viral Swipe File (`find-viral-videos`, `write-hooks`: reels virais do nicho com gancho e fator viral) e ViralHunt (`trending`: tendências, áudios, horários). Sem plugin: buscar no Instagram/TikTok. Modelar o FORMATO, nunca copiar texto.
 2. **Estratégia** (`going-viral`): escolher UM objetivo → emoção. Salvar = alívio + lista numerada. Compartilhar = espanto/indignação/status. Seguir = FOMO. Lead = palavra no comentário + entrega no DM.
