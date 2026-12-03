@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { SavePass } from "three/examples/jsm/postprocessing/SavePass.js";
@@ -54,8 +55,8 @@ function tubeGeometry(lines: [number, number][][], radius: number, z: number) {
 }
 
 /**
- * Barras chatas de latão (seção retangular, como as tiras do board): uma caixa por segmento e um
- * cilindro de eixo Z em cada vértice para fechar os cantos.
+ * Tiras de latão com as bordas arredondadas (o reflexo corre pela curva, como em peça laqueada):
+ * uma caixa arredondada por segmento e uma cápsula de eixo Z em cada vértice para fechar os cantos.
  */
 function barGeometry(lines: [number, number][][], width: number, depth: number) {
   const parts: THREE.BufferGeometry[] = [];
@@ -66,7 +67,7 @@ function barGeometry(lines: [number, number][][], width: number, depth: number) 
       const key = `${ax.toFixed(3)},${ay.toFixed(3)}`;
       if (!seen.has(key)) {
         seen.add(key);
-        const j = new THREE.CylinderGeometry(width / 2, width / 2, depth, 16);
+        const j = new THREE.CapsuleGeometry(width / 2, Math.max(depth - width, 0), 6, 16);
         j.rotateX(Math.PI / 2);
         j.translate(ax, ay, 0);
         parts.push(j);
@@ -75,7 +76,7 @@ function barGeometry(lines: [number, number][][], width: number, depth: number) 
       const [bx, by] = pl[i + 1]!;
       const len = Math.hypot(bx - ax, by - ay);
       if (len < 1e-4) continue;
-      const box = new THREE.BoxGeometry(width, len, depth);
+      const box = new RoundedBoxGeometry(width, len + width, depth, 4, width * 0.48);
       box.rotateZ(Math.atan2(by - ay, bx - ax) - Math.PI / 2);
       box.translate((ax + bx) / 2, (ay + by) / 2, 0);
       parts.push(box);
