@@ -44,7 +44,7 @@ export function TicketStub({
           <Link
             to="/checkout"
             search={{ itens: `${category.id}:1` }}
-            className="inline-flex h-10 items-center rounded-full bg-[oklch(0.18_0.01_70)] px-4 text-xs font-bold uppercase tracking-wider text-ivory transition hover:bg-[oklch(0.28_0.02_70)]"
+            className="press inline-flex h-11 items-center rounded-full bg-[oklch(0.18_0.01_70)] px-4 text-xs font-bold uppercase tracking-wider text-ivory transition hover:bg-[oklch(0.28_0.02_70)]"
             aria-label={`Comprar ${category.name}`}
           >
             {free ? "Garantir" : "Comprar"}

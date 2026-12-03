@@ -29,8 +29,11 @@ export function SiteHeader(_props: { cta?: boolean }) {
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-0 top-0 h-20 bg-[#120E0C] transition-shadow duration-300",
-          scrolled && "shadow-[0_12px_30px_-12px_oklch(0_0_0/80%)]",
+          "absolute inset-x-0 top-0 h-20 transition-[background-color,box-shadow] duration-300",
+          // No topo, a faixa sólida do board; rolando, vira material translúcido com o site passando por baixo.
+          scrolled
+            ? "bg-[#120E0C]/75 shadow-[0_12px_30px_-14px_oklch(0_0_0/80%)] backdrop-blur-xl backdrop-saturate-150 [@media(prefers-reduced-transparency:reduce)]:bg-[#120E0C]"
+            : "bg-[#120E0C]",
         )}
       />
       <a
@@ -39,10 +42,10 @@ export function SiteHeader(_props: { cta?: boolean }) {
       >
         Pular para o conteúdo
       </a>
-      <div className="relative flex h-20 items-center justify-between gap-4 px-5 md:px-[11vw] xl:px-[14.5vw]">
+      <div className="site-x relative flex h-20 items-center justify-between gap-4">
         <Link
           to="/"
-          className="pointer-events-auto block drop-shadow-[0_2px_10px_oklch(0_0_0/70%)]"
+          className="pointer-events-auto flex min-h-11 min-w-11 items-center justify-center drop-shadow-[0_2px_10px_oklch(0_0_0/70%)]"
           aria-label="Skull Lounge, página inicial"
         >
           <img
@@ -60,7 +63,7 @@ export function SiteHeader(_props: { cta?: boolean }) {
             rel="noreferrer"
             aria-label={group ? "Entrar no grupo do WhatsApp" : "Falar com a Skull no WhatsApp"}
             title={group ? "Grupo do WhatsApp" : "WhatsApp da Skull"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-[#25d366] hover:text-[#25d366]"
+            className="press grid h-11 w-11 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-[#25d366] hover:text-[#25d366]"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>
@@ -68,7 +71,7 @@ export function SiteHeader(_props: { cta?: boolean }) {
             to="/ingressos"
             hash="comprar"
             title="Comprar ingressos"
-            className="inline-flex h-10 items-center rounded-md border border-primary px-5 font-display text-lg font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+            className="press inline-flex h-11 items-center rounded-md border border-primary px-5 font-display text-lg font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
           >
             Comprar
           </Link>
@@ -79,8 +82,8 @@ export function SiteHeader(_props: { cta?: boolean }) {
             title={me ? "Minha conta" : "Entrar ou criar conta"}
             className={
               me?.avatar_url
-                ? "block h-10 w-10 overflow-hidden rounded-full ring-2 ring-primary transition hover:ring-ivory"
-                : "grid h-10 w-10 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-primary hover:text-primary"
+                ? "press block h-11 w-11 overflow-hidden rounded-full ring-2 ring-primary transition hover:ring-ivory"
+                : "press grid h-11 w-11 place-items-center rounded-full border border-ivory/25 text-ivory/85 transition hover:border-primary hover:text-primary"
             }
           >
             {me?.avatar_url ? (

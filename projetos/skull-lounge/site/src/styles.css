@@ -261,3 +261,48 @@
 @utility animate-marquee {
   animation: marquee 60s linear infinite;
 }
+
+/* Grade da hero: título, cabeçalho e todas as seções começam na mesma coluna. */
+@utility site-x {
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 11vw;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 14.5vw;
+  }
+}
+
+/* Luz do palco fixa atrás da página: magenta e violeta do LED, bem fracos. Nunca tela preta pura. */
+@utility ambient-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 30rem at 100% 105%, oklch(0.55 0.22 350 / 14%), transparent 70%),
+    radial-gradient(50rem 26rem at -10% 60%, oklch(0.45 0.2 300 / 10%), transparent 70%);
+}
+
+/* Título de seção: mesma família do título da hero (creme com contorno dourado), mais leve. */
+@utility section-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: #f6ebd3;
+  -webkit-text-stroke: 1.5px #b8893a;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #6e4e1e;
+}
+
+/* Toque responde na hora (pressionar, não soltar). */
+@utility press {
+  transition:
+    transform 100ms ease-out,
+    filter 150ms ease-out;
+  &:active {
+    transform: scale(0.97);
+  }
+}

@@ -221,7 +221,7 @@ function Checkout() {
         <div className="md:col-span-2">
           <Link
             to="/ingressos"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> Voltar para a festa
           </Link>
@@ -236,11 +236,19 @@ function Checkout() {
               <p className="rounded-md border border-dashed px-4 py-3 text-sm text-muted-foreground">
                 Sua conta é criada automaticamente com estes dados, e o ingresso fica salvo nela. Já
                 tem conta?{" "}
-                <Link to="/conta" search={{ voltar }} className="font-bold text-primary">
+                <Link
+                  to="/conta"
+                  search={{ voltar }}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold text-primary"
+                >
                   Entrar
                 </Link>
                 {" · "}
-                <Link to="/conta" search={{ voltar }} className="font-bold text-primary">
+                <Link
+                  to="/conta"
+                  search={{ voltar }}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold text-primary"
+                >
                   Prefiro criar a conta antes
                 </Link>
               </p>

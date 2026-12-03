@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { BlurFade } from "@/components/fx";
+import { BlurFade, NeonRule, SectionHead } from "@/components/fx";
 import { splitParagraphs } from "@/lib/event";
 import { formatDateParts } from "@/lib/dates";
 import type { PublicEvent } from "@/lib/use-event";
@@ -20,16 +20,19 @@ export function EventDetails({ ev, compact }: { ev: PublicEvent; compact?: boole
   ] as const;
 
   return (
-    <section aria-labelledby="noite-title" className={compact ? "" : "border-t"}>
+    <section aria-labelledby="noite-title">
       <div
         className={
           compact
             ? "grid gap-10 py-4"
-            : "mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:py-28"
+            : "site-x grid gap-12 py-20 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16 md:py-28"
         }
       >
         <BlurFade>
-          <p className="text-xs font-bold uppercase tracking-[0.35em] text-primary">A noite</p>
+          {!compact && <NeonRule className="mb-8 max-w-56" />}
+          <p className="font-display text-base font-bold uppercase tracking-[0.18em] text-primary md:text-lg">
+            A noite
+          </p>
           <h2 id="noite-title" className="sr-only">
             Sobre a {ev.title}
           </h2>
@@ -39,7 +42,7 @@ export function EventDetails({ ev, compact }: { ev: PublicEvent; compact?: boole
                 key={p}
                 className={
                   i === 0
-                    ? "max-w-[24ch] font-display text-3xl font-bold leading-[1.15] md:text-[2.6rem]"
+                    ? "max-w-[22ch] font-display text-3xl font-bold leading-[1.08] tracking-[-0.01em] text-[#F6EBD3] md:text-[2.9rem]"
                     : "max-w-[60ch] leading-relaxed text-muted-foreground"
                 }
               >
@@ -62,19 +65,23 @@ export function EventDetails({ ev, compact }: { ev: PublicEvent; compact?: boole
         </BlurFade>
 
         <BlurFade delay={0.08} className={compact ? "" : "md:pt-12"}>
-          <dl className="divide-y rounded-lg border bg-card">
-            {facts.map(([label, value]) => (
-              <div
-                key={label}
-                className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 px-5 py-4"
-              >
-                <dt className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  {label}
-                </dt>
-                <dd className="first-letter:uppercase">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Ficha da noite no formato do ingresso da hero: borda dourada, picote e canhoto magenta. */}
+          <div className="relative overflow-hidden rounded-md border border-primary/45 bg-[linear-gradient(160deg,oklch(0.2_0.02_70),oklch(0.15_0.01_70))] shadow-[0_30px_60px_-34px_rgb(0_0_0/85%)]">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#FF2E7E]" />
+            <dl className="divide-y divide-dashed divide-primary/25">
+              {facts.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 px-5 py-4"
+                >
+                  <dt className="font-display text-sm font-bold uppercase tracking-[0.14em] text-primary">
+                    {label}
+                  </dt>
+                  <dd className="text-[#F6EBD3] first-letter:uppercase">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{ev.policy}</p>
         </BlurFade>
       </div>
@@ -86,21 +93,18 @@ export function EventFaq({ ev }: { ev: PublicEvent }) {
   return (
     <section
       aria-labelledby="faq-title"
-      className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:py-28"
+      className="site-x grid gap-10 py-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-16 md:py-28"
     >
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.35em] text-primary">
-          Antes de comprar
-        </p>
-        <h2 id="faq-title" className="mt-3 text-3xl font-bold md:text-5xl">
-          Dúvidas rápidas
-        </h2>
-      </div>
-      <Accordion type="single" collapsible className="border-t">
+      <SectionHead eyebrow="Antes de comprar" title="Dúvidas rápidas" id="faq-title" />
+      <Accordion type="single" collapsible className="border-t border-primary/25 md:mt-16">
         {ev.faq.map((f) => (
-          <AccordionItem key={f.q} value={f.q}>
-            <AccordionTrigger className="py-5 text-left text-base">{f.q}</AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+          <AccordionItem key={f.q} value={f.q} className="border-primary/20">
+            <AccordionTrigger className="py-5 text-left font-display text-xl font-bold tracking-[0.01em] text-[#F6EBD3] hover:text-primary hover:no-underline md:text-2xl">
+              {f.q}
+            </AccordionTrigger>
+            <AccordionContent className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+              {f.a}
+            </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

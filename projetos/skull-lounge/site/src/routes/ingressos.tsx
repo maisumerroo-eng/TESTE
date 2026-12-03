@@ -90,7 +90,7 @@ function Ingressos() {
               <button
                 type="button"
                 onClick={() => void share()}
-                className="mt-6 inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm"
+                className="press mt-6 inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm"
               >
                 <Share2 className="h-4 w-4 text-primary" /> Mandar para a galera
               </button>

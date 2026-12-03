@@ -9,11 +9,11 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { HollowWord, Ribbon, SkullLayer, StageBackdrop, TicketCta } from "@/components/hero/Stage";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MobileBuyBar } from "@/components/MobileBuyBar";
 import { EventMapSection } from "@/components/EventMapSection";
-import { BlurFade } from "@/components/fx";
+import { BlurFade, NeonRule } from "@/components/fx";
 import { PublicExpansion, SkullFooter } from "@/components/PublicExpansion";
 import { TicketStub } from "@/components/TicketStub";
 import { VenueGallery } from "@/components/VenueGallery";
@@ -81,6 +81,7 @@ function Index() {
 
   return (
     <div className="min-h-screen">
+      <div aria-hidden="true" className="ambient-light" />
       <div aria-hidden="true" className="grain" />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
@@ -93,8 +94,15 @@ function Index() {
         <PublicExpansion />
       </main>
       <SkullFooter />
+      <MobileBuyBar hideOn="final-title" price={fromPrice(categories)} />
     </div>
   );
+}
+
+/** Menor preço pago, para a barra do celular ("a partir de"). */
+function fromPrice(categories: TicketCategory[]) {
+  const paid = categories.map((c) => c.price_cents).filter((v) => v > 0);
+  return paid.length ? `a partir de ${formatBRL(Math.min(...paid)).replace(",00", "")}` : undefined;
 }
 
 function priceLine(categories: TicketCategory[]) {
@@ -273,13 +281,14 @@ function TicketsBeat({
   return (
     <motion.div
       style={{ opacity, y, pointerEvents }}
-      className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-center gap-8 px-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:items-center md:gap-12"
+      className="site-x absolute inset-0 flex flex-col justify-center gap-8 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:items-center md:gap-12"
     >
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.35em] text-primary">Ingressos</p>
-        <h2 className="mt-3 text-4xl font-bold leading-[1.02] text-ivory md:text-6xl">
-          Escolha o seu.
-        </h2>
+        <NeonRule className="mb-8 max-w-56" />
+        <p className="font-display text-base font-bold uppercase tracking-[0.18em] text-primary md:text-lg">
+          Ingressos
+        </p>
+        <h2 className="section-title mt-2 text-[clamp(2.8rem,6.4vw,5.25rem)]">Escolha o seu.</h2>
         <p className="mt-4 max-w-[34ch] text-ivory/80">
           Pix ou cartão. O QR Code chega na hora e vale para o grupo todo do pedido.
         </p>
@@ -363,12 +372,16 @@ function StaticHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
 
 function FinalCall({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
   return (
-    <section className="relative overflow-hidden border-y bg-card">
+    <section
+      aria-labelledby="final-title"
+      className="relative overflow-hidden border-y border-primary/25 bg-[linear-gradient(180deg,oklch(0.17_0.012_70),oklch(0.13_0.01_60))]"
+    >
+      {/* Mesmo letreiro vazado da hero, correndo devagar atrás da chamada final. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 flex w-max items-center opacity-[0.06]"
+        className="pointer-events-none absolute inset-y-0 left-0 flex w-max items-center opacity-[0.13]"
       >
-        <div className="animate-marquee flex whitespace-nowrap font-display text-[9rem] font-black uppercase leading-none text-primary md:text-[13rem]">
+        <div className="animate-marquee flex whitespace-nowrap font-display text-[9rem] font-black uppercase leading-none text-transparent [-webkit-text-stroke:1.2px_var(--primary)] md:text-[13rem]">
           <span className="px-8">
             {ev.title} · {ev.venue} ·
           </span>
@@ -377,7 +390,7 @@ function FinalCall({ ev, categories }: { ev: PublicEvent; categories: TicketCate
           </span>
         </div>
       </div>
-      <BlurFade className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto] md:items-center md:py-28">
+      <BlurFade className="site-x relative grid gap-10 py-20 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-center md:gap-16 md:py-28">
         {/* Flyer da noite: a capa enviada no painel ganha lugar de cartaz, fora da hero. */}
         <figure className="mx-auto w-full max-w-[17rem] -rotate-3 overflow-hidden rounded-md border border-primary/40 bg-background shadow-[0_30px_60px_-30px_rgb(0_0_0/80%),0_0_40px_-12px_rgb(255_46_126/35%)] transition-transform duration-500 hover:rotate-0 md:mx-0">
           <img
@@ -388,23 +401,24 @@ function FinalCall({ ev, categories }: { ev: PublicEvent; categories: TicketCate
           />
         </figure>
         <div>
-          <h2 className="text-4xl font-bold leading-[1.02] md:text-6xl">
+          <NeonRule className="mb-8 max-w-56" />
+          <h2 id="final-title" className="section-title text-[clamp(2.8rem,6.4vw,5.25rem)]">
             Chega com o QR Code
             <br />
             na mão.
           </h2>
-          <p className="mt-4 max-w-[44ch] text-muted-foreground">
-            {categories.length ? `${priceLine(categories)}. ` : ""}
+          <p className="mt-5 max-w-[44ch] text-lg text-muted-foreground">
             Pague com Pix ou cartão e receba o ingresso na hora.
           </p>
+          <div className="mt-8">
+            <TicketCta label="Comprar ingresso" />
+          </div>
+          {categories.length > 0 && (
+            <p className="mt-4 font-display text-lg font-semibold text-primary md:text-xl">
+              {priceLine(categories)}
+            </p>
+          )}
         </div>
-        <Link
-          to="/ingressos"
-          hash="comprar"
-          className="inline-flex h-14 items-center gap-2 self-start rounded-full bg-primary px-8 font-bold text-primary-foreground transition hover:brightness-110 md:self-auto"
-        >
-          Comprar ingresso <ArrowRight className="h-4 w-4" />
-        </Link>
       </BlurFade>
     </section>
   );
