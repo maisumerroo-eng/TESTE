@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { skullPolylines } from "./skull-lines";
+import { EYE, HALF, skullPolylines } from "./skull-lines";
 
 type Props = { progress: MotionValue<number>; className?: string };
 
@@ -104,12 +104,11 @@ function stageEnvironment() {
     m.material.side = THREE.DoubleSide;
     env.add(m);
   };
-  add(30, 0.6, glow("#FF2E7E", 6), 0, -2.2, -8); // faixa de LED atrás
-  add(30, 3, glow("#FFC872", 2.2), -8, 1.5, 0, Math.PI / 2); // paredes quentes: o latão brilha dourado
+  add(30, 0.6, glow("#FF2E7E", 0.7), 0, -2.2, -8); // faixa de LED atrás
+  add(30, 3, glow("#FFC872", 2.8), -8, 1.5, 0, Math.PI / 2); // paredes quentes: o latão brilha dourado
   add(30, 3, glow("#FFB45C", 1.6), 8, 1.5, 0, -Math.PI / 2);
   add(8, 0.6, glow("#FF3D8B", 5), 8, -2.2, -3, -Math.PI / 2); // só um pedaço do LED rosa à direita
   add(10, 8, glow("#FFD9A0", 4), 6, 7, 4, -0.8); // feixe quente do alto à direita
-  add(6, 3, glow("#FFE7C2", 0.9), -3, 4, 9, Math.PI); // luz suave da frente, só um recorte
   add(40, 40, glow("#2a1424", 0.6), 0, -6, 0); // chão roxo escuro
   env.children.at(-1)!.rotation.x = -Math.PI / 2;
   return env;
@@ -117,9 +116,7 @@ function stageEnvironment() {
 
 /** Órbitas preenchidas (os olhos acesos do board). */
 function eyeGeometry(lines: [number, number][][]) {
-  // Polilinha 4 é a órbita esquerda; o espelho dela está em L.length + 4.
-  const half = lines.length >> 1;
-  const shapes = [lines[4]!, lines[half + 4]!].map((pl) => {
+  const shapes = [lines[EYE]!, lines[HALF + EYE]!].map((pl) => {
     const s = new THREE.Shape();
     pl.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
     return s;
@@ -182,9 +179,9 @@ export default function SkullScene({ progress, className }: Props) {
     key.position.set(4, 5, 4);
     scene.add(key, new THREE.AmbientLight("#2a1a14", 0.5));
     // Magenta raspando a borda direita (como no board) e violeta por baixo, vindo do LED.
-    const pink = new THREE.PointLight(MAGENTA, 4, 6, 1.8);
+    const pink = new THREE.PointLight(MAGENTA, 1.6, 6, 1.8);
     pink.position.set(3.6, 0.6, -3.2);
-    const violet = new THREE.PointLight("#8A4DFF", 4, 10, 1.8);
+    const violet = new THREE.PointLight("#8A4DFF", 0.8, 10, 1.8);
     violet.position.set(-2.6, -2.2, 1.2);
     scene.add(pink, violet);
 
@@ -200,7 +197,7 @@ export default function SkullScene({ progress, className }: Props) {
       emissiveIntensity: 0.02,
     });
     const neonMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE08A").multiplyScalar(3),
+      color: new THREE.Color("#FFE08A").multiplyScalar(2.2),
     });
     const eyeMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color("#FFE3A0").multiplyScalar(1.9),
@@ -211,8 +208,8 @@ export default function SkullScene({ progress, className }: Props) {
     });
 
     const geoms = [
-      barGeometry(lines, 0.075, 0.16), // tiras de latão
-      tubeGeometry(lines, 0.012, 0.082), // tubo de neon na face da frente
+      barGeometry(lines, 0.085, 0.15), // tiras de latão
+      tubeGeometry(lines, 0.011, 0.077), // tubo de neon na face da frente
       eyeGeometry(lines),
     ];
     const body = new THREE.Mesh(geoms[0], brass);

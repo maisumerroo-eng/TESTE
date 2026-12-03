@@ -1,106 +1,113 @@
-// Caveira do logo Skull redesenhada como linhas (metade esquerda espelhada), base dos tubos 3D.
-// Coordenadas no quadro de 680 px do logo original; o centro da caveira é x = 311.
+// Caveira do board hero-A redesenhada como linhas (metade esquerda espelhada), base das tiras 3D.
+// Coordenadas no recorte de 600 x 810 px do board; o eixo da caveira é x = 270.
 type P = [number, number];
 
 const L: P[][] = [
-  // calota até a têmpora
+  // calota
   [
-    [311, 82],
-    [257, 88],
-    [203, 112],
-    [170, 138],
-    [143, 162],
-    [137, 195],
+    [270, 22],
+    [205, 28],
+    [150, 48],
+    [100, 82],
+    [60, 128],
+    [32, 185],
+    [17, 245],
+    [15, 300],
+    [22, 360],
+    [35, 420],
   ],
-  // têmpora (losango lateral)
+  // têmpora
   [
-    [137, 195],
-    [127, 200],
-    [112, 262],
-    [113, 290],
-    [128, 345],
-    [138, 353],
-    [160, 353],
+    [62, 172],
+    [100, 292],
+    [48, 330],
   ],
+  // órbita (EYE)
   [
-    [148, 200],
-    [170, 272],
-    [165, 322],
+    [95, 338],
+    [150, 318],
+    [212, 328],
+    [238, 352],
+    [232, 405],
+    [190, 448],
+    [125, 456],
+    [88, 428],
+    [82, 370],
+    [95, 338],
   ],
-  // sobrancelha e órbita
+  // ponte entre as órbitas
   [
-    [165, 322],
-    [244, 301],
-    [284, 326],
-    [311, 322],
+    [238, 352],
+    [270, 348],
   ],
+  // maçã do rosto
   [
-    [284, 326],
-    [279, 350],
-    [260, 382],
-    [210, 402],
-    [190, 401],
-    [170, 385],
-    [162, 353],
-    [165, 322],
+    [35, 420],
+    [45, 470],
+    [55, 515],
+    [140, 522],
+    [165, 520],
   ],
-  // maçã do rosto e maxilar superior
+  // maxilar superior
   [
-    [138, 353],
-    [128, 410],
-    [163, 456],
-    [212, 447],
-    [238, 474],
-    [242, 512],
-    [275, 526],
-    [311, 530],
+    [165, 520],
+    [178, 600],
+    [270, 615],
   ],
   // nariz
   [
-    [311, 376],
-    [300, 380],
-    [277, 443],
-    [287, 457],
-    [311, 460],
+    [270, 408],
+    [240, 470],
+    [226, 505],
+    [246, 528],
+    [270, 520],
+  ],
+  // sorriso
+  [
+    [100, 565],
+    [130, 625],
+    [185, 668],
+    [270, 688],
   ],
   // mandíbula
   [
-    [195, 480],
-    [178, 485],
-    [185, 562],
-    [245, 600],
-    [275, 630],
-    [311, 630],
+    [90, 562],
+    [110, 700],
+    [150, 760],
+    [200, 778],
+    [270, 780],
   ],
   [
-    [195, 480],
-    [232, 545],
-    [245, 600],
-  ],
-  [
-    [232, 545],
-    [290, 558],
-    [311, 558],
+    [125, 560],
+    [170, 690],
+    [200, 778],
   ],
 ];
 
-const CENTER: P = [311, 356];
-const SCALE = 2 / 548;
+/** Índice da órbita esquerda em L (a direita é EYE + L.length). */
+export const EYE = 2;
+export const HALF = L.length;
+
+const CX = 270;
+const CY = 401;
+const SCALE = 2 / 758;
 
 function norm([x, y]: P): P {
-  return [(x - CENTER[0]) * SCALE, -(y - CENTER[1]) * SCALE];
+  return [(x - CX) * SCALE, -(y - CY) * SCALE];
 }
 
-/** Polilinhas normalizadas (altura 2, centro na origem): metade esquerda, espelho e linha central. */
+/** Polilinhas normalizadas (altura 2, centro na origem): metade esquerda, espelho e eixo central. */
 export function skullPolylines(): P[][] {
-  const mirror = (pl: P[]) => pl.map(([x, y]) => [622 - x, y] as P);
-  const all = [
-    ...L,
-    ...L.map(mirror),
+  const mirror = (pl: P[]) => pl.map(([x, y]) => [2 * CX - x, y] as P);
+  const axis: P[][] = [
     [
-      [311, 82],
-      [311, 530],
-    ] as P[],
+      [CX, 22],
+      [CX, 408],
+    ],
+    [
+      [CX, 520],
+      [CX, 688],
+    ],
   ];
-  return all.map((pl) => pl.map(norm));
+  return [...L, ...L.map(mirror), ...axis].map((pl) => pl.map(norm));
 }
