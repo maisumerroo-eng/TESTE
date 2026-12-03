@@ -274,7 +274,7 @@ export default function SkullScene({ progress, className }: Props) {
     composer.addPass(new OutputPass());
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
-    const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33 };
+    const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33, yaw: 0 };
     const resize = () => {
       const w = host.clientWidth || 1;
       const h = host.clientHeight || 1;
@@ -288,10 +288,12 @@ export default function SkullScene({ progress, className }: Props) {
         layout.scale = Math.min(visibleH * 0.33, visibleW * 0.19);
         layout.x = visibleW * 0.19;
         layout.y = visibleH * 0.01;
+        layout.yaw = 0;
       } else {
         layout.scale = Math.min(visibleW * 0.34, visibleH * 0.2);
         layout.x = 0;
         layout.y = visibleH * 0.2;
+        layout.yaw = -0.42; // centralizada e de frente ela parece chapada: um giro leve mostra a profundidade
       }
       layout.pedestalY = layout.y - layout.scale * 1.1;
     };
@@ -343,7 +345,7 @@ export default function SkullScene({ progress, className }: Props) {
       skull.scale.setScalar(s);
       skull.rotation.y =
         lerp(-Math.PI * 2.75, 0, intro) +
-        Math.sin(t * 0.55) * 0.22 * intro +
+        (layout.yaw + Math.sin(t * 0.55) * (layout.yaw ? 0.3 : 0.22)) * intro +
         pointer.x * 0.35 +
         spinEase * Math.PI * 2;
       skull.rotation.x = pointer.y * 0.12 + lerp(0.25, 0, intro);
