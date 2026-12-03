@@ -1,0 +1,1 @@
+ALTER TABLE "event_settings" ADD COLUMN "whatsapp_group_url" text DEFAULT '' NOT NULL;

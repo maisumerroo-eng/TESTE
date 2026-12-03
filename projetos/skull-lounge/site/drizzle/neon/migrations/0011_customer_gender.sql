@@ -1,0 +1,2 @@
+ALTER TABLE "customers" ADD COLUMN "gender" text DEFAULT '' NOT NULL;--> statement-breakpoint
+ALTER TABLE "customers" ADD CONSTRAINT "customers_gender_check" CHECK ("customers"."gender" in ('', 'male', 'female'));

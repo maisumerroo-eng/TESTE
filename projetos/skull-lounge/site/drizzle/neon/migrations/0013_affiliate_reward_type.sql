@@ -1,0 +1,2 @@
+ALTER TABLE "affiliates" ADD COLUMN "reward_ticket_type_id" uuid;--> statement-breakpoint
+ALTER TABLE "affiliates" ADD CONSTRAINT "affiliates_reward_ticket_type_id_ticket_types_id_fk" FOREIGN KEY ("reward_ticket_type_id") REFERENCES "public"."ticket_types"("id") ON DELETE set null ON UPDATE no action;
