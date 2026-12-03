@@ -4,7 +4,13 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { EYE, HALF, skullPolylines } from "./skull-lines";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { SavePass } from "three/examples/jsm/postprocessing/SavePass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { skullPolylines } from "./skull-lines";
 
 type Props = { progress: MotionValue<number>; className?: string };
 
@@ -104,11 +110,14 @@ function stageEnvironment() {
     m.material.side = THREE.DoubleSide;
     env.add(m);
   };
-  add(30, 0.6, glow("#FF2E7E", 0.7), 0, -2.2, -8); // faixa de LED atrás
-  add(30, 3, glow("#FFC872", 2.8), -8, 1.5, 0, Math.PI / 2); // paredes quentes: o latão brilha dourado
-  add(30, 3, glow("#FFB45C", 1.6), 8, 1.5, 0, -Math.PI / 2);
+  add(30, 0.6, glow("#FF2E7E", 6), 0, -2.2, -8); // faixa de LED atrás
+  add(4, 14, glow("#FF2E9A", 14), 7, 0.5, -5, -0.9); // coluna de LED magenta atrás à direita
+  add(3, 10, glow("#B44DFF", 9), -7, -0.5, -4, 0.9); // coluna violeta atrás à esquerda
+  add(30, 3, glow("#FFC872", 2.2), -8, 1.5, 0, Math.PI / 2); // paredes quentes: o latão brilha dourado
+  add(30, 3, glow("#FF5FA8", 3), 8, 1.5, 0, -Math.PI / 2);
   add(8, 0.6, glow("#FF3D8B", 5), 8, -2.2, -3, -Math.PI / 2); // só um pedaço do LED rosa à direita
   add(10, 8, glow("#FFD9A0", 4), 6, 7, 4, -0.8); // feixe quente do alto à direita
+  add(6, 3, glow("#FF4FA0", 1.4), -3, 4, 9, Math.PI); // luz suave da frente, só um recorte
   add(40, 40, glow("#2a1424", 0.6), 0, -6, 0); // chão roxo escuro
   env.children.at(-1)!.rotation.x = -Math.PI / 2;
   return env;
@@ -116,7 +125,9 @@ function stageEnvironment() {
 
 /** Órbitas preenchidas (os olhos acesos do board). */
 function eyeGeometry(lines: [number, number][][]) {
-  const shapes = [lines[EYE]!, lines[HALF + EYE]!].map((pl) => {
+  // Polilinha 4 é a órbita esquerda; o espelho dela está em L.length + 4.
+  const half = lines.length >> 1;
+  const shapes = [lines[4]!, lines[half + 4]!].map((pl) => {
     const s = new THREE.Shape();
     pl.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
     return s;
@@ -150,12 +161,8 @@ export default function SkullScene({ progress, className }: Props) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1.05;
-    // Brilho do neon: halo dourado e um toque magenta ao redor dos tubos (o fundo é transparente).
-    renderer.domElement.style.cssText = `width:100%;height:100%;display:block;filter:${
-      mobile
-        ? "drop-shadow(0 0 8px rgba(255,196,110,.55))"
-        : "drop-shadow(0 0 5px rgba(255,214,130,.75)) drop-shadow(0 0 24px rgba(255,120,110,.4))"
-    }`;
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -175,29 +182,34 @@ export default function SkullScene({ progress, className }: Props) {
     camera.lookAt(0, 0, 0);
 
     // Luz: chave quente do alto à direita (os feixes do fundo), contra magenta e violeta do LED.
-    const key = new THREE.DirectionalLight("#FFE2B0", 2.6);
+    const key = new THREE.DirectionalLight("#FFE2B0", 1.5);
     key.position.set(4, 5, 4);
     scene.add(key, new THREE.AmbientLight("#2a1a14", 0.5));
     // Magenta raspando a borda direita (como no board) e violeta por baixo, vindo do LED.
-    const pink = new THREE.PointLight(MAGENTA, 1.6, 6, 1.8);
-    pink.position.set(3.6, 0.6, -3.2);
-    const violet = new THREE.PointLight("#8A4DFF", 0.8, 10, 1.8);
-    violet.position.set(-2.6, -2.2, 1.2);
-    scene.add(pink, violet);
+    const pink = new THREE.PointLight(MAGENTA, 18, 9, 1.6);
+    pink.position.set(3.4, 0.8, -2.6);
+    const pinkLow = new THREE.PointLight("#FF3D9A", 8, 7, 1.6);
+    pinkLow.position.set(1.2, -2.4, 1.6);
+    const violet = new THREE.PointLight("#8A4DFF", 9, 10, 1.8);
+    violet.position.set(-3, -1.6, -1.5);
+    scene.add(pink, pinkLow, violet);
 
     const lines = skullPolylines();
     const skull = new THREE.Group();
 
-    const brass = new THREE.MeshStandardMaterial({
-      color: "#A9792C",
+    // Metal dourado laqueado: base de latão com verniz brilhante por cima que pega os LEDs.
+    const brass = new THREE.MeshPhysicalMaterial({
+      color: "#9C6B22",
       metalness: 1,
-      roughness: 0.24,
-      envMapIntensity: 1.05,
+      roughness: 0.12,
+      clearcoat: 1,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 1.15,
       emissive: GOLD,
       emissiveIntensity: 0.02,
     });
     const neonMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE08A").multiplyScalar(2.2),
+      color: new THREE.Color("#FFE08A").multiplyScalar(3.2),
     });
     const eyeMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color("#FFE3A0").multiplyScalar(1.9),
@@ -208,8 +220,8 @@ export default function SkullScene({ progress, className }: Props) {
     });
 
     const geoms = [
-      barGeometry(lines, 0.085, 0.15), // tiras de latão
-      tubeGeometry(lines, 0.011, 0.077), // tubo de neon na face da frente
+      barGeometry(lines, 0.075, 0.16), // tiras de latão
+      tubeGeometry(lines, 0.012, 0.082), // tubo de neon na face da frente
       eyeGeometry(lines),
     ];
     const body = new THREE.Mesh(geoms[0], brass);
@@ -221,13 +233,44 @@ export default function SkullScene({ progress, className }: Props) {
 
     // Pedestal preto brilhante onde a caveira pousa.
     const pedestalGeo = new THREE.BoxGeometry(1.95, 0.24, 1.2);
-    const pedestalMat = new THREE.MeshStandardMaterial({
-      color: "#2a211b",
-      metalness: 0.8,
-      roughness: 0.12,
+    const pedestalMat = new THREE.MeshPhysicalMaterial({
+      color: "#1c1512",
+      metalness: 0.6,
+      roughness: 0.15,
+      clearcoat: 1,
+      clearcoatRoughness: 0.03,
     });
     const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
     scene.add(pedestal);
+
+    // Pós-processamento: bloom de verdade no neon e nos reflexos magenta, mantendo o fundo
+    // transparente (o bloom do three apaga o alfa; o passe final recompõe a partir da cena salva).
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    const composer = new EffectComposer(renderer, target);
+    composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.5));
+    const base = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0, 1.6);
+    // Halo curto, colado no neon: tira o peso dos mips largos (senão vira névoa na tela toda).
+    bloom.compositeMaterial.uniforms["bloomFactors"]!.value = [1, 0.55, 0.2, 0, 0];
+    const keepAlpha = new ShaderPass({
+      uniforms: { tDiffuse: { value: null }, tBase: { value: base.texture } },
+      vertexShader:
+        "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `uniform sampler2D tDiffuse; uniform sampler2D tBase; varying vec2 vUv;
+        void main(){
+          vec4 lit = texture2D(tDiffuse, vUv);
+          vec4 src = texture2D(tBase, vUv);
+          vec3 halo = max(lit.rgb - src.rgb - 0.008, 0.0);
+          float a = clamp(max(src.a, pow(max(halo.r, max(halo.g, halo.b)), 0.4545)), 0.0, 1.0);
+          gl_FragColor = vec4(lit.rgb, a);
+        }`,
+    });
+    keepAlpha.uniforms["tBase"]!.value = base.texture; // o ShaderPass clona os uniforms
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new SavePass(base));
+    composer.addPass(bloom);
+    composer.addPass(keepAlpha);
+    composer.addPass(new OutputPass());
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
     const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33 };
@@ -235,6 +278,7 @@ export default function SkullScene({ progress, className }: Props) {
       const w = host.clientWidth || 1;
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
+      composer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       const visibleH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
@@ -315,7 +359,7 @@ export default function SkullScene({ progress, className }: Props) {
       pedestalMat.transparent = toCenter > 0;
       pedestalMat.opacity = 1 - toCenter;
 
-      renderer.render(scene, camera);
+      composer.render();
     };
     raf = requestAnimationFrame(frame);
 
@@ -330,6 +374,9 @@ export default function SkullScene({ progress, className }: Props) {
       pedestalGeo.dispose();
       env.dispose();
       pmrem.dispose();
+      composer.dispose();
+      bloom.dispose();
+      base.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
