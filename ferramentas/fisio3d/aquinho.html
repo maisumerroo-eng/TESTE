@@ -528,69 +528,120 @@ lights(FACH, { sky: 0xdff1ff, ground: 0x9a9a9a, hi: 1.1, dir: 0xfff2dc, di: 2.6,
 {
   mesh(new THREE.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), M(0x8d9096, { roughness: .9 }), 0, 0, 0, FACH, false);
   mesh(BX(30, .12, 3), M(0xd9d6cf), 0, .06, 1.2, FACH);
-  mesh(BX(8, 4.2, 4), M(0xf4f4f2), 0, 2.1, -3, FACH);
-  mesh(BX(8.4, .5, 4.4), M(0xe6e6e3), 0, 4.45, -3, FACH);
+  mesh(BX(8, 5.4, 4), M(0xf4f4f2), 0, 2.7, -3, FACH);
+  mesh(BX(8.4, .5, 4.4), M(0xe6e6e3), 0, 5.65, -3, FACH);
   mesh(BX(5, 1.8, .1), M(0xffffff, { map: woodTex('#c9a27a', [4, 2]) }), -.8, 1.0, -.95, FACH);
   for (let i = 0; i < 4; i++) mesh(BX(1.0, .9, .08), M(0x9fc3d6, { roughness: .1, metalness: .3 }), -2.4 + i * 1.15, 2.85, -.95, FACH);
-  mesh(BX(2.2, 4.2, .12), M(0xffffff, { map: tileTex }), 3.4, 2.1, -.98, FACH);
-  mesh(new THREE.PlaneGeometry(2.4, 2.4 * 885 / 1271), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true }), -.8, 3.9, -.9, FACH, false);
+  mesh(BX(2.2, 5.4, .12), M(0xffffff, { map: tileTex }), 3.4, 2.7, -.98, FACH);
+  mesh(new THREE.PlaneGeometry(2.0, 2.0 * 885 / 1271), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true }), -.8, 4.35, -.9, FACH, false);
 }
 
-// ---------- AQUINHO ----------
+// ---------- AQUINHO (modelo fofo, fiel ao mascote) ----------
+let T = 0;
 function makeAquinho() {
   const root = new THREE.Group();
   const body = new THREE.Group(); body.position.y = .55; root.add(body);
-  // perfil de gota (lathe) com a ponta curvada para trás/esquerda
-  const pts = []; const N = 40;
-  for (let i = 0; i <= N; i++) { const t = i / N; const y = -.05 + t * 1.55; let r; if (t < .42) r = Math.sin(Math.acos(1 - t / .42)) * .58; else r = .58 * Math.pow(Math.max(0, 1 - (t - .42) / .58), 1.35); pts.push(new THREE.Vector2(Math.max(r, .001), y)); }
-  const lg = new THREE.LatheGeometry(pts, 64);
-  const pos = lg.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); if (y > .65) { const k = (y - .65) / .85; pos.setX(i, pos.getX(i) - .35 * k * k); pos.setZ(i, pos.getZ(i) - .12 * k * k); } } lg.computeVertexNormals();
-  const tex = ctex(512, 512, (g, w, h) => {
-    const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#1f63d8'); gr.addColorStop(1, '#3d8cf2'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    // lado esquerdo azul-marinho com faixa branca (u ~ .55-.95 = costas/esquerda)
-    g.fillStyle = '#123c9c'; g.beginPath(); g.moveTo(w * .95, 0); g.lineTo(w * .62, 0); for (let y = 0; y <= h; y += 8) g.lineTo(w * (.6 - .08 * Math.sin(y / h * Math.PI)), y); g.lineTo(w * .95, h); g.closePath(); g.fill();
-    g.strokeStyle = '#ffffff'; g.lineWidth = 22; g.beginPath(); for (let y = 0; y <= h; y += 8) g.lineTo(w * (.6 - .08 * Math.sin(y / h * Math.PI)) - 6, y); g.stroke();
-    // sorriso branco na parte de baixo da frente (u perto de 0/1)
-    g.lineWidth = 16; g.beginPath(); g.moveTo(w * .9, h * .14); g.quadraticCurveTo(w * 1.0, h * .07, w * 1.0, h * .07); g.stroke();
-    g.beginPath(); g.moveTo(0, h * .07); g.quadraticCurveTo(w * .1, h * .06, w * .2, h * .16); g.stroke();
+  const C = .57, R = .62, Y1 = C + .15, YT = 1.6, R1 = Math.sqrt(R * R - .15 * .15);
+  const pts = [];
+  for (let i = 0; i <= 60; i++) {
+    const y = -.05 + (YT + .05) * i / 60; let r;
+    if (y <= Y1) r = Math.sqrt(Math.max(0, R * R - (y - C) * (y - C)));
+    else { const s = Math.min(1, (y - Y1) / (YT - Y1)); r = R1 * Math.pow(Math.max(0, 1 - s), 1.7) * (1 + .25 * s * (1 - s)); }
+    pts.push(new THREE.Vector2(Math.max(r, .0005), y));
+  }
+  const lg = new THREE.LatheGeometry(pts, 96);
+  const P = lg.attributes.position;
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y > .85) { const k = (y - .85) / (YT - .85); P.setX(i, P.getX(i) - .5 * k * k); P.setZ(i, P.getZ(i) - .08 * k * k); P.setY(i, y - .12 * k * k); } }
+  lg.computeVertexNormals();
+  // textura: azul vivo, lado esquerdo marinho com faixa branca, meia-lua branca embaixo
+  const tex = ctex(1024, 1024, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1c5fe0'); gr.addColorStop(.5, '#2f7df2'); gr.addColorStop(1, '#5aa8ff');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const edge = y => w * (.64 - .07 * Math.sin(Math.PI * y / h));
+    g.fillStyle = '#0f2c8c'; g.beginPath(); g.moveTo(edge(0), 0); for (let y = 0; y <= h; y += 8) g.lineTo(edge(y), y); g.lineTo(w * .97, h); g.lineTo(w * .97, 0); g.closePath(); g.fill();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 34; g.beginPath(); for (let y = h * .05; y <= h * .92; y += 8) g.lineTo(edge(y) - 14, y); g.stroke();
+    g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(w * .03, h * .2); g.quadraticCurveTo(w * .16, h * .08, w * .34, h * .2); g.stroke();
   });
-  tex.wrapS = THREE.RepeatWrapping; tex.flipY = false;
-  const bm = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .22, clearcoat: .8, clearcoatRoughness: .2 });
-  const drop = mesh(lg, bm, 0, 0, 0, body); drop.rotation.y = 0;
-  // rosto
-  const fc = faceCanvas(); const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = mesh(new THREE.SphereGeometry(.585, 40, 20, Math.PI / 2 - .75, 1.5, Math.PI / 2 - .5, 1.0), new THREE.MeshStandardMaterial({ map: ft, transparent: true, roughness: .4 }), 0, .4, 0, body, false);
-  const navy = M(0x15308a, { roughness: .5 }), glove = M(0xffffff, { roughness: .5 }), shoe = M(0x2f6fe0, { roughness: .45 }), sole = M(0xffffff);
-  function arm(s) { const a = new THREE.Group(); a.position.set(s * .5, .42, 0); body.add(a); mesh(new THREE.CapsuleGeometry(.075, .34, 6, 12), navy, s * .0, -.2, 0, a); const h = new THREE.Group(); h.position.set(0, -.45, 0); a.add(h); mesh(new THREE.SphereGeometry(.13, 18, 12), glove, 0, 0, 0, h).scale.set(1, .9, .9); const th = mesh(new THREE.CapsuleGeometry(.04, .1, 4, 8), glove, s * .02, .1, .08, h); th.rotation.x = -.4; a.userData.hand = h; a.userData.thumb = th; return a; }
+  tex.flipY = false; tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1;
+  const bodyM = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .18, clearcoat: 1, clearcoatRoughness: .12, sheen: .4, sheenColor: new THREE.Color(0x9fd0ff) });
+  const drop = mesh(lg, bodyM, 0, 0, 0, body);
+  const onSurf = (x, y) => { const r = Math.sqrt(Math.max(0, R * R - (y - C) * (y - C))); return Math.sqrt(Math.max(0, r * r - x * x)); };
+  const bend = (geo, rad) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) - (x * x + y * y) / (2 * rad)); } geo.computeVertexNormals(); return geo; };
+  // olhos 3D grandes e brilhantes
+  const eyes = [];
+  const white = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .15, clearcoat: 1 });
+  const iris = new THREE.MeshPhysicalMaterial({ color: 0x0d2f7a, roughness: .2, clearcoat: 1 });
+  const black = new THREE.MeshPhysicalMaterial({ color: 0x05070f, roughness: .1, clearcoat: 1 });
+  const shine = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  for (const s of [-1, 1]) {
+    const x = s * .19, y = .66, z = onSurf(x, y) - .02;
+    const e = new THREE.Group(); e.position.set(x, y, z); e.lookAt(x * 3, y + (y - C) * 2, z * 3); body.add(e);
+    const sc = mesh(new THREE.SphereGeometry(.125, 32, 24), white, 0, 0, 0, e, false); sc.scale.set(.9, 1.18, .62);
+    const ir = new THREE.Group(); ir.position.z = .062; e.add(ir); e.userData.iris = ir;
+    mesh(new THREE.SphereGeometry(.078, 28, 20), iris, 0, -.01, 0, ir, false).scale.set(1, 1.15, .45);
+    mesh(new THREE.SphereGeometry(.046, 24, 16), black, 0, -.012, .016, ir, false).scale.set(1, 1.15, .5);
+    mesh(new THREE.SphereGeometry(.024, 12, 10), shine, -.028, .03, .04, ir, false);
+    mesh(new THREE.SphereGeometry(.011, 10, 8), shine, .026, -.03, .038, ir, false);
+    // sobrancelha
+    const b = mesh(new THREE.CapsuleGeometry(.018, .09, 6, 10), M(0x0f2c8c, { roughness: .4 }), 0, .19, -.01, e, false); b.rotation.z = Math.PI / 2 + s * .25;
+    eyes.push(e);
+  }
+  // bochechas
+  for (const s of [-1, 1]) { const x = s * .3, y = .47; const c = mesh(bend(new THREE.CircleGeometry(.065, 24), .6), new THREE.MeshBasicMaterial({ color: 0xff7aa6, transparent: true, opacity: .45, depthWrite: false }), x, y, onSurf(x, y) + .006, body, false); c.lookAt(x * 3, y, onSurf(x, y) * 3 + .01); }
+  // boca: sorrisão aberto com dentes e língua
+  const mouth = new THREE.Group(); { const y = .42, z = onSurf(0, y) + .008; mouth.position.set(0, y, z); mouth.lookAt(0, y + (y - C) * .4, z * 3); } body.add(mouth);
+  const ms = new THREE.Shape(); ms.moveTo(-.17, 0); ms.quadraticCurveTo(0, .03, .17, 0); ms.quadraticCurveTo(.14, -.19, 0, -.2); ms.quadraticCurveTo(-.14, -.19, -.17, 0);
+  const mouthIn = mesh(bend(new THREE.ShapeGeometry(ms, 24), .58), new THREE.MeshBasicMaterial({ color: 0x0b1440, polygonOffset: true, polygonOffsetFactor: -2 }), 0, 0, 0, mouth, false);
+  const ts = new THREE.Shape(); ts.moveTo(-.145, -.008); ts.quadraticCurveTo(0, .02, .145, -.008); ts.lineTo(.13, -.05); ts.quadraticCurveTo(0, -.035, -.13, -.05); ts.closePath();
+  const teeth = mesh(bend(new THREE.ShapeGeometry(ts, 16), .58), new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -4 }), 0, 0, .004, mouth, false);
+  const tongue = mesh(bend(new THREE.CircleGeometry(.085, 24), .58), new THREE.MeshBasicMaterial({ color: 0xff6f8f, polygonOffset: true, polygonOffsetFactor: -4 }), 0, -.15, .004, mouth, false); tongue.scale.set(1, .55, 1);
+  // braços, luvas, pernas, tênis
+  const navy = new THREE.MeshPhysicalMaterial({ color: 0x14307f, roughness: .35, clearcoat: .6 });
+  const glove = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .45, clearcoat: .4 });
+  function arm(s) {
+    const a = new THREE.Group(); a.position.set(s * .55, .48, .02); body.add(a);
+    mesh(new THREE.CapsuleGeometry(.07, .26, 8, 16), navy, 0, -.18, 0, a);
+    const h = new THREE.Group(); h.position.set(0, -.4, 0); a.add(h);
+    const cuff = mesh(new THREE.TorusGeometry(.075, .03, 10, 24), glove, 0, .07, 0, h); cuff.rotation.x = Math.PI / 2;
+    mesh(new THREE.SphereGeometry(.12, 24, 18), glove, 0, -.04, 0, h).scale.set(1, .92, .85);
+    for (let i = 0; i < 3; i++) { const f = mesh(new THREE.CapsuleGeometry(.038, .05, 6, 10), glove, s * (-.06 + i * .055), -.1, .07, h); f.rotation.x = Math.PI / 2.4; }
+    const th = mesh(new THREE.CapsuleGeometry(.04, .08, 6, 10), glove, s * -.08, .05, .04, h); th.rotation.z = s * .5;
+    a.userData.hand = h; return a;
+  }
   const armL = arm(-1), armR = arm(1);
-  function leg(s) { const l = new THREE.Group(); l.position.set(s * .2, .02, 0); body.add(l); mesh(new THREE.CapsuleGeometry(.08, .26, 6, 12), navy, 0, -.2, 0, l); const f = mesh(RB(.24, .13, .36, .06), shoe, 0, -.46, .06, l); mesh(RB(.25, .05, .37, .02), sole, 0, -.53, .06, l); return l; }
+  function leg(s) {
+    const l = new THREE.Group(); l.position.set(s * .2, .0, .02); body.add(l);
+    mesh(new THREE.CapsuleGeometry(.08, .14, 8, 14), navy, 0, -.13, 0, l);
+    const sh = new THREE.Group(); sh.position.set(0, -.36, .06); l.add(sh);
+    mesh(RB(.27, .16, .4, .07), new THREE.MeshPhysicalMaterial({ color: 0x2667e6, roughness: .35, clearcoat: .7 }), 0, .02, 0, sh);
+    mesh(RB(.29, .06, .43, .03), glove, 0, -.07, 0, sh);
+    mesh(new THREE.SphereGeometry(.13, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), glove, 0, -.04, .12, sh).scale.set(1, .55, .7);
+    for (let i = 0; i < 3; i++) mesh(BX(.15, .015, .025), glove, 0, .105, -.02 - i * .06, sh, false);
+    return l;
+  }
   const legL = leg(-1), legR = leg(1);
   root.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   const A = { root, body, armL, armR, legL, legR, face: { mouth: 0, blink: 0 } };
   A.updateFace = () => {
-    const g = fc.getContext('2d'); g.clearRect(0, 0, 256, 256);
-    const eh = 52 * (1 - (A.face.blink || 0) * .9);
-    for (const x of [92, 166]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, 92, 25, Math.max(4, eh / 2 + 4), 0, 0, 7); g.fill(); g.strokeStyle = '#0d1f5c'; g.lineWidth = 4; g.stroke(); if (eh > 12) { g.fillStyle = '#0d1f5c'; g.beginPath(); g.ellipse(x + 2, 96, 15, eh / 2.6, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 4, 88, 5, 0, 7); g.fill(); } }
-    g.strokeStyle = '#0d1f5c'; g.lineWidth = 9; g.lineCap = 'round';
-    g.beginPath(); g.arc(92, 70, 24, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); g.beginPath(); g.arc(166, 70, 24, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke();
-    const m = A.face.mouth;
-    g.fillStyle = '#0d1f5c'; g.beginPath(); g.moveTo(84, 150); g.quadraticCurveTo(129, 160 + 50 * (.55 + m), 174, 150); g.quadraticCurveTo(129, 160 + 10 * m, 84, 150); g.fill();
-    g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(92, 152); g.quadraticCurveTo(129, 164, 166, 152); g.lineTo(162, 160); g.quadraticCurveTo(129, 170, 96, 160); g.fill();
-    g.fillStyle = '#ff6f8a'; g.beginPath(); g.ellipse(129, 172 + 18 * m, 20, 7 + 6 * m, 0, 0, 7); g.fill();
-    ft.needsUpdate = true;
+    const m = clamp(A.face.mouth || 0), bl = A.face.blink || 0;
+    mouth.scale.set(1 + .06 * m, .5 + .75 * m, 1);
+    tongue.position.y = -.14 + .02 * (1 - m);
+    eyes.forEach(e => { e.scale.y = 1 - .92 * bl; e.userData.iris.position.x = Math.sin(T * .7) * .012; });
   };
   A.pose = (p = {}) => {
-    const w = p.walk || 0, ph = p.phase || 0;
-    legL.rotation.x = Math.sin(ph) * .6 * w; legR.rotation.x = -Math.sin(ph) * .6 * w;
-    armL.rotation.set(-Math.sin(ph) * .5 * w + (p.aLx || 0), 0, -.25 + (p.aLz || 0));
-    armR.rotation.set(Math.sin(ph) * .5 * w + (p.aRx || 0), 0, .25 + (p.aRz || 0));
-    const sq = p.squash || 0; body.scale.set(1 + sq * .25, 1 - sq * .3, 1 + sq * .25);
-    body.position.y = .55 + Math.abs(Math.sin(ph)) * .08 * w + (p.hop || 0);
-    body.rotation.set(p.tiltX || 0, p.turn || 0, p.tilt || 0);
+    const w = p.walk || 0, ph = p.phase || 0, talk = A.face.mouth || 0;
+    legL.rotation.x = Math.sin(ph) * .7 * w; legR.rotation.x = -Math.sin(ph) * .7 * w;
+    armL.rotation.set(-Math.sin(ph) * .5 * w + (p.aLx || 0), 0, -.35 + (p.aLz || 0));
+    armR.rotation.set(Math.sin(ph) * .5 * w + (p.aRx || 0), 0, .35 + (p.aRz || 0));
+    const idle = .03 * Math.sin(T * 6.3) + .05 * talk;
+    const sq = (p.squash || 0) + idle; body.scale.set(1 + sq * .22, 1 - sq * .25, 1 + sq * .22);
+    body.position.y = .55 + Math.abs(Math.sin(ph)) * .09 * w + (p.hop || 0);
+    body.rotation.set((p.tiltX || 0) + .04 * Math.sin(T * 3.1), p.turn || 0, (p.tilt || 0) + .05 * Math.sin(T * 2.3));
   };
   A.updateFace();
   return A;
 }
+
 const AQ = makeAquinho(); scene.add(AQ.root);
 
 // joelho para a paciente (perna com dobra)
@@ -613,6 +664,7 @@ const STEAM = []; for (let i = 0; i < 26; i++) { const s = new THREE.Mesh(new TH
 Object.assign(SETS, { PIL, FIT, VEST, FACH });
 
 // ---------- UI ----------
+['.brand', '#chips', '#badge', '#namecard'].forEach(s => document.querySelector(s).style.display = 'none');
 document.getElementById('namecard').innerHTML = '<div class="av" style="background:#2f6fe0"><img src="assets/logo_branco.png"></div><div><h3>Aquinho</h3><p>mascote da Fisio Aquática</p><small>Piscina aquecida · Setor Marista, Goiânia</small></div>';
 const chipsEl = document.getElementById('chips');
 const CHIPS = [['MAIS LEVE', 14.4], ['CIRCULAÇÃO', 18.7], ['AQUECIDA', 22.2], ['OZÔNIO', 27.2], ['AVALIAÇÃO', 34.7]];
@@ -663,8 +715,8 @@ function wpos(ch, v) { ch.root.updateMatrixWorld(true); return ch.root.localToWo
 function proj(v) { const p = v.clone().project(cam); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; }
 function setBubbles(t) {
   const el = document.getElementById('bubs'); let html = '';
-  const L = [[12.0, 14.4, 'MENOS IMPACTO', '#ffd23f'], [20.3, 22.2, '🔥 AQUECIDA', '#ffd23f'], [32.5, 34.8, 'HORA MARCADA', '#bff2a9']];
-  for (const [a, b, txt, col] of L) { if (t < a || t >= b) continue; const k = eob(seg(t, a, a + .3)); html += `<div class="bub" style="left:540px;top:1180px;background:${col};transform:translate(-50%,-50%) scale(${k}) rotate(-3deg)">${txt}</div>`; }
+  const L = [[5.5, 8.6, 'AQUINHO 💧', '#bfe8ff'], [8.75, 14.45, '1 · CORPO MAIS LEVE', '#ffd23f'], [14.5, 18.8, '2 · MAIS CIRCULAÇÃO', '#ffd23f'], [18.85, 22.3, '3 · ÁGUA AQUECIDA', '#ffd23f'], [22.35, 27.3, 'OZÔNIO + POUCO CLORO', '#bff2a9'], [27.35, 30.2, 'ELEVADOR HIDRÁULICO', '#bff2a9'], [30.25, 34.85, 'AVALIAÇÃO INDIVIDUAL', '#bff2a9'], [34.9, 39.2, 'SETOR MARISTA · GOIÂNIA', '#bfe8ff']];
+  for (const [a, b, txt, col] of L) { if (t < a || t >= b) continue; const k = eob(seg(t, a, a + .3)); html += `<div class="bub" style="left:540px;top:1215px;font-size:52px;white-space:nowrap;background:${col};transform:translate(-50%,-50%) scale(${k}) rotate(-3deg)">${txt}</div>`; }
   el.innerHTML = html;
 }
 function confetti(t, t0, t1, n, seed, drops) {
@@ -677,7 +729,6 @@ function confetti(t, t0, t1, n, seed, drops) {
 function show(name) { for (const k in SETS) SETS[k].visible = k === name; }
 function place(o, set, x, y, z, ry = 0) { o.position.set(set.position.x + x, y, set.position.z + z); o.rotation.set(0, ry, 0); }
 function camAt(set, p, l) { cam.position.set(set.position.x + p.x, p.y, set.position.z + p.z); cam.lookAt(set.position.x + l.x, l.y, set.position.z + l.z); }
-let T = 0;
 function shake(k) { cam.position.x += Math.sin(T * 61) * k; cam.position.y += Math.cos(T * 53) * k; }
 function talkA(t) { const i = Math.min(MOUTH.length - 1, Math.floor(t * FPS)); AQ.face.mouth = MOUTH[i] > .1 ? MOUTH[i] : 0; }
 function blinkA(t) { const p = t % 2.9; AQ.face.blink = p < .12 ? Math.sin(p / .12 * Math.PI) : 0; }

@@ -7,3 +7,6 @@
 - [ ] Depois de postar: anotar views/salvos/comentários e qual gancho venceu.
 
 Links: [[MOC]] · [[2026-12-02-clientes-e-aprendizados]]
+
+## 2026-12-03 — Aquinho ep1 feedback
+- Cliente achou o 1º Aquinho feio e o topo poluído. Refeito: modelo fofo (olhos 3D, sorriso, luvas, tênis), topo limpo, logo da fachada corrigido.

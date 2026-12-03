@@ -120,3 +120,9 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 # Lições do trailer de terror
 - Título não pode estourar a largura: limitar a 1000px e quebrar em duas linhas.
 - Footage noturna escura: levantar as sombras (gamma) antes do grade escuro, senão o rosto some.
+
+# Fisio Aquática — série do mascote Aquinho (aprendido)
+- Visual viral LIMPO: nada de barra de etapas, selos, pílula de marca ou cartões no topo. No topo só o gancho; informação curta no meio da tela, uma por vez, + legenda palavra por palavra.
+- Aquinho tem que ser FOFO e fiel à imagem do mascote: gota gorda, ponta curvada para a esquerda, lado marinho à esquerda com faixa branca, olhos 3D grandes com brilho, sobrancelhas, sorrisão com língua, bochechas, luvas brancas com polegar, tênis azul com sola branca. Modelo em `ferramentas/fisio3d/aquinho_model.js`; cena `aquinho_tail.js` (concatenada em `aquinho.html`).
+- Conferir elementos "bugados" (logo atravessando janela/porta, objetos flutuando) nas prévias antes de renderizar.
+- Voz do Aquinho: ElevenLabs "Zel" (O4zHchxaTYyyLhoM3tNt), eleven_v4.
