@@ -25,8 +25,7 @@ O schema versionado está em `drizzle/schema.ts`. Para gerar migrations revisáv
 - O mesmo CPF pode fazer quantos pedidos quiser. Cada pedido tem o próprio QR Code (UUID aleatório protegido pelo índice único `orders_qr_token_unique`), e o check-in marca cada QR como usado uma única vez.
 - Após a confirmação do pagamento, a página gera um ingresso Skull em PDF com a logo, dados do evento e do comprador e o mesmo QR único usado pelo scanner. O PDF pode ser baixado ou compartilhado; pedidos com várias entradas usam um QR único para o grupo, como no check-in atual.
 - A imagem do evento é guardada como `bytea` no Neon, com limite de 2 MB; textos e pedidos ficam em tabelas próprias.
-- O checkout gera cobrança Pix pela API Z.PAY no servidor e mostra o QR Code e o copia e cola na página do pedido, sem redirecionar o comprador para outro site. As credenciais `ZPAY_CLIENT_ID`, `ZPAY_CLIENT_SECRET` e `PAYMENT_WEBHOOK_SECRET` são somente de servidor e nunca devem usar o prefixo `VITE_`.
-- Configure no painel Z.PAY o webhook de produção para `https://SEU-DOMINIO/api/public/webhook/pagamento`. O endpoint valida a assinatura HMAC (`X-ZPAY-Timestamp` e `X-ZPAY-Signature`) e só libera o ingresso em `payment.paid` depois de conferir o ID e o valor da cobrança. O QR Pix não significa pagamento confirmado.
+- O pagamento (Pix ou cartão) é feito pelo link da InfinitePay; a confirmação chega no webhook `/api/public/webhook/infinitepay` e o servidor confere o recibo e o valor antes de liberar o ingresso.
 
 ## Painel do produtor
 
@@ -65,7 +64,7 @@ Pedidos antigos com Pix da Z.PAY continuam exibindo o QR deles e o webhook `/api
 
 ## Publicação no Vercel
 
-Configure no projeto do Vercel as variáveis de Supabase, `SKULL_ADMIN_EMAIL`, `NEON_DATABASE_URL`, `ZPAY_CLIENT_ID`, `ZPAY_CLIENT_SECRET` e `PAYMENT_WEBHOOK_SECRET`. Aplique o schema ao Neon antes de publicar. Depois de conectar esta pasta a um projeto Vercel:
+Configure no projeto do Vercel as variáveis de Supabase, `SKULL_ADMIN_EMAIL` e `NEON_DATABASE_URL`. Aplique o schema ao Neon antes de publicar. Depois de conectar esta pasta a um projeto Vercel:
 
 ```powershell
 vercel

@@ -21,7 +21,6 @@ import { Route as ApiPublicContaAvatarRouteImport } from './routes/api/public/co
 import { Route as ApiPublicContentMediaRouteImport } from './routes/api/public/content/media'
 import { Route as ApiPublicEventCoverRouteImport } from './routes/api/public/event/cover'
 import { Route as ApiPublicWebhookInfinitepayRouteImport } from './routes/api/public/webhook/infinitepay'
-import { Route as ApiPublicWebhookPagamentoRouteImport } from './routes/api/public/webhook/pagamento'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,12 +83,6 @@ const ApiPublicWebhookInfinitepayRoute =
     path: '/api/public/webhook/infinitepay',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicWebhookPagamentoRoute =
-  ApiPublicWebhookPagamentoRouteImport.update({
-    id: '/api/public/webhook/pagamento',
-    path: '/api/public/webhook/pagamento',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -104,7 +97,6 @@ export interface FileRoutesByFullPath {
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
   '/api/public/event/cover': typeof ApiPublicEventCoverRoute
   '/api/public/webhook/infinitepay': typeof ApiPublicWebhookInfinitepayRoute
-  '/api/public/webhook/pagamento': typeof ApiPublicWebhookPagamentoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -119,7 +111,6 @@ export interface FileRoutesByTo {
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
   '/api/public/event/cover': typeof ApiPublicEventCoverRoute
   '/api/public/webhook/infinitepay': typeof ApiPublicWebhookInfinitepayRoute
-  '/api/public/webhook/pagamento': typeof ApiPublicWebhookPagamentoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -135,7 +126,6 @@ export interface FileRoutesById {
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
   '/api/public/event/cover': typeof ApiPublicEventCoverRoute
   '/api/public/webhook/infinitepay': typeof ApiPublicWebhookInfinitepayRoute
-  '/api/public/webhook/pagamento': typeof ApiPublicWebhookPagamentoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -152,7 +142,6 @@ export interface FileRouteTypes {
     | '/api/public/content/media'
     | '/api/public/event/cover'
     | '/api/public/webhook/infinitepay'
-    | '/api/public/webhook/pagamento'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -167,7 +156,6 @@ export interface FileRouteTypes {
     | '/api/public/content/media'
     | '/api/public/event/cover'
     | '/api/public/webhook/infinitepay'
-    | '/api/public/webhook/pagamento'
   id:
     | '__root__'
     | '/'
@@ -182,7 +170,6 @@ export interface FileRouteTypes {
     | '/api/public/content/media'
     | '/api/public/event/cover'
     | '/api/public/webhook/infinitepay'
-    | '/api/public/webhook/pagamento'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -198,7 +185,6 @@ export interface RootRouteChildren {
   ApiPublicContentMediaRoute: typeof ApiPublicContentMediaRoute
   ApiPublicEventCoverRoute: typeof ApiPublicEventCoverRoute
   ApiPublicWebhookInfinitepayRoute: typeof ApiPublicWebhookInfinitepayRoute
-  ApiPublicWebhookPagamentoRoute: typeof ApiPublicWebhookPagamentoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -287,13 +273,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhookInfinitepayRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/webhook/pagamento': {
-      id: '/api/public/webhook/pagamento'
-      path: '/api/public/webhook/pagamento'
-      fullPath: '/api/public/webhook/pagamento'
-      preLoaderRoute: typeof ApiPublicWebhookPagamentoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -310,7 +289,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContentMediaRoute: ApiPublicContentMediaRoute,
   ApiPublicEventCoverRoute: ApiPublicEventCoverRoute,
   ApiPublicWebhookInfinitepayRoute: ApiPublicWebhookInfinitepayRoute,
-  ApiPublicWebhookPagamentoRoute: ApiPublicWebhookPagamentoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
