@@ -16,6 +16,7 @@ import { Route as ContaRouteImport } from './routes/conta'
 import { Route as IngressosRouteImport } from './routes/ingressos'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as PedidoIdRouteImport } from './routes/pedido.$id'
 import { Route as ApiPublicContaAvatarRouteImport } from './routes/api/public/conta/avatar'
 import { Route as ApiPublicContentMediaRouteImport } from './routes/api/public/content/media'
@@ -57,6 +58,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PedidoIdRoute = PedidoIdRouteImport.update({
   id: '/pedido/$id',
   path: '/pedido/$id',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/ingressos': typeof IngressosRoute
   '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/pedido/$id': typeof PedidoIdRoute
   '/api/public/conta/avatar': typeof ApiPublicContaAvatarRoute
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/ingressos': typeof IngressosRoute
   '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/pedido/$id': typeof PedidoIdRoute
   '/api/public/conta/avatar': typeof ApiPublicContaAvatarRoute
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/ingressos': typeof IngressosRoute
   '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/pedido/$id': typeof PedidoIdRoute
   '/api/public/conta/avatar': typeof ApiPublicContaAvatarRoute
   '/api/public/content/media': typeof ApiPublicContentMediaRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/ingressos'
     | '/painel'
     | '/privacidade'
+    | '/termos'
     | '/pedido/$id'
     | '/api/public/conta/avatar'
     | '/api/public/content/media'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/ingressos'
     | '/painel'
     | '/privacidade'
+    | '/termos'
     | '/pedido/$id'
     | '/api/public/conta/avatar'
     | '/api/public/content/media'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/ingressos'
     | '/painel'
     | '/privacidade'
+    | '/termos'
     | '/pedido/$id'
     | '/api/public/conta/avatar'
     | '/api/public/content/media'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   IngressosRoute: typeof IngressosRoute
   PainelRoute: typeof PainelRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  TermosRoute: typeof TermosRoute
   PedidoIdRoute: typeof PedidoIdRoute
   ApiPublicContaAvatarRoute: typeof ApiPublicContaAvatarRoute
   ApiPublicContentMediaRoute: typeof ApiPublicContentMediaRoute
@@ -238,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pedido/$id': {
       id: '/pedido/$id'
       path: '/pedido/$id'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   IngressosRoute: IngressosRoute,
   PainelRoute: PainelRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  TermosRoute: TermosRoute,
   PedidoIdRoute: PedidoIdRoute,
   ApiPublicContaAvatarRoute: ApiPublicContaAvatarRoute,
   ApiPublicContentMediaRoute: ApiPublicContentMediaRoute,

@@ -5,6 +5,7 @@ import { Calendar, Clock, Instagram, MapPin, Expand, MessageCircle } from "lucid
 import { publicContentOptions } from "@/lib/content-query";
 import { formatDateParts } from "@/lib/dates";
 import { CONTACT_PHONE, INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/social";
+import { organizerLine } from "@/lib/legal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { SectionHead } from "@/components/fx";
@@ -209,6 +210,13 @@ export function SkullFooter() {
       >
         Privacidade e proteção de dados
       </Link>
+      <Link
+        to="/termos"
+        className="inline-flex min-h-11 items-center text-xs text-muted-foreground underline"
+      >
+        Termos de compra e cancelamento
+      </Link>
+      {organizerLine() && <p className="text-xs text-muted-foreground">{organizerLine()}</p>}
       <p className="text-xs text-muted-foreground">Um projeto Fator Marketing</p>
       <Link
         to="/admin"

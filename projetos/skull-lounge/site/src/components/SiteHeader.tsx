@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
  * No topo da página não tem fundo nenhum. Ao rolar, ganha um degradê do preto do site para o
  * transparente: o texto que passa por baixo some suavemente em vez de colidir com os ícones.
  */
-export function SiteHeader(_props: { cta?: boolean }) {
+export function SiteHeader({ cta = true }: { cta?: boolean }) {
   const ev = useEvent();
   const { data: me } = useMe();
   const group = ev.whatsappGroupUrl;
@@ -67,14 +67,16 @@ export function SiteHeader(_props: { cta?: boolean }) {
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>
-          <Link
-            to="/ingressos"
-            hash="comprar"
-            title="Comprar ingressos"
-            className="press inline-flex h-11 items-center rounded-md border border-primary px-5 font-display text-lg font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
-          >
-            Comprar
-          </Link>
+          {cta && (
+            <Link
+              to="/ingressos"
+              hash="comprar"
+              title="Comprar ingressos"
+              className="press inline-flex h-11 items-center rounded-md border border-primary px-5 font-display text-lg font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+            >
+              Comprar
+            </Link>
+          )}
           {/* Perfil sempre na ponta direita: a foto da conta, ou um ícone de usuário até a pessoa pôr a dela. */}
           <Link
             to="/conta"

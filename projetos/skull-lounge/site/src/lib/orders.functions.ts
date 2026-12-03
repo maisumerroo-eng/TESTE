@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
+import { rateLimit } from "./rate-limit.server";
 import { requireAdmin } from "./admin-auth";
 import {
   MAX_MANUAL_PER_ORDER,
@@ -119,6 +120,7 @@ async function currentEvent() {
 export const createOrder = createServerFn({ method: "POST" })
   .inputValidator((data) => orderSchema.parse(data))
   .handler(async ({ data }) => {
+    rateLimit("pedido", 12, 10 * 60_000);
     const database = getDatabase();
     const event = await currentEvent();
     if (!event.salesOpen) throw new Error("As vendas desta festa estão encerradas.");
@@ -197,6 +199,7 @@ export const createOrder = createServerFn({ method: "POST" })
 export const startCheckout = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data }) => {
+    rateLimit("pagamento", 20, 10 * 60_000);
     const database = getDatabase();
     const [order] = await database
       .select({
@@ -496,6 +499,7 @@ export const issueManualTicket = createServerFn({ method: "POST" })
 export const cancelMyPendingOrder = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data }) => {
+    rateLimit("cancelar", 20, 10 * 60_000);
     const customerId = currentCustomerId();
     if (!customerId) throw new Error("Entre na sua conta para cancelar o pedido.");
     const deleted = await getDatabase()

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
+import { rateLimit } from "./rate-limit.server";
 import { getDatabase } from "./database.server";
 import {
   currentCustomerId,
@@ -91,6 +92,7 @@ export const registerCustomer = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }) => {
+    rateLimit("cadastro", 5, 10 * 60_000);
     const database = getDatabase();
     const [existing] = await database
       .select({ id: customers.id })

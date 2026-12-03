@@ -4,3 +4,4 @@ node_modules
 .env
 .env.*
 skull-site-v3
+docs
