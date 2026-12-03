@@ -9,3 +9,4 @@ Viral de referência: idosa 104 anos (progresso), criança na prancha 58M, mantr
 - PDF pro cliente: sem listar skills, sem perguntas à clínica (CTA de aprovação no lugar).
 - Duração alvo dos reels da Fisio: ~30s (~70 palavras). 37–42s ficou longo.
 - PDF fecha com: vídeos em nichos/formatos diferentes pra testar o que dá resultado, qualidade padrão Fator Marketing, depois vídeos mais nichados. Sem CTA 'APROVADO', sem pedir fotos.
+- Legendas pro cliente: só o que dá pra mexer no Reels (legenda longa+curta, 5 hashtags = limite atual do IG, localização, capa, marcar pessoas). Sem 1º comentário, sem alt text, sem nome de skill. Render PDF com markdown+hard_line_breaks.
