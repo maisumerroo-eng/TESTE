@@ -12,7 +12,6 @@ const GOLD = new THREE.Color("#D6AE5C");
 const NEON = new THREE.Color("#FFC25A");
 const MAGENTA = new THREE.Color("#FF2E7E");
 
-
 /** Junta cilindros (um por segmento) e esferas (uma por vértice) num só geometry. */
 function tubeGeometry(lines: [number, number][][], radius: number, z: number) {
   const parts: THREE.BufferGeometry[] = [];
@@ -86,8 +85,19 @@ function stageEnvironment() {
   const env = new THREE.Scene();
   env.background = new THREE.Color("#0b0807");
   const glow = (color: string, intensity: number) =>
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.BackSide });
-  const add = (w: number, h: number, mat: THREE.Material, x: number, y: number, z: number, ry = 0) => {
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(color).multiplyScalar(intensity),
+      side: THREE.BackSide,
+    });
+  const add = (
+    w: number,
+    h: number,
+    mat: THREE.Material,
+    x: number,
+    y: number,
+    z: number,
+    ry = 0,
+  ) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     m.position.set(x, y, z);
     m.rotation.y = ry;
@@ -131,7 +141,11 @@ export default function SkullScene({ progress, className }: Props) {
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
     } catch {
       return; // sem WebGL: fica só o fundo e o texto
     }
@@ -185,7 +199,9 @@ export default function SkullScene({ progress, className }: Props) {
       emissive: GOLD,
       emissiveIntensity: 0.02,
     });
-    const neonMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#FFE08A").multiplyScalar(3) });
+    const neonMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color("#FFE08A").multiplyScalar(3),
+    });
     const eyeMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color("#FFE3A0").multiplyScalar(1.9),
       transparent: true,
@@ -208,7 +224,11 @@ export default function SkullScene({ progress, className }: Props) {
 
     // Pedestal preto brilhante onde a caveira pousa.
     const pedestalGeo = new THREE.BoxGeometry(1.95, 0.24, 1.2);
-    const pedestalMat = new THREE.MeshStandardMaterial({ color: "#2a211b", metalness: 0.8, roughness: 0.12 });
+    const pedestalMat = new THREE.MeshStandardMaterial({
+      color: "#2a211b",
+      metalness: 0.8,
+      roughness: 0.12,
+    });
     const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
     scene.add(pedestal);
 

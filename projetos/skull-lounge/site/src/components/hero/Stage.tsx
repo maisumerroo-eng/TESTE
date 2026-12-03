@@ -130,7 +130,9 @@ export function TicketCta({ label = "Garantir meu ingresso" }: { label?: string 
       </span>
       <motion.span
         aria-hidden="true"
-        animate={torn ? { rotate: 24, y: 46, x: 10, opacity: 0 } : { rotate: 0, y: 0, x: 0, opacity: 1 }}
+        animate={
+          torn ? { rotate: 24, y: 46, x: 10, opacity: 0 } : { rotate: 0, y: 0, x: 0, opacity: 1 }
+        }
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
         style={{ mask: NOTCH_STUB, WebkitMask: NOTCH_STUB, transformOrigin: "0% 0%" }}
         className="flex w-16 items-center justify-center bg-[#FF2E7E] text-white transition-[filter] group-hover:brightness-110 md:w-24"

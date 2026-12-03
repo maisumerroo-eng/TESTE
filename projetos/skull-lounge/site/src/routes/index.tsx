@@ -126,7 +126,10 @@ function MetaRow({ ev }: { ev: PublicEvent }) {
   return (
     <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-lg font-semibold text-primary md:text-2xl">
       {parts.map((part, i) => (
-        <span key={part} className={`flex items-baseline gap-3 ${part === ev.city ? "uppercase" : ""}`}>
+        <span
+          key={part}
+          className={`flex items-baseline gap-3 ${part === ev.city ? "uppercase" : ""}`}
+        >
           {i > 0 && (
             <span
               aria-hidden="true"
@@ -208,11 +211,14 @@ function TitleBeat({
           </p>
         )}
         <h1 className="mt-1 font-display text-[clamp(4rem,min(19vw,19.5svh),12rem)] font-black uppercase leading-[0.86] tracking-tight text-[#F6EBD3] [paint-order:stroke_fill] [-webkit-text-stroke:3px_#B8893A] [text-shadow:0_2px_0_#6E4E1E,0_10px_28px_rgb(0_0_0/55%)]">
-          {ev.title.trim().split(/\s+/).map((word, i) => (
-            <span key={i} className="block">
-              {word}
-            </span>
-          ))}
+          {ev.title
+            .trim()
+            .split(/\s+/)
+            .map((word, i) => (
+              <span key={i} className="block">
+                {word}
+              </span>
+            ))}
         </h1>
         <div className="mt-4">
           <MetaRow ev={ev} />
