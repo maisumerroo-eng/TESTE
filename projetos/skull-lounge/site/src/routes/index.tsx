@@ -10,7 +10,14 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { HollowWord, Ribbon, SkullLayer, StageBackdrop, TicketCta } from "@/components/hero/Stage";
+import {
+  HollowWord,
+  MobileSplash,
+  Ribbon,
+  SkullLayer,
+  StageBackdrop,
+  TicketCta,
+} from "@/components/hero/Stage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBuyBar } from "@/components/MobileBuyBar";
 import { EventMapSection } from "@/components/EventMapSection";
@@ -176,12 +183,19 @@ function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[
 /** Celular: mesma primeira tela, sem rolagem presa nem animação ligada ao scroll. */
 function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
   const still = useMotionValue(0);
+  // Tela de carregamento até a caveira aparecer; se demorar, libera a página em 6 s.
+  const [skullReady, setSkullReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSkullReady(true), 6000);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
     <>
+      <MobileSplash title={ev.title} done={skullReady} />
       <section aria-label={ev.title} className="relative h-svh overflow-hidden">
         <StageBackdrop progress={still} />
         <HollowWord progress={still} />
-        <SkullLayer progress={still} still />
+        <SkullLayer progress={still} still eager onReady={() => setSkullReady(true)} />
         {/* Degradê só no rodapé, curto: o chão de LED magenta continua aparecendo atrás do texto. */}
         <div
           aria-hidden="true"

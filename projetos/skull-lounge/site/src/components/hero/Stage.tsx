@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState, type MouseEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { BrandLoader } from "@/components/loading";
 
 const SkullScene = lazy(() => import("./SkullScene"));
 
@@ -78,18 +79,25 @@ export function Ribbon({ text, progress }: { text: string; progress: MotionValue
   );
 }
 
-/** Caveira 3D, só no navegador (three.js fica fora do pacote inicial). */
+/**
+ * Caveira 3D, só no navegador (three.js fica fora do pacote inicial).
+ * eager: carrega já (o celular mostra a tela de carregamento enquanto isso); sem eager espera
+ * a página carregar e o navegador ficar ocioso.
+ */
 export function SkullLayer({
   progress,
   still,
+  eager,
+  onReady,
 }: {
   progress: MotionValue<number>;
   still?: boolean;
+  eager?: boolean;
+  onReady?: () => void;
 }) {
   const [ready, setReady] = useState(false);
-  // Só depois da página carregada e com o navegador ocioso: no celular o three.js (~150 KB)
-  // não disputa banda e CPU com o primeiro conteúdo.
   useEffect(() => {
+    if (eager) return setReady(true);
     let idle = 0;
     const start = () => {
       const ric = window.requestIdleCallback;
@@ -104,16 +112,35 @@ export function SkullLayer({
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       window.clearTimeout(idle);
     };
-  }, []);
+  }, [eager]);
   if (!ready) return null;
   return (
     <Suspense fallback={null}>
       <SkullScene
         progress={progress}
         still={!!still}
+        onReady={onReady}
         className="pointer-events-none absolute inset-0 [transform:translateZ(0)]"
       />
     </Suspense>
+  );
+}
+
+/** Tela de carregamento do celular: some quando a caveira aparece (ou em 6 s, no máximo). */
+export function MobileSplash({ title, done }: { title: string; done: boolean }) {
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setGone(true), 500);
+    return () => window.clearTimeout(t);
+  }, [done]);
+  if (gone) return null;
+  return (
+    <div
+      className={`animate-splash-failsafe fixed inset-0 z-[95] grid place-items-center bg-background transition-opacity duration-500 md:hidden ${done ? "pointer-events-none opacity-0" : ""}`}
+    >
+      <BrandLoader title={title} detail="Acendendo a caveira..." />
+    </div>
   );
 }
 

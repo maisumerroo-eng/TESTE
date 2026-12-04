@@ -13,7 +13,13 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { skullPolylines } from "./skull-lines";
 
 /** still: versão do celular. Sem entrada e sem scroll; parada, só gira de leve ao tocar. */
-type Props = { progress: MotionValue<number>; className?: string; still?: boolean };
+type Props = {
+  progress: MotionValue<number>;
+  className?: string;
+  still?: boolean;
+  /** Chamado quando o primeiro quadro está na tela (ou quando não há WebGL). */
+  onReady?: (() => void) | undefined;
+};
 
 const GOLD = new THREE.Color("#D6AE5C");
 const NEON = new THREE.Color("#FFC25A");
@@ -140,8 +146,10 @@ const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ramp = (p: number, a: number, b: number) => Math.min(Math.max((p - a) / (b - a), 0), 1);
 
-export default function SkullScene({ progress, className, still = false }: Props) {
+export default function SkullScene({ progress, className, still = false, onReady }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -156,6 +164,7 @@ export default function SkullScene({ progress, className, still = false }: Props
         powerPreference: "high-performance",
       });
     } catch {
+      readyRef.current?.();
       return; // sem WebGL: fica só o fundo e o texto
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 2));
@@ -500,7 +509,12 @@ export default function SkullScene({ progress, className, still = false }: Props
       pedestalMat.opacity = 1 - toCenter;
 
       renderFrame();
+      if (!told) {
+        told = true;
+        readyRef.current?.();
+      }
     };
+    let told = false;
     raf = requestAnimationFrame(frame);
 
     return () => {

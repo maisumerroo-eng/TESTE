@@ -253,6 +253,17 @@
   animation: brand-breathe 2.2s ease-in-out infinite;
 }
 
+/* Rede de segurança da tela de carregamento: se o JavaScript não rodar, ela some sozinha. */
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@utility animate-splash-failsafe {
+  animation: splash-failsafe 0.4s ease 7s forwards;
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
