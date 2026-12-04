@@ -1,0 +1,451 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+body{background:radial-gradient(120% 70% at 50% 38%,#ffffff 0%,#f2f6fa 55%,#e2eaf2 100%)}
+canvas{position:absolute;left:0;top:0}
+#ui{position:absolute;inset:0;pointer-events:none}
+#hook{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:800;font-size:92px;letter-spacing:-2px;color:#0b2540;line-height:1}
+#hook b{color:#e0303a}
+#head{position:absolute;top:1235px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-1.5px;color:#0b2540;line-height:1.05}
+#head b{color:#0a7cc2}
+#head,#cap{text-shadow:0 0 18px #fff,0 0 30px #fff,0 0 6px #fff}
+#head .n{display:inline-block;width:86px;height:86px;line-height:86px;border-radius:50%;background:#0b2540;color:#fff;font-size:54px;letter-spacing:0;margin-right:18px;vertical-align:8px}
+#cap{position:absolute;top:1470px;left:70px;right:70px;text-align:center;font-weight:800;font-size:56px;color:#0b2540;letter-spacing:-.5px}
+#cap span{display:inline-block;margin:0 9px;opacity:.38}
+#cap span.now{opacity:1;color:#0a7cc2}
+#cap span.done{opacity:1}
+.badge{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#0b2540;color:#fff;font-weight:800;font-size:44px;text-align:center;line-height:76px;box-shadow:0 8px 24px rgba(11,37,64,.25)}
+.lab{position:absolute;height:0}
+.lab i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid #0a7cc2;box-sizing:border-box}
+.lab u{position:absolute;left:0;top:-1.5px;height:3px;background:#0b2540;opacity:.7}
+.lab span{position:absolute;top:-34px;white-space:nowrap;background:#fff;color:#0b2540;font-weight:800;font-size:38px;padding:10px 22px;border-radius:40px;box-shadow:0 8px 26px rgba(11,37,64,.16)}
+.chip{position:absolute;width:150px;margin-left:-75px;text-align:center}
+.chip .c{width:132px;height:132px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(11,37,64,.18);display:flex;align-items:center;justify-content:center}
+.chip .t{margin-top:12px;font-weight:800;font-size:32px;color:#0b2540;white-space:nowrap}
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 70% at 50% 38%,#ffffff 0%,#f2f6fa 55%,#e2eaf2 100%)}
+#ph{position:absolute;left:150px;top:250px;width:780px;height:1000px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(11,37,64,.28)}
+#ph img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 35%}
+#ph .g{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(transparent,rgba(5,20,38,.86))}
+#ph .nm{position:absolute;left:44px;bottom:96px;color:#fff;font-weight:800;font-size:58px;letter-spacing:-1px}
+#ph .cr{position:absolute;left:44px;right:30px;bottom:42px;color:#dbe9f6;font-weight:600;font-size:29px}
+#cta{position:absolute;top:1300px;left:0;right:0;text-align:center}
+#cta .p{display:inline-block;background:#0b2540;color:#fff;font-weight:800;font-size:84px;letter-spacing:-1px;padding:22px 56px;border-radius:70px}
+#cta .p b{color:#5cc3ff}
+#cta .s{margin-top:22px;font-weight:600;font-size:36px;color:#0b2540}
+#lg{position:absolute;top:1530px;left:0;right:0;text-align:center}
+#lg img{height:118px}
+#cover{position:absolute;inset:0;display:none}
+#cover .t{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:800;font-size:132px;line-height:.98;letter-spacing:-4px;color:#0b2540}
+#cover .t b{color:#e0303a}
+#cover .s{position:absolute;top:1240px;left:0;right:0;text-align:center}
+#cover .s span{display:inline-block;background:#e0303a;color:#fff;font-weight:800;font-size:64px;padding:16px 40px;border-radius:60px;letter-spacing:-1px}
+#cover .c{position:absolute;top:1400px;left:0;right:0;text-align:center;font-weight:800;font-size:58px;color:#0b2540}
+#cover .c b{color:#0a7cc2}
+#cover img{position:absolute;top:1520px;left:50%;height:120px;transform:translateX(-50%)}
+</style></head><body>
+<canvas id="ca"></canvas><canvas id="cb"></canvas>
+<div id="ui">
+  <div id="hook"><b>VIROU</b> O TORNOZELO?</div>
+  <div id="head"></div>
+  <div id="cap"></div>
+</div>
+<div id="end">
+  <div id="ph"><img id="phimg" src="assets/orto_foto.jpg"><div class="g"></div>
+    <div class="nm">Dr. Luiz Siqueira</div>
+    <div class="cr">Fisioterapia Ortopédica e Esportiva · CREFITO 19/57024-F</div></div>
+  <div id="cta"><div class="p">COMENTA <b>PLANO</b></div><div class="s">e receba como funciona a avaliação</div></div>
+  <div id="lg"><img src="assets/logo.png"></div>
+</div>
+<div id="cover"><div class="t"><b>VIROU</b> O<br>TORNOZELO?</div><div class="s"><span>SÓ GELO NÃO BASTA</span></div><div class="c">Comenta <b>PLANO</b></div><img src="assets/logo.png"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W = 1080, H = 1920, TOTAL = 33.4;
+const WORDS = await (await fetch('orto_words.json')).json();
+await document.fonts.load('800 40px Inter'); await document.fonts.load('600 40px Inter');
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eob = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function mkR(id) {
+  const r = new THREE.WebGLRenderer({ canvas: document.getElementById(id), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(W, H); r.setClearColor(0x000000, 0);
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
+  r.sortObjects = true; return r;
+}
+const RA = mkR('ca'), RB = mkR('cb');
+const SA = new THREE.Scene(), SB = new THREE.Scene();
+const CA = new THREE.PerspectiveCamera(30, W / H, .05, 100), CB = new THREE.PerspectiveCamera(30, W / H, .05, 100);
+for (const s of [SA, SB]) {
+  s.add(new THREE.HemisphereLight(0xffffff, 0xc9d6e4, 1.6));
+  const k = new THREE.DirectionalLight(0xffffff, 2.2); k.position.set(3, 6, 5); s.add(k);
+  const r = new THREE.DirectionalLight(0xbfe2ff, 1.2); r.position.set(-4, 3, -4); s.add(r);
+}
+
+// ---------- materials ----------
+function glass(base, edge, a0, a1, p = 2.2) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.FrontSide,
+    uniforms: { uB: { value: new THREE.Color(base) }, uE: { value: new THREE.Color(edge) }, a0: { value: a0 }, a1: { value: a1 }, uP: { value: p }, uO: { value: 1 } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uB; uniform vec3 uE; uniform float a0; uniform float a1; uniform float uP; uniform float uO; varying vec3 vN; varying vec3 vV;
+      void main(){ float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),uP); float spec=pow(max(dot(normalize(vN),normalize(vec3(.35,.6,.7))),0.),40.);
+        vec3 c=mix(uB,uE,f)+spec*.6; gl_FragColor=vec4(c,(a0+a1*f+spec*.4)*uO); }`
+  });
+}
+const boneM = new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: .5, emissive: 0x2a2620, emissiveIntensity: .15 });
+const ligM = new THREE.MeshStandardMaterial({ color: 0xff2d2d, emissive: 0xff1a1a, emissiveIntensity: 1.2, roughness: .4 });
+const ligM2 = ligM.clone();
+function glowTex() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; }
+const GT = glowTex();
+const glowA = new THREE.Sprite(new THREE.SpriteMaterial({ map: GT, color: 0xff3030, transparent: true, depthWrite: false, depthTest: false }));
+const glowB = new THREE.Sprite(new THREE.SpriteMaterial({ map: GT, color: 0xff3030, transparent: true, depthWrite: false, depthTest: false }));
+const RED = new THREE.Color(0xff2d2d), BLUE = new THREE.Color(0x1f95ff);
+
+function add(par, geo, mat, x = 0, y = 0, z = 0, ro) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (mat.transparent) m.renderOrder = 2; if (ro !== undefined) m.renderOrder = ro; par.add(m); return m; }
+
+// ================= RUNNER (scene A) =================
+const gBody = glass(0xdcebf8, 0x2f6fa8, .10, .78, 2.0);
+const runner = new THREE.Group(); SA.add(runner);
+const pelvis = new THREE.Group(); runner.add(pelvis);
+add(pelvis, new THREE.SphereGeometry(1, 28, 20), gBody).scale.set(.15, .13, .19);
+const pb = add(pelvis, new THREE.TorusGeometry(.1, .024, 8, 28), boneM); pb.rotation.x = Math.PI / 2; pb.scale.set(1, 1.35, 1);
+const torso = new THREE.Group(); torso.position.y = .05; pelvis.add(torso);
+add(torso, new THREE.CapsuleGeometry(.15, .26, 8, 24), gBody, 0, .27, 0).scale.set(1, 1, 1.3);
+add(torso, new THREE.SphereGeometry(1, 28, 20), gBody, 0, .44, 0).scale.set(.15, .16, .22);
+add(torso, new THREE.CylinderGeometry(.02, .024, .62, 8), boneM, -.05, .31, 0);
+for (let i = 0; i < 4; i++) { const r = add(torso, new THREE.TorusGeometry(.115 - i * .006, .011, 6, 24, Math.PI * 1.5), boneM, .0, .32 + i * .055, 0); r.rotation.x = Math.PI / 2; r.rotation.z = Math.PI * .25 + Math.PI; r.scale.set(1, 1.35, 1); }
+add(torso, new THREE.CapsuleGeometry(.05, .06, 6, 16), gBody, 0, .6, 0);
+const headG = add(torso, new THREE.SphereGeometry(1, 32, 24), gBody, .02, .75, 0); headG.scale.set(.115, .13, .105);
+add(torso, new THREE.SphereGeometry(.082, 20, 16), boneM, .015, .765, 0);
+add(torso, new THREE.SphereGeometry(1, 16, 12), boneM, .055, .7, 0).scale.set(.045, .03, .05);
+function limb(par, len, r, br, glassM = gBody) {
+  const g = new THREE.Group(); par.add(g);
+  add(g, new THREE.CapsuleGeometry(r, len - r, 6, 20), glassM, 0, -len / 2, 0);
+  add(g, new THREE.CylinderGeometry(br, br * 1.1, len * .92, 8), boneM, 0, -len / 2, 0);
+  const end = new THREE.Group(); end.position.y = -len; g.add(end); return { g, end };
+}
+function leg(side) {
+  const hip = new THREE.Group(); hip.position.set(0, -.04, .1 * side); pelvis.add(hip);
+  const th = limb(hip, .44, .072, .022); const sh = limb(th.end, .43, .055, .018);
+  const ank = new THREE.Group(); sh.end.add(ank);
+  const foot = new THREE.Group(); ank.add(foot);
+  const fg = add(foot, new THREE.CapsuleGeometry(.045, .16, 6, 16), gBody, .06, -.035, 0); fg.rotation.z = Math.PI / 2;
+  add(foot, new RoundedBoxGeometry(.18, .03, .06, 2, .012), boneM, .06, -.04, 0);
+  add(foot, new THREE.SphereGeometry(.03, 12, 10), boneM, 0, -.005, 0);
+  const tip = new THREE.Object3D(); tip.position.set(.15, -.08, 0); foot.add(tip);
+  const heel = new THREE.Object3D(); heel.position.set(-.03, -.08, 0); foot.add(heel);
+  let lig = null;
+  if (side > 0) {
+    const cur = new THREE.CatmullRomCurve3([V(-.01, .01, .045), V(.02, -.015, .05), V(.05, -.035, .045)]);
+    lig = add(foot, new THREE.TubeGeometry(cur, 12, .011, 8), ligM, 0, 0, 0, 3);
+    glowA.position.set(.02, -.015, .06); glowA.scale.set(.22, .22, .22); glowA.renderOrder = 5; foot.add(glowA);
+  }
+  return { th: th.g, sh: sh.g, ank, foot, tip, heel };
+}
+const LR = leg(1), LL = leg(-1);
+function arm(side) {
+  const sh = new THREE.Group(); sh.position.set(0, .5, .21 * side); torso.add(sh);
+  const up = limb(sh, .29, .048, .016); const fo = limb(up.end, .26, .04, .013);
+  add(fo.end, new THREE.SphereGeometry(.045, 14, 12), gBody);
+  return { up: up.g, fo: fo.g };
+}
+const AR = arm(1), AL = arm(-1);
+// floor
+const floorM = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, uniforms: { uS: { value: 0 }, uO: { value: 1 } },
+  vertexShader: `varying vec2 vP; void main(){ vP=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform float uS; uniform float uO; varying vec2 vP; void main(){ vec2 p=vec2(vP.x+uS,vP.y); vec2 g=abs(fract(p*2.)-.5); float l=1.-smoothstep(0.,.018,min(g.x,g.y)*.5);
+    float d=length(vP)/3.2; float a=l*.32*(1.-smoothstep(.2,1.,d)); float sh=.0; gl_FragColor=vec4(vec3(.42,.55,.68),a*uO); }`
+});
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), floorM); floor.rotation.x = -Math.PI / 2; floor.renderOrder = 1; SA.add(floor);
+function blob() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(20,40,70,.45)'); gr.addColorStop(1, 'rgba(20,40,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blob(), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; shadow.scale.set(1.1, .6, 1); shadow.renderOrder = 1; SA.add(shadow);
+
+function poseRun(ph, tw, healthy) {
+  const legP = (L, p) => {
+    L.th.rotation.z = .55 * Math.sin(p);
+    const k = .5 + .5 * Math.sin(p + 2.3);
+    L.sh.rotation.z = -(.18 + 1.25 * k * k);
+    L.foot.rotation.z = .25 * Math.sin(p + 1.2) - .1;
+    L.foot.rotation.x = 0;
+  };
+  legP(LR, ph); legP(LL, ph + Math.PI);
+  AR.up.rotation.z = -.6 * Math.sin(ph); AL.up.rotation.z = .6 * Math.sin(ph);
+  AR.up.rotation.x = .12; AL.up.rotation.x = -.12;
+  AR.fo.rotation.z = 1.35; AL.fo.rotation.z = 1.35;
+  torso.rotation.z = -.16; torso.rotation.y = .08 * Math.sin(ph);
+  pelvis.rotation.set(0, -.06 * Math.sin(ph), 0);
+  if (tw.w > 0) {
+    const w = tw.w;
+    LR.th.rotation.z = lerp(LR.th.rotation.z, .22, w);
+    LR.sh.rotation.z = lerp(LR.sh.rotation.z, -.12 - .3 * tw.b, w);
+    LR.foot.rotation.z = lerp(LR.foot.rotation.z, .05, w);
+    LR.foot.rotation.x = .72 * tw.inv;
+    pelvis.rotation.x = .16 * tw.inv; pelvis.rotation.z = .05 * tw.inv;
+    torso.rotation.z = lerp(-.16, -.05, tw.inv);
+    AR.up.rotation.x = .12 + .5 * tw.inv; AL.up.rotation.x = -.12 - .35 * tw.inv;
+  }
+  // ground contact
+  pelvis.position.set(0, 1, 0); runner.updateMatrixWorld(true);
+  const pts = [LR.tip, LR.heel, LL.tip, LL.heel].map(o => o.getWorldPosition(V(0, 0, 0)).y);
+  let mn = Math.min(...pts);
+  if (tw.w > 0) { const rf = Math.min(pts[0], pts[1]); mn = lerp(mn, rf, tw.w); }
+  pelvis.position.y = 1 - mn + .005; runner.updateMatrixWorld(true);
+}
+
+// ================= ANKLE (scene B) =================
+const ank = new THREE.Group(); SB.add(ank); ank.scale.setScalar(.55);
+function layer() { const g = new THREE.Group(); ank.add(g); const leg = new THREE.Group(); const foot = new THREE.Group(); foot.position.set(0, .15, 0); g.add(leg); g.add(foot); return { g, leg, foot }; }
+const LB = layer(), LM = layer(), LS = layer();
+const FP = (x, y, z) => [x, y - .15, z]; // foot-local coords helper
+// bones
+{
+  const b = LB;
+  add(b.leg, new THREE.CapsuleGeometry(.29, 1.3, 8, 24), boneM, 0, 1.3, -.06);
+  add(b.leg, new THREE.SphereGeometry(1, 28, 20), boneM, 0, .48, -.06).scale.set(.4, .22, .42);
+  add(b.leg, new THREE.SphereGeometry(.15, 18, 14), boneM, .02, .36, -.36);
+  add(b.leg, new THREE.CapsuleGeometry(.1, 1.35, 6, 16), boneM, -.12, 1.22, .36);
+  add(b.leg, new THREE.SphereGeometry(1, 20, 16), boneM, -.12, .32, .38).scale.set(.15, .2, .14);
+  const f = b.foot;
+  add(f, new THREE.SphereGeometry(1, 28, 20), boneM, ...FP(.05, .1, 0)).scale.set(.46, .27, .38);
+  add(f, new THREE.SphereGeometry(1, 28, 20), boneM, ...FP(-.42, -.3, .02)).scale.set(.6, .33, .33);
+  add(f, new THREE.SphereGeometry(.22, 18, 14), boneM, ...FP(.52, -.07, -.12));
+  add(f, new THREE.SphereGeometry(.2, 18, 14), boneM, ...FP(.42, -.24, .2));
+  for (let i = 0; i < 5; i++) {
+    const z = -.3 + i * .155, y = -.18 - i * .06;
+    const m = add(f, new THREE.CylinderGeometry(.06 - i * .006, .075 - i * .006, 1.0 - i * .08, 12), boneM, ...FP(1.15 - i * .04, y - .07, z));
+    m.rotation.z = Math.PI / 2 + .22;
+    add(f, new THREE.CapsuleGeometry(.05 - i * .005, .2, 4, 10), boneM, ...FP(1.82 - i * .1, y - .23, z)).rotation.z = Math.PI / 2 + .1;
+  }
+  // ligaments (lateral side +z)
+  const c1 = new THREE.CatmullRomCurve3([V(-.04, .28, .5), V(.17, .2, .52), V(.38, .1, .4)].map(v => v.sub(V(0, .15, 0))));
+  add(f, new THREE.TubeGeometry(c1, 20, .06, 12), ligM2, 0, 0, 0, 1);
+  const c2 = new THREE.CatmullRomCurve3([V(-.15, .2, .5), V(-.3, -.05, .46), V(-.42, -.25, .36)].map(v => v.sub(V(0, .15, 0))));
+  add(f, new THREE.TubeGeometry(c2, 20, .05, 12), ligM2, 0, 0, 0, 1);
+  glowB.position.set(.16, .05, .56); glowB.scale.set(1.3, 1.3, 1.3); glowB.renderOrder = 6; f.add(glowB);
+}
+// muscle / tendon layer
+const gMus = glass(0xffd9cf, 0xd8584a, .14, .7, 1.8);
+const tendM = new THREE.MeshStandardMaterial({ color: 0xf0a090, roughness: .45, transparent: true, opacity: .92 });
+{
+  const m = LM;
+  add(m.leg, new THREE.CapsuleGeometry(.5, 1.0, 8, 28), gMus, -.1, 1.55, 0).scale.set(1.08, 1, .92);
+  const ach = new THREE.CatmullRomCurve3([V(-.55, 1.85, 0), V(-.62, 1.0, 0), V(-.66, .35, 0), V(-.72, .0, 0)]);
+  add(m.leg, new THREE.TubeGeometry(ach, 24, .1, 12), tendM, 0, 0, 0, 1);
+  const per = new THREE.CatmullRomCurve3([V(-.35, 1.7, .38), V(-.3, .7, .48), V(-.25, .25, .52)]);
+  add(m.leg, new THREE.TubeGeometry(per, 24, .055, 10), tendM, 0, 0, 0, 1);
+  const f = m.foot;
+  const fm = add(f, new THREE.CapsuleGeometry(.42, 1.75, 8, 28), gMus, ...FP(.55, -.2, .02)); fm.rotation.z = Math.PI / 2 + .12; fm.scale.set(.75, 1, 1.05);
+  const per2 = new THREE.CatmullRomCurve3([V(-.25, .1, .52), V(.1, -.2, .5), V(.6, -.3, .42)]);
+  add(f, new THREE.TubeGeometry(per2, 20, .05, 10), tendM, 0, 0, 0, 1);
+}
+// skin layer
+const gSkin = glass(0xe4f0fb, 0x2b6aa3, .07, .8, 2.2);
+{
+  const s = LS;
+  add(s.leg, new THREE.CapsuleGeometry(.66, 1.05, 8, 32), gSkin, -.1, 1.6, 0).scale.set(1.05, 1, .92);
+  const f = s.foot;
+  const fs = add(f, new THREE.CapsuleGeometry(.55, 1.9, 8, 32), gSkin, ...FP(.5, -.22, .02)); fs.rotation.z = Math.PI / 2 + .12; fs.scale.set(.72, 1, 1.08);
+  add(f, new THREE.SphereGeometry(.62, 28, 20), gSkin, ...FP(-.05, .25, 0));
+}
+// ice cube
+const iceM = glass(0xe6f8ff, 0x3fb4e8, .25, .7, 1.6);
+const ice = new THREE.Mesh(new RoundedBoxGeometry(.8, .8, .8, 4, .12), iceM); ice.renderOrder = 4; ank.add(ice);
+// scan plane
+const scanM = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uO: { value: 0 } },
+  vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform float uO; varying vec2 vU; void main(){ vec2 d=abs(vU-.5)*2.; float r=max(d.x,d.y); float edge=smoothstep(.9,1.,r)*(1.-smoothstep(.985,1.,r)); float fill=.10*(1.-r);
+    float grid=(1.-smoothstep(0.,.03,abs(fract(vU.x*10.)-.5)*.5))*.12; gl_FragColor=vec4(.1,.65,1.,(edge*.9+fill+grid)*uO*(1.-smoothstep(.97,1.,r))); }`
+});
+const scan = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), scanM); scan.rotation.x = -Math.PI / 2; scan.renderOrder = 7; ank.add(scan);
+
+// ================= UI =================
+const $ = id => document.getElementById(id);
+const ui = $('ui');
+function mk(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; ui.appendChild(d); return d; }
+const badges = [1, 2, 3].map(n => mk('badge', n));
+const labs = ['ligamento', 'músculo', 'articulação'].map(s => mk('lab', `<u></u><i></i><span>${s}</span>`));
+const ICON = {
+  laser: `<svg width="78" height="78" viewBox="0 0 48 48" fill="none" stroke="#0a7cc2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="18" width="20" height="12" rx="4"/><path d="M24 24h6"/><path d="M33 24h11" stroke-dasharray="3 3"/><path d="M10 30v5"/></svg>`,
+  tecar: `<svg width="78" height="78" viewBox="0 0 48 48" fill="none" stroke="#0a7cc2" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="4"/><path d="M15 15a13 13 0 0 0 0 18M33 15a13 13 0 0 1 0 18M9 9a21 21 0 0 0 0 30M39 9a21 21 0 0 1 0 30"/></svg>`,
+  ondas: `<svg width="78" height="78" viewBox="0 0 48 48" fill="none" stroke="#0a7cc2" stroke-width="3" stroke-linecap="round"><path d="M6 24h8"/><path d="M18 14a14 14 0 0 1 0 20M25 9a20 20 0 0 1 0 30M32 4a26 26 0 0 1 0 40"/></svg>`
+};
+const chips = [['laser', 'Laser'], ['tecar', 'Tecar'], ['ondas', 'Ondas de choque']].map(([k, s]) => mk('chip', `<div class="c">${ICON[k]}</div><div class="t">${s}</div>`));
+const HEADS = [
+  [1.44, 3.98, 'SÓ <b>GELO</b> NÃO BASTA'],
+  [4.0, 8.85, 'O FISIO TE AJUDA EM <b>3</b> COISAS'],
+  [8.88, 15.8, '<span class="n">1</span><b>AVALIAÇÃO</b>'],
+  [15.84, 23.88, '<span class="n">2</span>MENOS DOR,<br>MAIS <b>MOVIMENTO</b>'],
+  [23.92, 29.15, '<span class="n">3</span>RETORNO <b>SEGURO</b>'],
+];
+// caption chunks
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(i); const end = /[.,?:!]$/.test(w[2]); const nx = WORDS[i + 1]; if (cur.length >= 3 || end || (nx && nx[0] - w[1] > .25) || !nx) { CH.push(cur); cur = []; } }); }
+const capEl = $('cap'); let capKey = -1;
+function setCaption(t) {
+  if (t > 29.1) { capEl.style.opacity = 0; return; }
+  let ci = -1; for (let i = 0; i < CH.length; i++) { const a = WORDS[CH[i][0]][0] - .05, nb = CH[i + 1] ? WORDS[CH[i + 1][0]][0] - .05 : 99; if (t >= a && t < nb) ci = i; }
+  if (ci < 0) { capEl.style.opacity = 0; return; }
+  capEl.style.opacity = 1;
+  if (capKey !== ci) { capKey = ci; capEl.innerHTML = CH[ci].map(i => `<span>${WORDS[i][2].replace(/[.,:]$/, '')}</span>`).join(''); }
+  const sp = capEl.children; CH[ci].forEach((wi, k) => { sp[k].className = t >= WORDS[wi][0] ? (t < WORDS[wi][1] + .05 ? 'now' : 'done') : ''; });
+}
+const headEl = $('head'); let headKey = -1;
+function setHead(t) {
+  let hi = -1; HEADS.forEach((h, i) => { if (t >= h[0] - .05 && t < h[1]) hi = i; });
+  if (hi < 0) { headEl.style.opacity = 0; return; }
+  if (hi !== headKey) { headKey = hi; headEl.innerHTML = HEADS[hi][2]; }
+  const h = HEADS[hi]; const k = eob(seg(t, h[0] - .05, h[0] + .3)); const o = Math.min(seg(t, h[0] - .05, h[0] + .18), 1 - seg(t, h[1] - .15, h[1]));
+  headEl.style.opacity = o; headEl.style.transform = `translateY(${(1 - k) * 30}px) scale(${.94 + .06 * k})`;
+}
+function proj(v, cam) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
+
+// ================= timeline =================
+function keyCam(keys, t, cam) {
+  let i = 0; while (i < keys.length - 1 && t > keys[i + 1][0]) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const k = a === b ? 0 : eio(seg(t, a[0], b[0]));
+  const p = V(...a[1]).lerp(V(...b[1]), k), q = V(...a[2]).lerp(V(...b[2]), k);
+  cam.position.copy(p); cam.lookAt(q);
+}
+function runTau(t) { // slow motion integral
+  let tau = 0; const dt = 1 / 120;
+  for (let x = 0; x < t; x += dt) { let s = 1; if (x > .38 && x < 23.5) s = lerp(1, .16, ease(seg(x, .38, .62))); if (x >= 23.5) s = 1; tau += s * Math.min(dt, t - x); }
+  return tau;
+}
+const ankW = V(), tmpV = V();
+const ACAM = [
+  [1.45, [2.6, 1.0, 4.8], [0.11, -0.08, 0.19]],
+  [3.0, [3.6, 1.6, 6.8], [0.17, -0.03, 0.17]],
+  [4.6, [9.6, 2.6, 4.6], [0.17, 0.04, 0.11]],
+  [8.9, [9.9, 2.8, 3.6], [0.17, 0.04, 0.11]],
+  [10.3, [6.2, 2.2, 6.8], [0.19, -0.13, 0.11]],
+  [15.8, [5.4, 2.0, 7.4], [0.19, -0.13, 0.11]],
+  [17.4, [5.6, 1.8, 6.6], [0.25, -0.16, 0.06]],
+  [23.9, [4.4, 1.6, 7.4], [0.25, -0.16, 0.06]],
+];
+const RCAM = [
+  [0, [4.4, 1.35, 5.6], [.05, .62, 0]],
+  [.5, [3.8, 1.2, 4.9], [.1, .58, 0]],
+  [1.05, [3.6, 1.15, 4.6], [.1, .55, 0]],
+];
+function renderAt(t) {
+  // --- crossfades
+  const oB = Math.min(ease(seg(t, 1.35, 1.8)), 1 - ease(seg(t, 23.6, 24.15)));
+  const oA = 1 - oB;
+  const oEnd = ease(seg(t, 29.05, 29.5));
+  // --- runner
+  if (oA > 0.001) {
+    const healthy = t > 20;
+    const tau = runTau(t);
+    const ph = tau * 2 * Math.PI * 1.45 + 1.7;
+    const tw = healthy ? { w: 0, inv: 0, b: 0 } : { w: ease(seg(t, .4, .62)), inv: ease(seg(t, .55, 1.05)), b: ease(seg(t, .8, 1.4)) };
+    poseRun(ph, tw, healthy);
+    floorM.uniforms.uS.value = tau * 3.2;
+    shadow.position.x = .05;
+    LR.ank.getWorldPosition(ankW);
+    const lc = healthy ? BLUE : RED;
+    ligM.color.copy(lc); ligM.emissive.copy(lc);
+    glowA.material.color.copy(lc);
+    glowA.material.opacity = healthy ? .55 + .2 * Math.sin(t * 5) : ease(seg(t, .6, .9)) * (.85 + .15 * Math.sin(t * 9));
+    glowA.scale.setScalar(healthy ? .3 : .22 + .12 * ease(seg(t, .6, 1.2)));
+    if (!healthy) {
+      keyCam(RCAM, t, CA);
+      const k = eio(seg(t, .95, 1.75));
+      const p0 = CA.position.clone(), q0 = V(.1, .55, 0);
+      const p1 = ankW.clone().add(V(.75, .3, 1.15)), q1 = ankW.clone().add(V(.03, -.12, .02));
+      CA.position.copy(p0.lerp(p1, k)); CA.lookAt(q0.lerp(q1, k));
+    } else {
+      const a = .9 + (t - 23.6) * .09;
+      const r = lerp(7.2, 6.4, ease(seg(t, 23.6, 29)));
+      CA.position.set(Math.sin(a) * r, 1.3, Math.cos(a) * r); CA.lookAt(0, .55, 0);
+    }
+    $('ca').style.opacity = oA * (1 - oEnd); RA.render(SA, CA);
+  } else $('ca').style.opacity = 0;
+  // --- ankle
+  if (oB > 0.001) {
+    const ex = t < 9.3 ? eio(seg(t, 3.05, 4.4)) : t < 15.9 ? lerp(1, .32, eio(seg(t, 9.3, 10.3))) : .32 * (1 - eio(seg(t, 15.9, 17.0)));
+    const O = V(0, 1.05, 1.2);
+    LB.g.position.copy(O).multiplyScalar(-ex); LM.g.position.set(0, 0, 0); LS.g.position.copy(O).multiplyScalar(ex);
+    const flex = .2 * Math.sin((t - 18.1) * 2.6) * ease(seg(t, 18.0, 18.6)) * (1 - ease(seg(t, 22.6, 23.4)));
+    const inv0 = .32 * (1 - ease(seg(t, 3.0, 4.2))) + 0;
+    for (const L of [LB, LM, LS]) { L.foot.rotation.z = flex; L.foot.rotation.x = inv0; }
+    ank.rotation.y = -.15 + .06 * Math.sin(t * .35);
+    const heal = ease(seg(t, 16.9, 19.0));
+    const c = RED.clone().lerp(BLUE, heal);
+    ligM2.color.copy(c); ligM2.emissive.copy(c); ligM2.emissiveIntensity = lerp(1.1, .8, heal);
+    glowB.material.color.copy(c);
+    const pulse = .8 + .2 * Math.sin(t * 7);
+    glowB.material.opacity = (t < 9.3 ? pulse : .55 + .25 * (1 - heal)) * (1 - .55 * ease(seg(t, 3.6, 4.4)) + .55 * ease(seg(t, 11.8, 12.3)));
+    // layer opacity
+    gSkin.uniforms.uO.value = 1 - .55 * ease(seg(t, 9.4, 10.4)) + .55 * ease(seg(t, 16, 17));
+    // ice
+    const iIn = eob(seg(t, 1.65, 2.15)), iOut = ease(seg(t, 2.85, 3.5));
+    ice.visible = t < 3.6;
+    ice.position.set(1.35, 1.15 + .08 * Math.sin(t * 2.2), 1.35); ice.rotation.set(.4 + t * .5, .6 + t * .7, .2);
+    ice.scale.setScalar(Math.max(.001, iIn * (1 - .75 * iOut)));
+    iceM.uniforms.uO.value = 1 - iOut;
+    // scan
+    const sOn = Math.min(ease(seg(t, 9.0, 9.5)), 1 - ease(seg(t, 15.3, 15.8)));
+    scanM.uniforms.uO.value = sOn;
+    scan.position.set(.3, lerp(3.2, -.55, .5 - .5 * Math.cos((t - 9.0) * 1.05)), .1);
+    scan.visible = sOn > 0;
+    keyCam(ACAM, t, CB);
+    $('cb').style.opacity = oB; RB.render(SB, CB);
+    ank.updateMatrixWorld(true);
+    // badges on layers
+    const centers = [[LB, V(.3, 1.2, -.7)], [LM, V(.3, 1.3, -.7)], [LS, V(.3, 1.4, -.9)]];
+    badges.forEach((b, i) => {
+      const k = eob(seg(t, 5.36 + i * .18, 5.66 + i * .18)) * (1 - ease(seg(t, 8.6, 8.95)));
+      const [x, y] = proj(centers[i][0].g.localToWorld(centers[i][1].clone()), CB);
+      b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.opacity = Math.min(1, k * 1.5) * oB; b.style.transform = `scale(${k})`;
+    });
+    // labels
+    const anchors = [[LB.foot, V(.17, .07, .58), 12.24], [LM.leg, V(-.2, 1.7, .5), 13.0], [LB.leg, V(.08, .55, .3), 13.68]];
+    const lp = [[640, 0], [640, 0], [640, 0]];
+    labs.forEach((l, i) => {
+      const [o, v, ts] = anchors[i];
+      const [x, y] = proj(o.localToWorld(v.clone()), CB);
+      const k = ease(seg(t, ts - .05, ts + .3)) * (1 - ease(seg(t, 15.4, 15.8)));
+      const dir = i === 2 ? -1 : 1; const len = 110 * k;
+      l.style.left = x + 'px'; l.style.top = y + 'px'; l.style.opacity = k;
+      l.children[0].style.width = len + 'px'; l.children[0].style.left = (dir < 0 ? -len : 0) + 'px';
+      const sp = l.children[2]; if (dir > 0) { sp.style.left = (len + 8) + 'px'; sp.style.right = ''; } else { sp.style.left = ''; sp.style.right = (len + 8) + 'px'; } sp.style.opacity = ease(seg(t, ts + .1, ts + .35));
+      l.children[1].style.borderColor = i === 0 ? '#' + c.getHexString() : '#0a7cc2';
+    });
+    // chips orbit
+    const [cx, cy] = proj(LB.foot.localToWorld(V(.3, .3, .3)), CB);
+    chips.forEach((ch, i) => {
+      const ts = [21.6, 22.16, 22.8][i];
+      const k = eob(seg(t, ts - .05, ts + .3)) * (1 - ease(seg(t, 23.4, 23.75)));
+      const a = -2.2 + i * 1.3 + (t - 21.6) * .22;
+      const x = 540 + Math.cos(a) * 340, y = cy - 60 + Math.sin(a) * 300;
+      ch.style.left = x + 'px'; ch.style.top = (y - 70) + 'px'; ch.style.opacity = Math.min(1, k * 1.4); ch.style.transform = `scale(${.6 + .4 * k})`;
+    });
+  } else {
+    $('cb').style.opacity = 0;
+    badges.forEach(b => b.style.opacity = 0); labs.forEach(l => l.style.opacity = 0); chips.forEach(c => c.style.opacity = 0);
+  }
+  // --- ui
+  $('hook').style.opacity = 1 - oEnd;
+  setHead(t); setCaption(t);
+  headEl.style.opacity = parseFloat(headEl.style.opacity || 0) * (1 - oEnd);
+  const end = $('end'); end.style.opacity = oEnd;
+  $('phimg').style.transform = `scale(${1.04 + .05 * seg(t, 29, 33.4)})`;
+  const ck = eob(seg(t, 29.65, 30.05)); $('cta').style.transform = `scale(${.85 + .15 * ck})`; $('cta').style.opacity = ck;
+}
+window.renderAt = renderAt;
+window.renderCover = () => { renderAt(2.45); ['hook','head','cap'].forEach(i => $(i).style.display = 'none'); badges.forEach(b => b.style.display = 'none'); $('cover').style.display = 'block'; $('cb').style.transformOrigin = '50% 60%'; $('cb').style.transform = 'translate(-10px,175px) scale(.8)'; };
+window.TOTAL = TOTAL; window.ready = true;
+</script></body></html>
