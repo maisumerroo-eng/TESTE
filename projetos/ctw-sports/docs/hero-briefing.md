@@ -14,3 +14,7 @@
 - Ação na hero: puxar a barra; a anilha cai com peso e o letreiro CTW acende tubo por tubo no impacto.
 - Paleta: Letreiro aceso. Navy #0B1020 60%, #141C36 e branco 30%, ciano #00F5FF 10%.
 - Serviço: a CTW tem musculação, natação e hidro; o site foca em musculação.
+- Camadas: palavra gigante vazada ("FORTE" em contorno neon atrás da barra).
+- Título: grotesca pesada e condensada.
+- Fotos reais: o usuário vai mandar agora; a IA só aprimora.
+- Celular: a skill testa as composições a 390 px e mostra.
