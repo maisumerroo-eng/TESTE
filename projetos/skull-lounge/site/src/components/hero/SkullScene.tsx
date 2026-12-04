@@ -439,7 +439,6 @@ export default function SkullScene({ progress, className, still = false, onReady
       const reach = (skull.scale.x / camera.position.z) * rect.height * 1.6;
       if (Math.hypot(e.clientX - sx, e.clientY - sy) > reach) return;
       nudge.v += (e.clientX < sx ? 1 : -1) * 7;
-      laughAt = t; // tocou: ri de novo
     };
     window.addEventListener("pointerdown", onTap, { passive: true });
 
@@ -461,7 +460,7 @@ export default function SkullScene({ progress, className, still = false, onReady
     let raf = 0;
     let t = still ? INTRO + 0.6 : 0; // parada: já começa no lugar, sem entrada
     // Ri logo que aparece: no celular depois da tela de carregamento abrir; no PC ao fim da entrada.
-    let laughAt = still ? t + 0.7 : INTRO - 0.2;
+    const laughAt = still ? t + 0.7 : INTRO - 0.2;
     let p = progress.get();
     let target = p;
     const unsub = progress.on("change", (v) => (target = v));

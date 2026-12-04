@@ -252,6 +252,63 @@
 @utility animate-brand-breathe {
   animation: brand-breathe 2.2s ease-in-out infinite;
 }
+/* Caveira da tela de espera rindo: mandíbula bate 4 vezes, a cabeça sacode junto, pausa e repete. */
+@keyframes skull-laugh-jaw {
+  0%,
+  16%,
+  32%,
+  48%,
+  64%,
+  100% {
+    transform: translateY(0);
+  }
+  8%,
+  24%,
+  40% {
+    transform: translateY(14px);
+  }
+  56% {
+    transform: translateY(9px);
+  }
+}
+@keyframes skull-laugh-head {
+  0%,
+  64%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  8%,
+  40% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+  24%,
+  56% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+@keyframes skull-laugh-eye {
+  0%,
+  64%,
+  100% {
+    opacity: 0.55;
+  }
+  20%,
+  44% {
+    opacity: 1;
+  }
+}
+.skull-laugh-jaw {
+  animation: skull-laugh-jaw 1.5s ease-in-out infinite;
+}
+.skull-laugh-head {
+  transform-box: view-box;
+  transform-origin: 0 20px;
+  animation: skull-laugh-head 1.5s ease-in-out infinite;
+}
+.skull-laugh-eye {
+  filter: drop-shadow(0 0 6px #ffb347);
+  animation: skull-laugh-eye 1.5s ease-in-out infinite;
+}
 
 /* Hero do celular entrando quando a tela de carregamento abre (só opacidade e transform). */
 @keyframes hero-zoom {
