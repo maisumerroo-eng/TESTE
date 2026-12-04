@@ -478,7 +478,7 @@ export default function SkullScene({
     // Celular: 30 quadros por segundo bastam e deixam a rolagem lisa.
     let last = 0;
     // Versão parada do celular: 20 quadros por segundo para um balanço lento, que não pesa.
-    const minGap = still ? 1000 / 20 : mobile ? 1000 / 31 : 0;
+    const minGap = mobile ? (still ? 1000 / 20 : 1000 / 31) : 0; // PC: 60 qps
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
@@ -493,7 +493,7 @@ export default function SkullScene({
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
       // mola sub-amortecida: passa um pouco e assenta
-      const dt = still ? 1 / 20 : mobile ? 1 / 30 : 1 / 60;
+      const dt = mobile ? (still ? 1 / 20 : 1 / 30) : 1 / 60;
       nudge.v += (-60 * nudge.a - 9 * nudge.v) * dt;
       nudge.a += nudge.v * dt;
 
