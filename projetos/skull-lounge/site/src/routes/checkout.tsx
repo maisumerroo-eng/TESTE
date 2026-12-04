@@ -246,6 +246,7 @@ function Checkout() {
       {loading && (
         <BrandLoader
           fullscreen
+          classic
           title="Abrindo pagamento seguro"
           detail="Estamos criando seu pedido e levando você ao checkout da InfinitePay."
         />

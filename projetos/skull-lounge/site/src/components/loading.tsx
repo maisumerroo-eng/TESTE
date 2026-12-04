@@ -59,15 +59,20 @@ export function FadeImage({ className, onLoad, ...props }: ImgHTMLAttributes<HTM
   );
 }
 
-/** Tela de espera da marca: caveira dourada rindo dentro de um anel que gira. */
+/**
+ * Tela de espera da marca: caveira dourada rindo dentro de um anel que gira.
+ * classic: a caveira antiga, parada e respirando (usada no checkout).
+ */
 export function BrandLoader({
   title,
   detail,
   fullscreen,
+  classic,
 }: {
   title: string;
   detail?: string;
   fullscreen?: boolean;
+  classic?: boolean;
 }) {
   return (
     <div
@@ -83,7 +88,16 @@ export function BrandLoader({
           aria-hidden="true"
           className="animate-brand-orbit absolute inset-0 rounded-full border-2 border-primary/15 border-t-primary"
         />
-        <LaughingSkull className="h-14 w-auto text-primary [filter:drop-shadow(0_0_6px_rgb(232_184_96/45%))]" />
+        {classic ? (
+          <img
+            src="/assets/skull-mark-gold.png"
+            alt=""
+            aria-hidden="true"
+            className="animate-brand-breathe h-12 w-auto"
+          />
+        ) : (
+          <LaughingSkull className="h-14 w-auto text-primary [filter:drop-shadow(0_0_6px_rgb(232_184_96/45%))]" />
+        )}
       </span>
       <div className="space-y-1">
         <p className="font-display text-2xl font-black uppercase tracking-wide">{title}</p>

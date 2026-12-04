@@ -89,11 +89,13 @@ export function SkullLayer({
   still,
   eager,
   onReady,
+  laugh,
 }: {
   progress: MotionValue<number>;
   still?: boolean;
   eager?: boolean;
   onReady?: () => void;
+  laugh?: boolean;
 }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -120,13 +122,14 @@ export function SkullLayer({
         progress={progress}
         still={!!still}
         onReady={onReady}
+        laugh={!!laugh}
         className="pointer-events-none absolute inset-0 [transform:translateZ(0)]"
       />
     </Suspense>
   );
 }
 
-/** Tela de carregamento do celular: some quando a caveira aparece (ou em 6 s, no máximo). */
+/** Tela de carregamento do celular: fica no mínimo 2 s e some quando a caveira aparece (6 s no máximo). */
 export function MobileSplash({ title, done }: { title: string; done: boolean }) {
   const [gone, setGone] = useState(false);
   useEffect(() => {

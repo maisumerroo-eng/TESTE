@@ -183,12 +183,19 @@ function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[
 /** Celular: mesma primeira tela, sem rolagem presa nem animação ligada ao scroll. */
 function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
   const still = useMotionValue(0);
-  // Tela de carregamento até a caveira aparecer; se demorar, libera a página em 6 s.
-  const [skullReady, setSkullReady] = useState(false);
+  // Tela de carregamento: no mínimo 2 s (a caveira do loading ri), até a 3D aparecer; no máximo 6 s.
+  const [skullLoaded, setSkullLoaded] = useState(false);
+  const [minDone, setMinDone] = useState(false);
+  const [maxDone, setMaxDone] = useState(false);
   useEffect(() => {
-    const t = window.setTimeout(() => setSkullReady(true), 6000);
-    return () => window.clearTimeout(t);
+    const a = window.setTimeout(() => setMinDone(true), 2000);
+    const b = window.setTimeout(() => setMaxDone(true), 6000);
+    return () => {
+      window.clearTimeout(a);
+      window.clearTimeout(b);
+    };
   }, []);
+  const skullReady = maxDone || (minDone && skullLoaded);
   return (
     <>
       <MobileSplash title={ev.title} done={skullReady} />
@@ -202,7 +209,13 @@ function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
           <HollowWord progress={still} />
         </div>
         <div data-reveal="rise" className="pointer-events-none absolute inset-0 [--d:180ms]">
-          <SkullLayer progress={still} still eager onReady={() => setSkullReady(true)} />
+          <SkullLayer
+            progress={still}
+            still
+            eager
+            onReady={() => setSkullLoaded(true)}
+            laugh={skullReady}
+          />
         </div>
         {/* Degradê só no rodapé, curto: o chão de LED magenta continua aparecendo atrás do texto. */}
         <div

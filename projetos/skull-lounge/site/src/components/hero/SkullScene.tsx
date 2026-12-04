@@ -19,6 +19,8 @@ type Props = {
   still?: boolean;
   /** Chamado quando o primeiro quadro está na tela (ou quando não há WebGL). */
   onReady?: (() => void) | undefined;
+  /** still: vira true quando a tela de carregamento abre; a caveira ri nessa hora. */
+  laugh?: boolean;
 };
 
 const GOLD = new THREE.Color("#D6AE5C");
@@ -146,10 +148,18 @@ const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ramp = (p: number, a: number, b: number) => Math.min(Math.max((p - a) / (b - a), 0), 1);
 
-export default function SkullScene({ progress, className, still = false, onReady }: Props) {
+export default function SkullScene({
+  progress,
+  className,
+  still = false,
+  onReady,
+  laugh = false,
+}: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const readyRef = useRef(onReady);
   readyRef.current = onReady;
+  const laughRef = useRef(laugh);
+  laughRef.current = laugh;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -442,8 +452,8 @@ export default function SkullScene({ progress, className, still = false, onReady
     };
     window.addEventListener("pointerdown", onTap, { passive: true });
 
-    // Celular: enquanto a página rola, a GPU fica só para a rolagem; a caveira volta a se mexer
-    // logo que o dedo para, deslizando até a posição certa (sem salto).
+    // Celular com scroll animado: enquanto a página rola, a GPU fica só para a rolagem.
+    // A versão parada (sem pós-processamento) continua se mexendo ao rolar, só que a 12 qps.
     let scrolledAt = -1e9;
     const onScroll = () => (scrolledAt = performance.now());
     if (mobile) {
@@ -459,8 +469,8 @@ export default function SkullScene({ progress, className, still = false, onReady
     const clock = new THREE.Clock();
     let raf = 0;
     let t = still ? INTRO + 0.6 : 0; // parada: já começa no lugar, sem entrada
-    // Ri logo que aparece: no celular depois da tela de carregamento abrir; no PC ao fim da entrada.
-    const laughAt = still ? t + 0.7 : INTRO - 0.2;
+    // Ri logo que aparece: no celular quando a tela de carregamento abre; no PC ao fim da entrada.
+    let laughAt = still ? Infinity : INTRO - 0.2;
     let p = progress.get();
     let target = p;
     const unsub = progress.on("change", (v) => (target = v));
@@ -472,12 +482,13 @@ export default function SkullScene({ progress, className, still = false, onReady
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
-      if (now - last < minGap) return;
-      if (mobile && now - scrolledAt < 250) return;
+      const rolling = now - scrolledAt < 250;
+      if (now - last < (still && rolling ? 1000 / 12 : minGap)) return;
+      if (mobile && !still && rolling) return;
       last = now;
       p = mobile ? lerp(p, target, 0.35) : target;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
-      t += Math.min(clock.getDelta(), 1 / 20);
+      t += Math.min(clock.getDelta(), still ? 1 / 10 : 1 / 20);
       const intro = easeOut(t / INTRO);
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
@@ -509,6 +520,7 @@ export default function SkullScene({ progress, className, still = false, onReady
       skull.rotation.x = pointer.y * 0.12 + lerp(0.25, 0, intro);
       skull.rotation.z = lerp(0.35, 0, intro);
 
+      if (laughAt === Infinity && laughRef.current) laughAt = t + 0.35;
       // Risada: a mandíbula bate 4 vezes (abre e morde), forte no meio e assentando no fim.
       const u = (t - laughAt) / LAUGH;
       const open = u > 0 && u < 1 ? Math.abs(Math.sin(u * Math.PI * 4)) * Math.sin(u * Math.PI) : 0;
