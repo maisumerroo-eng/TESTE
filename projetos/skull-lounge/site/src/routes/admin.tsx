@@ -525,23 +525,27 @@ function OrdersTable({ orders, error }: { orders: Order[]; error: Error | null }
                         <MessageCircle className="h-4 w-4" />
                       </a>
                     )}
-                    {o.status !== "cancelled" && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          const aviso = o.used_at
-                            ? `Este QR Code já passou na entrada. Apagar mesmo o pedido de ${o.full_name}? Ele sai do faturamento e do painel. Não dá para desfazer.`
-                            : `Cancelar e apagar o pedido de ${o.full_name}? Ele some do sistema e o QR Code deixa de valer. Não dá para desfazer.`;
-                          if (!window.confirm(aviso)) return;
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const aviso = o.used_at
+                          ? `Este QR Code já passou na entrada. Apagar mesmo o pedido de ${o.full_name}? Ele sai do faturamento e do painel. Não dá para desfazer.`
+                          : `Apagar o pedido de ${o.full_name}? Ele some do sistema e o QR Code deixa de valer. Não dá para desfazer.`;
+                        if (!window.confirm(aviso)) return;
+                        try {
                           await cancel({ data: { id: o.id } });
                           await qc.invalidateQueries({ queryKey: ["orders"] });
-                          toast.success("Pedido cancelado e apagado.");
-                        }}
-                        className="h-9 rounded-full border px-3 text-xs text-muted-foreground"
-                      >
-                        {o.used_at ? "Apagar" : "Cancelar"}
-                      </button>
-                    )}
+                          toast.success("Pedido apagado.");
+                        } catch (error) {
+                          toast.error(
+                            `Não deu para apagar: ${error instanceof Error ? error.message : "erro desconhecido"}. Entre de novo no painel e tente outra vez.`,
+                          );
+                        }
+                      }}
+                      className="h-9 rounded-full border px-3 text-xs text-muted-foreground"
+                    >
+                      Apagar
+                    </button>
                   </div>
                 </td>
               </tr>
