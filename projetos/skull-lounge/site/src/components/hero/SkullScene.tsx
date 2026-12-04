@@ -453,10 +453,10 @@ export default function SkullScene({
     window.addEventListener("pointerdown", onTap, { passive: true });
 
     // Celular com scroll animado: enquanto a página rola, a GPU fica só para a rolagem.
-    // A versão parada (sem pós-processamento) continua se mexendo ao rolar, só que a 12 qps.
+    // Na versão parada (celular e PC) também: a caveira para enquanto rola e volta quando o dedo/roda para.
     let scrolledAt = -1e9;
     const onScroll = () => (scrolledAt = performance.now());
-    if (mobile) {
+    {
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
@@ -483,8 +483,8 @@ export default function SkullScene({
       raf = requestAnimationFrame(frame);
       if (!visible) return;
       const rolling = now - scrolledAt < 250;
-      if (now - last < (still && rolling ? 1000 / 12 : minGap)) return;
-      if (mobile && !still && rolling) return;
+      if (now - last < minGap) return;
+      if ((mobile || still) && rolling) return;
       last = now;
       p = mobile ? lerp(p, target, 0.35) : target;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
