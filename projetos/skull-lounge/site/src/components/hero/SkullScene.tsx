@@ -12,7 +12,8 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { skullPolylines } from "./skull-lines";
 
-type Props = { progress: MotionValue<number>; className?: string };
+/** still: versão do celular. Sem entrada e sem scroll; parada, só gira de leve ao tocar. */
+type Props = { progress: MotionValue<number>; className?: string; still?: boolean };
 
 const GOLD = new THREE.Color("#D6AE5C");
 const NEON = new THREE.Color("#FFC25A");
@@ -139,7 +140,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ramp = (p: number, a: number, b: number) => Math.min(Math.max((p - a) / (b - a), 0), 1);
 
-export default function SkullScene({ progress, className }: Props) {
+export default function SkullScene({ progress, className, still = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -363,6 +364,8 @@ export default function SkullScene({ progress, className }: Props) {
     const renderFrame = () => (post ? post.render() : renderer.render(scene, camera));
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
+    // Versão parada: só desenha quando algo muda (primeiros quadros, resize, toque).
+    let dirty = 3;
     const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33, yaw: 0 };
     const resize = () => {
       const w = host.clientWidth || 1;
@@ -370,6 +373,7 @@ export default function SkullScene({ progress, className }: Props) {
       renderer.setSize(w, h, false);
       post?.setSize(w, h);
       camera.aspect = w / h;
+      dirty = 2;
       camera.updateProjectionMatrix();
       const visibleH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
       const visibleW = visibleH * camera.aspect;
@@ -397,7 +401,7 @@ export default function SkullScene({ progress, className }: Props) {
       pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    window.addEventListener("pointermove", onPointer, { passive: true });
+    if (!still) window.addEventListener("pointermove", onPointer, { passive: true });
 
     // Toque na caveira: uma giradinha de leve (mola) que mostra a lateral e volta.
     const nudge = { a: 0, v: 0 };
@@ -417,7 +421,7 @@ export default function SkullScene({ progress, className }: Props) {
     // logo que o dedo para, deslizando até a posição certa (sem salto).
     let scrolledAt = -1e9;
     const onScroll = () => (scrolledAt = performance.now());
-    if (mobile) window.addEventListener("scroll", onScroll, { passive: true });
+    if (mobile && !still) window.addEventListener("scroll", onScroll, { passive: true });
 
     let visible = true;
     const io = new IntersectionObserver(([entry]) => (visible = !!entry?.isIntersecting));
@@ -426,7 +430,7 @@ export default function SkullScene({ progress, className }: Props) {
     const INTRO = 2.2; // segundos da entrada
     const clock = new THREE.Clock();
     let raf = 0;
-    let t = 0;
+    let t = still ? INTRO + 0.6 : 0; // parada: já começa no lugar, sem entrada
     let p = progress.get();
     let target = p;
     const unsub = progress.on("change", (v) => (target = v));
@@ -439,10 +443,14 @@ export default function SkullScene({ progress, className }: Props) {
       if (!visible) return;
       if (now - last < minGap) return;
       if (mobile && now - scrolledAt < 140) return;
+      const moving = Math.abs(nudge.a) + Math.abs(nudge.v) > 1e-3;
+      if (still && !moving && dirty <= 0) return;
+      if (still && !moving) nudge.a = nudge.v = 0;
+      dirty--;
       last = now;
       p = mobile ? lerp(p, target, 0.35) : target;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
-      t += Math.min(clock.getDelta(), 1 / 30);
+      if (!still) t += Math.min(clock.getDelta(), 1 / 30);
       const intro = easeOut(t / INTRO);
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
@@ -514,7 +522,7 @@ export default function SkullScene({ progress, className }: Props) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [progress]);
+  }, [progress, still]);
 
   return <div ref={hostRef} aria-hidden="true" className={className} />;
 }

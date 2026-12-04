@@ -79,7 +79,13 @@ export function Ribbon({ text, progress }: { text: string; progress: MotionValue
 }
 
 /** Caveira 3D, só no navegador (three.js fica fora do pacote inicial). */
-export function SkullLayer({ progress }: { progress: MotionValue<number> }) {
+export function SkullLayer({
+  progress,
+  still,
+}: {
+  progress: MotionValue<number>;
+  still?: boolean;
+}) {
   const [ready, setReady] = useState(false);
   // Só depois da página carregada e com o navegador ocioso: no celular o three.js (~150 KB)
   // não disputa banda e CPU com o primeiro conteúdo.
@@ -87,7 +93,9 @@ export function SkullLayer({ progress }: { progress: MotionValue<number> }) {
     let idle = 0;
     const start = () => {
       const ric = window.requestIdleCallback;
-      idle = ric ? ric(() => setReady(true), { timeout: 2500 }) : window.setTimeout(() => setReady(true), 300);
+      idle = ric
+        ? ric(() => setReady(true), { timeout: 2500 })
+        : window.setTimeout(() => setReady(true), 300);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -100,7 +108,11 @@ export function SkullLayer({ progress }: { progress: MotionValue<number> }) {
   if (!ready) return null;
   return (
     <Suspense fallback={null}>
-      <SkullScene progress={progress} className="pointer-events-none absolute inset-0 [transform:translateZ(0)]" />
+      <SkullScene
+        progress={progress}
+        still={!!still}
+        className="pointer-events-none absolute inset-0 [transform:translateZ(0)]"
+      />
     </Suspense>
   );
 }

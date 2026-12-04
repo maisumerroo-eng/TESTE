@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -156,9 +157,49 @@ function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[
   // O servidor não sabe a preferência do visitante: renderiza a versão animada e, depois de
   // montar, troca para a estática se o visitante pediu menos movimento.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Animação de rolagem (palco preso, caveira que entra e gira) só no computador. O celular
+  // recebe uma hero leve que rola normal: a primeira tela é a mesma, então a troca não pisca.
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   if (mounted && reduce) return <StaticHero ev={ev} categories={categories} />;
-  return <ScrollHero ev={ev} categories={categories} />;
+  if (desktop) return <ScrollHero ev={ev} categories={categories} />;
+  return <MobileHero ev={ev} categories={categories} />;
+}
+
+/** Celular: mesma primeira tela, sem rolagem presa nem animação ligada ao scroll. */
+function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
+  const still = useMotionValue(0);
+  return (
+    <>
+      <section aria-label={ev.title} className="relative h-svh overflow-hidden">
+        <StageBackdrop progress={still} />
+        <HollowWord progress={still} />
+        <SkullLayer progress={still} still />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-background/90 via-background/60 to-transparent md:hidden"
+        />
+        {ev.subtitle && <Ribbon text={ev.subtitle} progress={still} />}
+        <TitleBeat ev={ev} categories={categories} progress={still} />
+      </section>
+      <section className="site-x space-y-12 py-16">
+        <p className="font-display text-[clamp(2.2rem,7vw,5.5rem)] font-bold leading-[1.02] text-ivory">
+          <span className="block max-w-[14ch]">A Skull não tem festa toda semana.</span>
+          <span className="mt-3 block max-w-[14ch] text-primary">
+            Quando anuncia, é porque vale.
+          </span>
+        </p>
+        <TicketsContent ev={ev} categories={categories} />
+      </section>
+    </>
+  );
 }
 
 function ScrollHero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
@@ -283,6 +324,14 @@ function TicketsBeat({
       style={{ opacity, y, pointerEvents }}
       className="site-x absolute inset-0 flex flex-col justify-center gap-8 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:items-center md:gap-12"
     >
+      <TicketsContent ev={ev} categories={categories} />
+    </motion.div>
+  );
+}
+
+function TicketsContent({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
+  return (
+    <>
       <div>
         <NeonRule className="mb-8 max-w-56" />
         <p className="font-display text-base font-bold uppercase tracking-[0.18em] text-primary md:text-lg">
@@ -294,7 +343,7 @@ function TicketsBeat({
         </p>
       </div>
       <TicketList ev={ev} categories={categories} />
-    </motion.div>
+    </>
   );
 }
 
