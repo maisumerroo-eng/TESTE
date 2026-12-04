@@ -163,7 +163,7 @@ const NOTCH_STUB =
  */
 export function TicketCta({ label = "Garantir meu ingresso" }: { label?: string }) {
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
+  const reduce = false; // animação sempre: o Windows com efeitos desligados marca "movimento reduzido" e travava o site
   const [torn, setTorn] = useState(false);
 
   const go = (e: MouseEvent<HTMLAnchorElement>) => {

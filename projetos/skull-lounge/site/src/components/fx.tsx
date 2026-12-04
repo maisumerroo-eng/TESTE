@@ -81,7 +81,7 @@ export function useCountdown(seconds: number) {
  * acesa em magenta (o LED do palco). Com movimento reduzido, aparece pronto.
  */
 export function NeonRule({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = false; // animação sempre: o Windows com efeitos desligados marca "movimento reduzido" e travava o site
   return (
     <div aria-hidden="true" className={cn("relative h-px", className)}>
       <motion.div

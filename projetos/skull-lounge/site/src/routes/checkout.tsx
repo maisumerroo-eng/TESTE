@@ -632,7 +632,7 @@ function Count({
   format?: (n: number) => string;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = false; // animação sempre: o Windows com efeitos desligados marca "movimento reduzido" e travava o site
   return (
     <span
       className={cn(

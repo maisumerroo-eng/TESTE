@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 export function MobileBuyBar({ price, hideOn }: { price?: string | undefined; hideOn: string }) {
-  const reduce = useReducedMotion();
+  const reduce = false; // animação sempre: o Windows com efeitos desligados marca "movimento reduzido" e travava o site
   const [show, setShow] = useState(false);
   useEffect(() => {
     let finalVisible = false;

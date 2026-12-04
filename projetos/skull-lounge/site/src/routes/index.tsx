@@ -160,7 +160,6 @@ function MetaRow({ ev }: { ev: PublicEvent }) {
 }
 
 function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
-  const reduce = useReducedMotion();
   // O servidor não sabe a preferência do visitante: renderiza a versão animada e, depois de
   // montar, troca para a estática se o visitante pediu menos movimento.
   const [mounted, setMounted] = useState(false);
@@ -175,7 +174,6 @@ function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
-  if (mounted && reduce) return <StaticHero ev={ev} categories={categories} />;
   if (desktop) return <ScrollHero ev={ev} categories={categories} />;
   return <MobileHero ev={ev} categories={categories} />;
 }
@@ -431,49 +429,6 @@ function TicketList({ ev, categories }: { ev: PublicEvent; categories: TicketCat
         </Link>
       )}
     </div>
-  );
-}
-
-function StaticHero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
-  return (
-    <>
-      <section aria-label={ev.title} className="relative flex min-h-svh items-end overflow-hidden">
-        <img
-          src="/assets/hero-palco.webp"
-          srcSet="/assets/hero-palco-1024.webp 1024w, /assets/hero-palco.webp 1920w"
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
-        />
-        <img
-          src="/assets/skull-mark-gold.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-[8%] top-[18%] hidden w-[min(30vw,26rem)] drop-shadow-[0_0_30px_rgba(255,46,126,0.45)] md:block"
-        />
-        <div aria-hidden="true" className="bg-hero-fade absolute inset-x-0 bottom-0 h-1/2" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 md:px-10 lg:px-16">
-          {ev.subtitle && (
-            <p className="font-display text-xl font-bold uppercase text-primary md:text-3xl">
-              {ev.subtitle}
-            </p>
-          )}
-          <h1 className="mt-1 font-display text-[clamp(4rem,min(19vw,17svh),11rem)] font-black uppercase leading-[0.84] text-ivory">
-            <TitleLines title={ev.title} />
-          </h1>
-          <div className="mt-4">
-            <MetaRow ev={ev} />
-          </div>
-          <div className="mt-8">
-            <TicketCta />
-          </div>
-        </div>
-      </section>
-      <section className="mx-auto max-w-3xl px-5 py-16">
-        <TicketList ev={ev} categories={categories} />
-      </section>
-    </>
   );
 }
 
