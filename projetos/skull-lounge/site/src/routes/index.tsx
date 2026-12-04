@@ -210,7 +210,7 @@ function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
           className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-background/80 via-background/30 to-transparent md:hidden"
         />
         {ev.subtitle && <Ribbon text={ev.subtitle} progress={still} />}
-        <div data-reveal="rise" className="pointer-events-none absolute inset-0 [--d:380ms]">
+        <div className="pointer-events-none absolute inset-0">
           <TitleBeat ev={ev} categories={categories} progress={still} />
         </div>
       </section>
@@ -278,21 +278,14 @@ function TitleBeat({
       style={{ opacity, y, pointerEvents }}
       className="absolute inset-x-0 bottom-0 px-5 pb-12 md:inset-y-0 md:flex md:flex-col md:justify-center md:px-[11vw] md:pb-0 md:pt-24 xl:px-[14.5vw]"
     >
-      <div className="max-w-[40rem]">
+      <div className="title-stack max-w-[40rem]">
         {ev.subtitle && (
           <p className="font-display text-xl font-bold uppercase tracking-wide text-primary md:text-3xl">
             {ev.subtitle}
           </p>
         )}
         <h1 className="mt-1 font-display text-[clamp(4rem,min(19vw,19.5svh),12rem)] font-black uppercase leading-[0.86] tracking-tight text-[#F6EBD3] [paint-order:stroke_fill] [-webkit-text-stroke:3px_#B8893A] [text-shadow:0_2px_0_#6E4E1E,0_10px_28px_rgb(0_0_0/55%)]">
-          {ev.title
-            .trim()
-            .split(/\s+/)
-            .map((word, i) => (
-              <span key={i} className="block">
-                {word}
-              </span>
-            ))}
+          <LetterWords text={ev.title} />
         </h1>
         {/* Sombra forte: no celular a data passa por cima do LED do chão. */}
         <div className="mt-4 [text-shadow:0_1px_2px_rgb(0_0_0/95%),0_0_14px_rgb(0_0_0/85%)]">
@@ -308,6 +301,32 @@ function TitleBeat({
         )}
       </div>
     </motion.div>
+  );
+}
+
+/** Título letra a letra (cada uma com seu índice), para a entrada vindo da esquerda no celular. */
+function LetterWords({ text }: { text: string }) {
+  let n = 0;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      {text
+        .trim()
+        .split(/\s+/)
+        .map((word, i) => (
+          <span key={i} aria-hidden="true" className="block">
+            {[...word].map((ch, j) => (
+              <span
+                key={j}
+                className="title-letter inline-block"
+                style={{ "--i": n++ } as React.CSSProperties}
+              >
+                {ch}
+              </span>
+            ))}
+          </span>
+        ))}
+    </>
   );
 }
 

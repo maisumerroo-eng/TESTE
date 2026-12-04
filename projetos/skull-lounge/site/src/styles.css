@@ -273,6 +273,24 @@
   animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
 }
 
+/* Título do celular: cada letra entra vindo da esquerda, uma depois da outra; o resto do bloco
+   (edição, data, botão, preços) desliza logo atrás. */
+@keyframes hero-left {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+.hero-reveal .title-letter {
+  animation: hero-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.35s + var(--i) * 45ms) both;
+}
+.hero-reveal .title-stack > :not(h1) {
+  animation: hero-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.hero-reveal .title-stack > :not(h1) ~ :not(h1) {
+  animation-delay: 0.85s;
+}
+
 /* Rede de segurança da tela de carregamento: se o JavaScript não rodar, ela some sozinha. */
 @keyframes splash-failsafe {
   to {

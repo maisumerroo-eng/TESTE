@@ -230,16 +230,32 @@ export default function SkullScene({ progress, className, still = false, onReady
       depthWrite: false,
     });
 
+    // Mandíbula separada (polilinhas 7 a 9 de cada lado) para a caveira rir/morder.
+    const side = lines.length >> 1; // metade esquerda; o espelho de i está em i + side
+    const jawIdx = new Set([7, 8, 9].flatMap((i) => [i, i + side]));
+    const skullLines = lines.filter((_, i) => !jawIdx.has(i));
+    const jawLines = lines.filter((_, i) => jawIdx.has(i));
     const geoms = [
-      barGeometry(lines, 0.075, 0.16), // tiras de latão
-      tubeGeometry(lines, 0.016, 0.082), // tubo de neon na face da frente
+      barGeometry(skullLines, 0.075, 0.16), // tiras de latão
+      tubeGeometry(skullLines, 0.016, 0.082), // tubo de neon na face da frente
       eyeGeometry(lines),
+      barGeometry(jawLines, 0.075, 0.16),
+      tubeGeometry(jawLines, 0.016, 0.082),
     ];
     const body = new THREE.Mesh(geoms[0], brass);
     const neon = new THREE.Mesh(geoms[1], neonMat);
     const eyes = new THREE.Mesh(geoms[2], eyeMat);
     eyes.position.z = 0.02;
-    skull.add(body, neon, eyes);
+    // Pivô na dobradiça da mandíbula (canto de trás, perto do ouvido).
+    const hingeY = Math.max(...jawLines.flat().map(([, y]) => y));
+    const jaw = new THREE.Group();
+    jaw.position.set(0, hingeY, -0.05);
+    const jawBody = new THREE.Mesh(geoms[3], brass);
+    const jawNeon = new THREE.Mesh(geoms[4], neonMat);
+    jawBody.position.set(0, -hingeY, 0.05);
+    jawNeon.position.set(0, -hingeY, 0.05);
+    jaw.add(jawBody, jawNeon);
+    skull.add(body, neon, eyes, jaw);
     // Lâmpada dentro de cada órbita: o latão em volta dos olhos acende por dentro.
     const half = lines.length >> 1;
     const eyeLights = [lines[4]!, lines[half + 4]!].map((pl) => {
@@ -344,15 +360,18 @@ export default function SkullScene({ progress, className, still = false, onReady
           composer.addPass(mixGlow);
           composer.addPass(new OutputPass());
           const render = () => {
-            const solid = [body, pedestal] as THREE.Mesh[];
+            const solid = [body, jawBody, pedestal] as THREE.Mesh[];
             solid.forEach((m) => (m.material = BLACK));
             eyeGlow.opacity = eyeMat.opacity;
             neon.material = neonGlow;
+            jawNeon.material = neonGlow;
             eyes.material = eyeGlow;
             glowComposer.render();
             neon.material = neonMat;
+            jawNeon.material = neonMat;
             eyes.material = eyeMat;
             body.material = brass;
+            jawBody.material = brass;
             pedestal.material = pedestalMat;
             composer.render();
           };
@@ -420,6 +439,7 @@ export default function SkullScene({ progress, className, still = false, onReady
       const reach = (skull.scale.x / camera.position.z) * rect.height * 1.6;
       if (Math.hypot(e.clientX - sx, e.clientY - sy) > reach) return;
       nudge.v += (e.clientX < sx ? 1 : -1) * 7;
+      laughAt = t; // tocou: ri de novo
     };
     window.addEventListener("pointerdown", onTap, { passive: true });
 
@@ -429,8 +449,6 @@ export default function SkullScene({ progress, className, still = false, onReady
     const onScroll = () => (scrolledAt = performance.now());
     if (mobile) {
       window.addEventListener("scroll", onScroll, { passive: true });
-      // O dedo encostou: pode ser começo de rolagem, então libera a GPU já.
-      window.addEventListener("touchstart", onScroll, { passive: true });
     }
 
     let visible = true;
@@ -438,9 +456,12 @@ export default function SkullScene({ progress, className, still = false, onReady
     io.observe(host);
 
     const INTRO = 2.2; // segundos da entrada
+    const LAUGH = 1.5; // segundos da risada
     const clock = new THREE.Clock();
     let raf = 0;
     let t = still ? INTRO + 0.6 : 0; // parada: já começa no lugar, sem entrada
+    // Ri logo que aparece: no celular depois da tela de carregamento abrir; no PC ao fim da entrada.
+    let laughAt = still ? t + 0.7 : INTRO - 0.2;
     let p = progress.get();
     let target = p;
     const unsub = progress.on("change", (v) => (target = v));
@@ -489,6 +510,12 @@ export default function SkullScene({ progress, className, still = false, onReady
       skull.rotation.x = pointer.y * 0.12 + lerp(0.25, 0, intro);
       skull.rotation.z = lerp(0.35, 0, intro);
 
+      // Risada: a mandíbula bate 4 vezes (abre e morde), forte no meio e assentando no fim.
+      const u = (t - laughAt) / LAUGH;
+      const open = u > 0 && u < 1 ? Math.abs(Math.sin(u * Math.PI * 4)) * Math.sin(u * Math.PI) : 0;
+      jaw.rotation.x = -open * 0.32; // queixo vem para a frente e desce
+      jaw.position.y = hingeY - open * 0.07;
+
       // Olhos pulsam a 120 bpm.
       const beat = 0.5 + 0.5 * Math.sin(t * Math.PI * 4);
       eyeMat.opacity = (0.72 + 0.23 * beat) * intro;
@@ -523,7 +550,6 @@ export default function SkullScene({ progress, className, still = false, onReady
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerdown", onTap);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("touchstart", onScroll);
       geoms.forEach((g) => g.dispose());
       [brass, neonMat, eyeMat, pedestalMat].forEach((m) => m.dispose());
       pedestalGeo.dispose();
