@@ -1,7 +1,7 @@
 """Mixagem do vídeo 5 (ortopédica): narração + trilha ElevenLabs (ducking) + SFX sintetizados (boom, whoosh, tick)."""
 import numpy as np, subprocess, sys, os
 A = sys.argv[1]; OUT = sys.argv[2]
-SR = 48000; T = 33.4; N = int(T * SR)
+SR = 48000; T = 30.8; N = int(T * SR)
 rng = np.random.default_rng(7)
 
 
@@ -45,7 +45,10 @@ def tick():
     return st(s / np.abs(s).max())
 
 
-voice = np.zeros((N, 2), np.float32); place(voice, load('narracao_luiz.wav'), 0.0)
+vv = load('narracao_luiz.wav'); c0, c1 = int(6.262 * SR), int(8.862 * SR); f = int(.015 * SR)
+a1 = vv[:c0].copy(); a1[-f:] *= np.linspace(1, 0, f)[:, None]; a2 = vv[c1:].copy(); a2[:f] *= np.linspace(0, 1, f)[:, None]
+voice = np.zeros((N, 2), np.float32); place(voice, np.concatenate([a1, a2]), 0.0)
+R = lambda t: t if t < 6.26 else t - 2.6
 mus = load('trilha.mp3', 0, T); mus = np.pad(mus, ((0, max(0, N - len(mus))), (0, 0)))[:N]
 env = np.abs(voice).mean(1); k = int(.25 * SR); env = np.convolve(env, np.ones(k) / k, 'same')
 duck = 1 - .5 * np.clip(env / .03, 0, 1); k = int(.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
@@ -56,8 +59,8 @@ sfx = np.zeros((N, 2), np.float32)
 B, Wh, Tk = boom(), whoosh(), tick()
 place(sfx, B, .62, .55)          # torção
 place(sfx, B, 3.1, .45)          # tornozelo abre em camadas
-for t in [1.3, 23.55, 28.85]: place(sfx, Wh, t, .22)   # dissolves
-for t in [5.36, 5.54, 5.72, 12.24, 13.0, 13.68, 21.6, 22.16, 22.8, 29.7]: place(sfx, Tk, t, .12)
+for t in [1.3, 23.55, 28.85, 26.3]: place(sfx, Wh, R(t), .22)   # dissolves
+for t in [5.36, 5.54, 5.72, 12.24, 13.0, 13.68, 14.7, 21.6, 22.16, 22.8, 29.7]: place(sfx, Tk, R(t), .12)
 
 mix = voice + mus * .30 + sfx
 tmp = OUT + '.raw.wav'

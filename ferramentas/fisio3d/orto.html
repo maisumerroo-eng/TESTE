@@ -60,6 +60,7 @@ canvas{position:absolute;left:0;top:0}
   <div id="cta"><div class="p">COMENTA <b>PLANO</b></div><div class="s">e receba como funciona a avaliação</div></div>
   <div id="lg"><img src="assets/logo.png"></div>
 </div>
+<div id="plan" style="position:absolute;left:345px;top:560px;width:390px;background:#fff;border-radius:30px;box-shadow:0 14px 40px rgba(11,37,64,.2);padding:26px 30px;opacity:0;font-weight:800;color:#0b2540"><div style="font-size:34px;margin-bottom:12px">SEU PLANO</div><div class="pl" style="font-size:30px;line-height:1.7;font-weight:600"><div>✓ o que lesionou</div><div>✓ tratamento</div><div>✓ retorno</div></div></div>
 <div id="cover"><div class="t"><b>VIROU</b> O<br>TORNOZELO?</div><div class="s"><span>SÓ GELO NÃO BASTA</span></div><div class="c">Comenta <b>PLANO</b></div><img src="assets/logo.png"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
@@ -177,7 +178,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), floorM); floor.rotat
 function blob() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(20,40,70,.45)'); gr.addColorStop(1, 'rgba(20,40,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blob(), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; shadow.scale.set(1.1, .6, 1); shadow.renderOrder = 1; SA.add(shadow);
 
-function poseRun(ph, tw, healthy) {
+function poseRun(ph, tw, healthy, jmp = 0) {
   const legP = (L, p) => {
     L.th.rotation.z = .55 * Math.sin(p);
     const k = .5 + .5 * Math.sin(p + 2.3);
@@ -201,12 +202,14 @@ function poseRun(ph, tw, healthy) {
     torso.rotation.z = lerp(-.16, -.05, tw.inv);
     AR.up.rotation.x = .12 + .5 * tw.inv; AL.up.rotation.x = -.12 - .35 * tw.inv;
   }
+  if (jmp > 0) { const w = Math.sin(Math.PI * jmp); for (const L of [LR, LL]) { L.th.rotation.z = lerp(L.th.rotation.z, .75, w); L.sh.rotation.z = lerp(L.sh.rotation.z, -1.35, w); }
+    AR.up.rotation.z = lerp(AR.up.rotation.z, -1.1, w); AL.up.rotation.z = lerp(AL.up.rotation.z, -1.1, w); torso.rotation.z = lerp(-.16, -.32, w); }
   // ground contact
   pelvis.position.set(0, 1, 0); runner.updateMatrixWorld(true);
   const pts = [LR.tip, LR.heel, LL.tip, LL.heel].map(o => o.getWorldPosition(V(0, 0, 0)).y);
   let mn = Math.min(...pts);
   if (tw.w > 0) { const rf = Math.min(pts[0], pts[1]); mn = lerp(mn, rf, tw.w); }
-  pelvis.position.y = 1 - mn + .005; runner.updateMatrixWorld(true);
+  pelvis.position.y = 1 - mn + .005 + .42 * Math.sin(Math.PI * jmp); runner.updateMatrixWorld(true);
 }
 
 // ================= ANKLE (scene B) =================
@@ -275,6 +278,29 @@ const scanM = new THREE.ShaderMaterial({
     float grid=(1.-smoothstep(0.,.03,abs(fract(vU.x*10.)-.5)*.5))*.12; gl_FragColor=vec4(.1,.65,1.,(edge*.9+fill+grid)*uO*(1.-smoothstep(.97,1.,r))); }`
 });
 const scan = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), scanM); scan.rotation.x = -Math.PI / 2; scan.renderOrder = 7; ank.add(scan);
+
+
+// ---- obstaculos do retorno (cena A)
+const hurdle = new THREE.Group(); SA.add(hurdle);
+{ const pm = SM(0xffffff, .4), bm = SM(0x0a7cc2, .4);
+  for (const z of [-.45, .45]) { add(hurdle, new THREE.CylinderGeometry(.018, .018, .42, 10), pm, 0, .21, z); add(hurdle, new THREE.BoxGeometry(.22, .02, .05), pm, 0, .01, z); }
+  add(hurdle, new RoundedBoxGeometry(.04, .07, .95, 2, .01), bm, 0, .43, 0); }
+const cones = []; for (let i = 0; i < 4; i++) { const c = new THREE.Group(); SA.add(c); add(c, new THREE.ConeGeometry(.08, .22, 20), SM(0xff7a1a, .5), 0, .11, 0); add(c, new THREE.BoxGeometry(.2, .015, .2), SM(0xff7a1a, .5), 0, .007, 0); c.position.z = -.75; cones.push(c); }
+
+// ---- props da explicacao (cena B, coords do modelo do tornozelo)
+const gloveM = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: .35 });
+function hand() { const g = new THREE.Group(); add(g, new RoundedBoxGeometry(.5, .55, .16, 3, .07), gloveM, 0, 0, 0);
+  for (let i = 0; i < 4; i++) { const f = add(g, new THREE.CapsuleGeometry(.062, .28 - Math.abs(i - 1.5) * .05, 4, 12), gloveM, -.18 + i * .12, .44 - Math.abs(i - 1.5) * .03, 0); f.rotation.x = .25; }
+  const th = add(g, new THREE.CapsuleGeometry(.07, .22, 4, 12), gloveM, .3, .02, .05); th.rotation.z = -1.0; ank.add(g); return g; }
+const H1 = hand(), H2 = hand();
+const bandM = new THREE.MeshStandardMaterial({ color: 0x2fd27a, roughness: .5 });
+let band = new THREE.Mesh(new THREE.BufferGeometry(), bandM); ank.add(band);
+function dev(c) { const g = new THREE.Group(); add(g, new THREE.CapsuleGeometry(.13, .7, 6, 16), SM(0xf2f4f7, .35), 0, .5, 0); add(g, new THREE.CylinderGeometry(.16, .12, .12, 20), SM(c, .4), 0, .06, 0); ank.add(g); return g; }
+const DL = dev(0xe0303a), DT = dev(0x0a7cc2), DS = dev(0x13a1a8);
+const beam = add(ank, new THREE.CylinderGeometry(.025, .025, 1, 8), new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true }), 0, 0, 0, 8);
+const ringM = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+const rings = []; for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 8, 48), ringM(i < 3 ? 0x2f9bff : 0x18c9c9)); r.renderOrder = 8; ank.add(r); rings.push(r); }
+const LIG = V(.17, .07, .58);
 
 // ================= UI =================
 const $ = id => document.getElementById(id);
@@ -356,7 +382,9 @@ function renderAt(t) {
     const tau = runTau(t);
     const ph = tau * 2 * Math.PI * 1.45 + 1.7;
     const tw = healthy ? { w: 0, inv: 0, b: 0 } : { w: ease(seg(t, .4, .62)), inv: ease(seg(t, .55, 1.05)), b: ease(seg(t, .8, 1.4)) };
-    poseRun(ph, tw, healthy);
+    const jmp = healthy ? seg(t, 26.35, 27.05) : 0; poseRun(ph, tw, healthy, jmp > 0 && jmp < 1 ? jmp : 0);
+    hurdle.visible = healthy && t > 24.3 && t < 28.6; hurdle.position.x = (26.7 - t) * 3.2;
+    for (let i = 0; i < cones.length; i++) { const x = ((i * 2.6 - (t - 23.6) * 3.2) % 10.4 + 10.4) % 10.4 - 5.2; cones[i].position.x = x; cones[i].visible = healthy; }
     floorM.uniforms.uS.value = tau * 3.2;
     shadow.position.x = .05;
     LR.ank.getWorldPosition(ankW);
@@ -383,9 +411,35 @@ function renderAt(t) {
     const ex = t < 9.3 ? eio(seg(t, 3.05, 4.4)) : t < 15.9 ? lerp(1, .32, eio(seg(t, 9.3, 10.3))) : .32 * (1 - eio(seg(t, 15.9, 17.0)));
     const O = V(0, 1.05, 1.2);
     LB.g.position.copy(O).multiplyScalar(-ex); LM.g.position.set(0, 0, 0); LS.g.position.copy(O).multiplyScalar(ex);
-    const flex = .2 * Math.sin((t - 18.1) * 2.6) * ease(seg(t, 18.0, 18.6)) * (1 - ease(seg(t, 22.6, 23.4)));
+    const win = (a, b, f = .3) => Math.min(ease(seg(t, a, a + f)), 1 - ease(seg(t, b - f, b)));
+    const drawer = .14 * Math.sin((t - 9.5) * 7) * win(9.4, 11.0);
+    const flex = drawer + .22 * Math.sin((t - 17.4) * 3.2) * win(17.4, 18.9) + .42 * Math.sin((t - 19.8) * 3.4) * win(19.8, 21.5, .4) + .1 * Math.sin(t * 2) * win(21.5, 23.6);
     const inv0 = .32 * (1 - ease(seg(t, 3.0, 4.2))) + 0;
-    for (const L of [LB, LM, LS]) { L.foot.rotation.z = flex; L.foot.rotation.x = inv0; }
+    const circ = .22 * Math.sin((t - 17.4) * 3.2 + 1.6) * win(17.4, 18.9);
+    for (const L of [LB, LM, LS]) { L.foot.rotation.z = flex; L.foot.rotation.x = inv0 + circ; }
+    // maos: teste (9.4-11) e terapia manual (18.8-19.9)
+    const hE = win(9.3, 11.1), hM = win(18.75, 19.95);
+    H1.visible = H2.visible = hE + hM > .01;
+    if (hE > hM) { H1.position.set(-.9, -.15 + .0, .1); H1.rotation.set(0, Math.PI / 2, -1.3); H2.position.set(.2, 1.4, .1); H2.rotation.set(0, Math.PI / 2, .1);
+      H1.position.x += drawer * 1.4; }
+    else { const a = (t - 18.75) * 9; H1.position.set(.25 + .12 * Math.cos(a), .2 + .12 * Math.sin(a), 1.05); H1.rotation.set(0, 0, .3);
+      H2.position.set(-.55, .9 + .08 * Math.sin(a * 1.1), .85); H2.rotation.set(0, -.5, -.4); }
+    const hs = Math.max(hE, hM); H1.scale.setScalar(.001 + 1.6 * hs); H2.scale.setScalar(.001 + 1.6 * hs);
+    // elastico (exercicio)
+    const eB = win(19.75, 21.6); band.visible = eB > .01;
+    if (band.visible) { const toe = LB.foot.localToWorld(V(1.3, -.35, 0)); ank.worldToLocal(toe); const p0 = V(3.2, 1.6, 0);
+      band.geometry.dispose(); band.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(toe.x, toe.y, -.25), toe.clone().lerp(p0, .5).add(V(0, 0, -.1)), p0, toe.clone().lerp(p0, .5).add(V(0, 0, .1)), V(toe.x, toe.y, .25)]), 30, .035 * eB, 8); }
+    // aparelhos
+    const lg = LB.foot.localToWorld(LIG.clone().sub(V(0, .15, 0))); ank.worldToLocal(lg);
+    const dl = win(21.5, 23.7, .25), dt = win(22.1, 23.7, .25), ds = win(22.75, 23.7, .25);
+    const place = (D, k, off) => { D.visible = k > .01; D.scale.setScalar(.001 + k); const p = lg.clone().add(off.clone().multiplyScalar(1.6 - .6 * k)); D.position.copy(p); D.lookAt(lg.clone().multiplyScalar(.55).add(ank.position)); D.rotateX(-Math.PI / 2); };
+    DL.visible = dl > .01; DL.scale.setScalar(.001 + 1.5 * dl); DL.position.copy(lg).add(V(.6, .9, .9)); DL.lookAt(ank.localToWorld(lg.clone())); DL.rotateX(Math.PI / 2);
+    DT.visible = dt > .01; DT.scale.setScalar(.001 + 1.5 * dt); DT.position.copy(lg).add(V(.75, -.25, .12)); DT.rotation.set(-Math.PI / 2, 0, 0);
+    DS.visible = ds > .01; DS.scale.setScalar(.001 + 1.5 * ds); DS.position.copy(lg).add(V(-.75, -.35, .1 + .06 * Math.abs(Math.sin(t * 18)))); DS.rotation.set(-Math.PI / 2, 0, 0);
+    beam.visible = dl > .5; const bv = lg.clone().sub(DL.position); beam.position.copy(DL.position).add(bv.clone().multiplyScalar(.5)); beam.scale.set(1, bv.length(), 1);
+    beam.quaternion.setFromUnitVectors(V(0, 1, 0), bv.clone().normalize()); beam.material.opacity = .65 + .3 * Math.sin(t * 40);
+    rings.forEach((r, i) => { const isT = i < 3; const k = isT ? dt : ds; const per = isT ? .55 : .3; const ph = (((t - (isT ? 22.1 : 22.75)) / per) + i / 3) % 1;
+      r.visible = k > .2; r.position.copy(isT ? DT.position : DS.position).add(V(0, 0, .05)); r.rotation.set(0, 0, 0); r.scale.setScalar(.15 + ph * (isT ? .9 : 1.3)); r.material.opacity = (1 - ph) * k * .9; });
     ank.rotation.y = -.15 + .06 * Math.sin(t * .35);
     const heal = ease(seg(t, 16.9, 19.0));
     const c = RED.clone().lerp(BLUE, heal);
@@ -422,7 +476,7 @@ function renderAt(t) {
     labs.forEach((l, i) => {
       const [o, v, ts] = anchors[i];
       const [x, y] = proj(o.localToWorld(v.clone()), CB);
-      const k = ease(seg(t, ts - .05, ts + .3)) * (1 - ease(seg(t, 15.4, 15.8)));
+      const k = ease(seg(t, ts - .05, ts + .3)) * (1 - ease(seg(t, 14.45, 14.75)));
       const dir = i === 2 ? -1 : 1; const len = 110 * k;
       l.style.left = x + 'px'; l.style.top = y + 'px'; l.style.opacity = k;
       l.children[0].style.width = len + 'px'; l.children[0].style.left = (dir < 0 ? -len : 0) + 'px';
@@ -443,6 +497,8 @@ function renderAt(t) {
     badges.forEach(b => b.style.opacity = 0); labs.forEach(l => l.style.opacity = 0); chips.forEach(c => c.style.opacity = 0);
   }
   // --- ui
+  { const k = Math.min(eob(seg(t, 14.65, 15.0)), 1 - ease(seg(t, 15.55, 15.85))); const pe = $('plan'); pe.style.opacity = clamp(k); pe.style.transform = `scale(${.8 + .2 * clamp(k)})`;
+    [...pe.querySelectorAll('.pl div')].forEach((d, i) => d.style.opacity = ease(seg(t, 14.8 + i * .2, 15.0 + i * .2))); }
   $('hook').style.opacity = 1 - oEnd;
   setHead(t); setCaption(t);
   headEl.style.opacity = parseFloat(headEl.style.opacity || 0) * (1 - oEnd);
@@ -450,7 +506,7 @@ function renderAt(t) {
   $('phimg').style.transform = `scale(${1.04 + .05 * seg(t, 29, 33.4)})`;
   const ck = eob(seg(t, 29.65, 30.05)); $('cta').style.transform = `scale(${.85 + .15 * ck})`; $('cta').style.opacity = ck;
 }
-window.renderAt = renderAt;
+window.renderAt = v => renderAt(v < 6.26 ? v : v + 2.6);
 window.renderCover = () => { renderAt(2.45); ['hook','head','cap'].forEach(i => $(i).style.display = 'none'); badges.forEach(b => b.style.display = 'none'); $('cover').style.display = 'block'; $('cb').style.transformOrigin = '50% 60%'; $('cb').style.transform = 'translate(-10px,175px) scale(.8)'; };
-window.TOTAL = TOTAL; window.ready = true;
+window.TOTAL = 30.8; window.ready = true;
 </script></body></html>
