@@ -182,9 +182,10 @@ function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
         <StageBackdrop progress={still} />
         <HollowWord progress={still} />
         <SkullLayer progress={still} still />
+        {/* Degradê só no rodapé, curto: o chão de LED magenta continua aparecendo atrás do texto. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-background/90 via-background/60 to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-background/80 via-background/30 to-transparent md:hidden"
         />
         {ev.subtitle && <Ribbon text={ev.subtitle} progress={still} />}
         <TitleBeat ev={ev} categories={categories} progress={still} />
@@ -269,7 +270,8 @@ function TitleBeat({
               </span>
             ))}
         </h1>
-        <div className="mt-4">
+        {/* Sombra forte: no celular a data passa por cima do LED do chão. */}
+        <div className="mt-4 [text-shadow:0_1px_2px_rgb(0_0_0/95%),0_0_14px_rgb(0_0_0/85%)]">
           <MetaRow ev={ev} />
         </div>
         <div className="mt-8">
