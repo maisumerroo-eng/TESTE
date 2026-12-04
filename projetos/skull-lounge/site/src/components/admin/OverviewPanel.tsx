@@ -11,7 +11,8 @@ export function OverviewPanel({ onGo }: { onGo: (tab: "emitir" | "ingressos" | "
   const { data, error, isPending } = useQuery({
     queryKey: ["sales-overview"],
     queryFn: () => load(),
-    refetchInterval: 20_000,
+    refetchInterval: 10_000,
+    staleTime: 0, // número de caixa: sempre o do banco ao abrir a aba
   });
 
   if (isPending)
@@ -33,7 +34,7 @@ export function OverviewPanel({ onGo }: { onGo: (tab: "emitir" | "ingressos" | "
       </p>
     );
 
-  const { totals, byCategory, byDay, event } = data;
+  const { totals, byCategory, byDay, event, others } = data;
   const maxDay = Math.max(1, ...byDay.map((d) => d.people));
   const maxCat = Math.max(1, ...byCategory.map((c) => c.qty));
 
@@ -87,6 +88,14 @@ export function OverviewPanel({ onGo }: { onGo: (tab: "emitir" | "ingressos" | "
           }
         />
       </dl>
+      {others.orders > 0 && (
+        <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+          Fora desta data: {others.orders} {others.orders === 1 ? "pedido pago" : "pedidos pagos"} (
+          {formatBRL(others.revenue).replace("Grátis", "R$ 0,00")}, {others.inside} de{" "}
+          {others.people} já entraram). Não somam nos números acima porque o pedido está em outra
+          data da festa.
+        </p>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-lg border bg-card p-5">

@@ -388,6 +388,23 @@ export const getSalesOverview = createServerFn({ method: "GET" })
         coalesce(sum(amount_cents) filter (where status = 'paid' and capture_method = 'whatsapp'), 0)::int as whatsapp_revenue
       from orders where ${scope}`);
 
+    // Pedidos pagos de outra data (ex.: a data da festa mudou depois da venda). Não somam acima,
+    // mas aparecem no painel para ninguém achar que sumiram.
+    const otherScope = event.date
+      ? sql`orders.event_date is distinct from ${event.date}`
+      : sql`orders.event_date is not null`;
+    const [others] = await database.execute<{
+      orders: number;
+      people: number;
+      inside: number;
+      revenue: number;
+    }>(sql`
+      select count(*)::int as orders,
+             coalesce(sum(quantity), 0)::int as people,
+             coalesce(sum(quantity) filter (where used_at is not null), 0)::int as inside,
+             coalesce(sum(amount_cents), 0)::int as revenue
+      from orders where status = 'paid' and ${otherScope}`);
+
     const byCategory = await database.execute<{ name: string; qty: number; revenue: number }>(sql`
       select coalesce(item->>'name', item->>'type') as name,
              sum((item->>'qty')::int)::int as qty,
@@ -416,6 +433,7 @@ export const getSalesOverview = createServerFn({ method: "GET" })
         online_revenue: 0,
         whatsapp_revenue: 0,
       },
+      others: others ?? { orders: 0, people: 0, inside: 0, revenue: 0 },
       byCategory: Array.from(byCategory).map((r) => ({
         ...r,
         qty: Number(r.qty),

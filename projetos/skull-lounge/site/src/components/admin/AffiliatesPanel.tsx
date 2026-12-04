@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { refreshAdminData } from "@/lib/admin-refresh";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Copy, Gift, Link2, MessageCircle, Users } from "lucide-react";
@@ -87,7 +88,7 @@ export function AffiliatesPanel() {
     try {
       const { orderId, ticketName } = await issueReward({ data: { affiliateId } });
       await queryClient.invalidateQueries({ queryKey: ["affiliates"] });
-      await queryClient.invalidateQueries({ queryKey: ["orders"] });
+      await refreshAdminData(queryClient);
       toast.success(`${ticketName} emitido. Pedido ${orderId.slice(0, 8)}.`);
     } catch (issueError) {
       toast.error(issueError instanceof Error ? issueError.message : "Não foi possível emitir.");

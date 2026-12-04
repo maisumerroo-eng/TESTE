@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { refreshAdminData } from "@/lib/admin-refresh";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Copy, ExternalLink, MessageCircle, Minus, Plus, Ticket } from "lucide-react";
@@ -111,7 +112,7 @@ export function ManualTicketPanel() {
         eventTitle: result.event_title,
         summary,
       });
-      await qc.invalidateQueries({ queryKey: ["orders"] });
+      await refreshAdminData(qc);
       toast.success("Ingresso emitido.");
       setQty({});
       setName("");

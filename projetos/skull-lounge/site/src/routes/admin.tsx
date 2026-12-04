@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { refreshAdminData } from "@/lib/admin-refresh";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { toast } from "sonner";
@@ -227,7 +228,7 @@ function CheckIn({ orders }: { orders: Order[] }) {
     try {
       const r = await check({ data: { token } });
       setResult(r);
-      qc.invalidateQueries({ queryKey: ["orders"] });
+      refreshAdminData(qc);
     } catch {
       toast.error("Erro ao verificar");
     } finally {
@@ -462,7 +463,7 @@ function OrdersTable({ orders, error }: { orders: Order[]; error: Error | null }
                         onClick={async () => {
                           try {
                             const { result } = await recheck({ data: { id: o.id } });
-                            await qc.invalidateQueries({ queryKey: ["orders"] });
+                            await refreshAdminData(qc);
                             toast[
                               result === "paid" || result === "already_paid" ? "success" : "warning"
                             ](
@@ -497,7 +498,7 @@ function OrdersTable({ orders, error }: { orders: Order[]; error: Error | null }
                             return;
                           try {
                             await markPaid({ data: { id: o.id } });
-                            await qc.invalidateQueries({ queryKey: ["orders"] });
+                            await refreshAdminData(qc);
                             toast.success("Pedido marcado como pago.");
                           } catch (error) {
                             toast.error(
@@ -534,7 +535,7 @@ function OrdersTable({ orders, error }: { orders: Order[]; error: Error | null }
                         if (!window.confirm(aviso)) return;
                         try {
                           await cancel({ data: { id: o.id } });
-                          await qc.invalidateQueries({ queryKey: ["orders"] });
+                          await refreshAdminData(qc);
                           toast.success("Pedido apagado.");
                         } catch (error) {
                           toast.error(
