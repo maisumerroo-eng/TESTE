@@ -20,7 +20,7 @@ export function StageBackdrop({ progress }: { progress: MotionValue<number> }) {
         aria-hidden="true"
         fetchPriority="high"
         style={{ scale }}
-        className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
+        className="absolute inset-0 h-full w-full object-cover object-[62%_50%] will-change-transform"
       />
       <motion.div
         aria-hidden="true"
@@ -41,7 +41,7 @@ export function HollowWord({ progress }: { progress: MotionValue<number> }) {
       viewBox="0 0 1000 300"
       preserveAspectRatio="xMinYMid meet"
       style={{ x, opacity }}
-      className="pointer-events-none absolute left-[1%] top-[13%] h-[50%] w-[115%] md:top-[11%] md:h-[60%]"
+      className="pointer-events-none absolute left-[1%] top-[13%] will-change-transform h-[50%] w-[115%] md:top-[11%] md:h-[60%]"
     >
       <text
         x="0"
@@ -100,7 +100,7 @@ export function SkullLayer({ progress }: { progress: MotionValue<number> }) {
   if (!ready) return null;
   return (
     <Suspense fallback={null}>
-      <SkullScene progress={progress} className="pointer-events-none absolute inset-0" />
+      <SkullScene progress={progress} className="pointer-events-none absolute inset-0 [transform:translateZ(0)]" />
     </Suspense>
   );
 }

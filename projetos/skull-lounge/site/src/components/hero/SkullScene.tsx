@@ -158,7 +158,7 @@ export default function SkullScene({ progress, className }: Props) {
     } catch {
       return; // sem WebGL: fica só o fundo e o texto
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -187,9 +187,9 @@ export default function SkullScene({ progress, className }: Props) {
     key.position.set(4, 5, 4);
     scene.add(key, new THREE.AmbientLight("#2a1a14", 0.5));
     // Magenta raspando a borda direita (como no board) e violeta por baixo, vindo do LED.
-    const pink = new THREE.PointLight(MAGENTA, 30, 9, 1.6);
+    const pink = new THREE.PointLight(MAGENTA, 11, 7, 2);
     pink.position.set(3.4, 0.8, -2.6);
-    const pinkLow = new THREE.PointLight("#FF3D9A", 8, 7, 1.6);
+    const pinkLow = new THREE.PointLight("#FF3D9A", 3, 6, 2);
     pinkLow.position.set(1.2, -2.4, 1.6);
     const violet = new THREE.PointLight("#8A4DFF", 9, 10, 1.8);
     violet.position.set(-3, -1.6, -1.5);
@@ -201,12 +201,12 @@ export default function SkullScene({ progress, className }: Props) {
 
     // Metal dourado laqueado: base de latão com verniz brilhante por cima que pega os LEDs.
     const brass = new THREE.MeshPhysicalMaterial({
-      color: "#9C6B22",
+      color: "#7A5219",
       metalness: 1,
       roughness: 0.12,
       clearcoat: 1,
       clearcoatRoughness: 0.05,
-      envMapIntensity: 1.15,
+      envMapIntensity: 0.85,
       emissive: GOLD,
       emissiveIntensity: 0.02,
     });
@@ -247,9 +247,9 @@ export default function SkullScene({ progress, className }: Props) {
 
     // Pós-processamento: bloom de verdade no neon e nos reflexos magenta, mantendo o fundo
     // transparente (o bloom do three apaga o alfa; o passe final recompõe a partir da cena salva).
-    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: mobile ? 0 : 4 });
     const composer = new EffectComposer(renderer, target);
-    composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.5));
+    composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 0.85 : 1.5));
     const base = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
     const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.12, 0.95);
     // Halo curto, colado no neon: tira o peso dos mips largos (senão vira névoa na tela toda).
@@ -336,16 +336,21 @@ export default function SkullScene({ progress, className }: Props) {
     let p = progress.get();
     const unsub = progress.on("change", (v) => (p = v));
 
-    const frame = () => {
+    // Celular: 30 quadros por segundo bastam e deixam a rolagem lisa.
+    let last = 0;
+    const minGap = mobile ? 1000 / 31 : 0;
+    const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
+      if (now - last < minGap) return;
+      last = now;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
       t += Math.min(clock.getDelta(), 1 / 30);
       const intro = easeOut(t / INTRO);
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
       // mola sub-amortecida: passa um pouco e assenta
-      const dt = 1 / 60;
+      const dt = mobile ? 1 / 30 : 1 / 60;
       nudge.v += (-60 * nudge.a - 9 * nudge.v) * dt;
       nudge.a += nudge.v * dt;
 
