@@ -25,7 +25,8 @@ Atuar como **criador master de copy e gancho**: textos curtos, afiados, com cara
 ## Fatos da festa (confirmados)
 - Nome: **SKULL — Lounge & Nightclub**. Slogan: "A festa mais insana do ano".
 - Data: **sexta-feira, 11/12**. Local: **Espaço Terraço, Goiânia** (terraço com vista pra cidade).
-- Instagram: **@skull.lounge**. Ingresso/lista: "link na bio".
+- Instagram: **@skull.lounge**. Ingressos: **Masculino R$ 40 / Feminino R$ 20**, site **skullingresso.vercel.app** (QR Code na hora) ou com ADM. Não fazem devolução.
+- Grupo do WhatsApp "SKULL // GYN": tom com MUITO emoji, títulos em caixa alta entre emojis, blocos curtos, urgência ("últimos ingressos"), preço e site no fim.
 - Estrutura: terraço aberto (mesas retiradas), área coberta, bar com balcão de granito,
   **som residencial** (caixa com LED), vão montar **lounge**.
 - Regras: proibido arma branca/faca e arma de fogo; sem futebol/torcida organizada; sem nome na lista
