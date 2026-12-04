@@ -192,17 +192,27 @@ function MobileHero({ ev, categories }: { ev: PublicEvent; categories: TicketCat
   return (
     <>
       <MobileSplash title={ev.title} done={skullReady} />
-      <section aria-label={ev.title} className="relative h-svh overflow-hidden">
-        <StageBackdrop progress={still} />
-        <HollowWord progress={still} />
-        <SkullLayer progress={still} still eager onReady={() => setSkullReady(true)} />
+      <section
+        aria-label={ev.title}
+        className={`relative h-svh overflow-hidden ${skullReady ? "hero-reveal" : ""}`}
+      >
+        {/* Entrada em camadas quando a tela de carregamento abre: palco, caveira, depois o texto. */}
+        <div data-reveal="zoom" className="absolute inset-0">
+          <StageBackdrop progress={still} />
+          <HollowWord progress={still} />
+        </div>
+        <div data-reveal="rise" className="pointer-events-none absolute inset-0 [--d:180ms]">
+          <SkullLayer progress={still} still eager onReady={() => setSkullReady(true)} />
+        </div>
         {/* Degradê só no rodapé, curto: o chão de LED magenta continua aparecendo atrás do texto. */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-background/80 via-background/30 to-transparent md:hidden"
         />
         {ev.subtitle && <Ribbon text={ev.subtitle} progress={still} />}
-        <TitleBeat ev={ev} categories={categories} progress={still} />
+        <div data-reveal="rise" className="pointer-events-none absolute inset-0 [--d:380ms]">
+          <TitleBeat ev={ev} categories={categories} progress={still} />
+        </div>
       </section>
       <section className="site-x space-y-12 py-16">
         <p className="font-display text-[clamp(2.2rem,7vw,5.5rem)] font-bold leading-[1.02] text-ivory">

@@ -253,6 +253,26 @@
   animation: brand-breathe 2.2s ease-in-out infinite;
 }
 
+/* Hero do celular entrando quando a tela de carregamento abre (só opacidade e transform). */
+@keyframes hero-zoom {
+  from {
+    opacity: 0.35;
+    transform: scale(1.12);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+.hero-reveal [data-reveal="zoom"] {
+  animation: hero-zoom 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-reveal [data-reveal="rise"] {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
 /* Rede de segurança da tela de carregamento: se o JavaScript não rodar, ela some sozinha. */
 @keyframes splash-failsafe {
   to {
