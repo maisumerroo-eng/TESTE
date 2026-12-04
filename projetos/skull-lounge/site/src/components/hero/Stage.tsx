@@ -141,7 +141,7 @@ export function MobileSplash({ title, done }: { title: string; done: boolean }) 
   // Saída: a tela fecha num círculo que encolhe até a caveira do logo (íris), revelando a hero.
   return (
     <div
-      className={`animate-splash-failsafe fixed inset-0 z-[95] grid place-items-center bg-background transition-[clip-path] duration-[850ms] ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:circle(150%_at_50%_45%)] md:hidden ${done ? "pointer-events-none [clip-path:circle(0%_at_50%_45%)]" : ""}`}
+      className={`animate-splash-failsafe fixed inset-0 z-[95] grid place-items-center bg-background transition-[clip-path] duration-[850ms] ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:circle(150%_at_50%_45%)] ${done ? "pointer-events-none [clip-path:circle(0%_at_50%_45%)]" : ""}`}
     >
       <div
         className={`transition-[opacity,transform] duration-500 ease-out ${done ? "scale-75 opacity-0" : ""}`}

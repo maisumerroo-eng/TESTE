@@ -160,21 +160,7 @@ function MetaRow({ ev }: { ev: PublicEvent }) {
 }
 
 function Hero({ ev, categories }: { ev: PublicEvent; categories: TicketCategory[] }) {
-  // O servidor não sabe a preferência do visitante: renderiza a versão animada e, depois de
-  // montar, troca para a estática se o visitante pediu menos movimento.
-  const [mounted, setMounted] = useState(false);
-  // Animação de rolagem (palco preso, caveira que entra e gira) só no computador. O celular
-  // recebe uma hero leve que rola normal: a primeira tela é a mesma, então a troca não pisca.
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  if (desktop) return <ScrollHero ev={ev} categories={categories} />;
+  // PC e celular usam a mesma hero leve: loading, caveira com balanço e rolagem normal.
   return <MobileHero ev={ev} categories={categories} />;
 }
 
