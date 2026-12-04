@@ -115,40 +115,43 @@ const RED = new THREE.Color(0xff2d2d), BLUE = new THREE.Color(0x1f95ff);
 function add(par, geo, mat, x = 0, y = 0, z = 0, ro) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (mat.transparent) m.renderOrder = 2; if (ro !== undefined) m.renderOrder = ro; par.add(m); return m; }
 
 // ================= RUNNER (scene A) =================
-const gBody = glass(0xdcebf8, 0x2f6fa8, .10, .78, 2.0);
+const gBody = glass(0xdcebf8, 0x2f6fa8, .12, .8, 2.0);
+const SM = (c, r = .6) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const skinM = SM(0xc68863, .55), shirtM = SM(0x13a1a8, .7), shortM = SM(0x1c2a48, .75), shoeM = SM(0xf4f5f7, .5), soleM = SM(0x0a7cc2, .5), hairM = SM(0x2a1b12, .8), sockM = SM(0xffffff, .8);
 const runner = new THREE.Group(); SA.add(runner);
 const pelvis = new THREE.Group(); runner.add(pelvis);
-add(pelvis, new THREE.SphereGeometry(1, 28, 20), gBody).scale.set(.15, .13, .19);
-const pb = add(pelvis, new THREE.TorusGeometry(.1, .024, 8, 28), boneM); pb.rotation.x = Math.PI / 2; pb.scale.set(1, 1.35, 1);
+add(pelvis, new THREE.SphereGeometry(1, 28, 20), shortM).scale.set(.15, .13, .19);
 const torso = new THREE.Group(); torso.position.y = .05; pelvis.add(torso);
-add(torso, new THREE.CapsuleGeometry(.15, .26, 8, 24), gBody, 0, .27, 0).scale.set(1, 1, 1.3);
-add(torso, new THREE.SphereGeometry(1, 28, 20), gBody, 0, .44, 0).scale.set(.15, .16, .22);
-add(torso, new THREE.CylinderGeometry(.02, .024, .62, 8), boneM, -.05, .31, 0);
-for (let i = 0; i < 4; i++) { const r = add(torso, new THREE.TorusGeometry(.115 - i * .006, .011, 6, 24, Math.PI * 1.5), boneM, .0, .32 + i * .055, 0); r.rotation.x = Math.PI / 2; r.rotation.z = Math.PI * .25 + Math.PI; r.scale.set(1, 1.35, 1); }
-add(torso, new THREE.CapsuleGeometry(.05, .06, 6, 16), gBody, 0, .6, 0);
-const headG = add(torso, new THREE.SphereGeometry(1, 32, 24), gBody, .02, .75, 0); headG.scale.set(.115, .13, .105);
-add(torso, new THREE.SphereGeometry(.082, 20, 16), boneM, .015, .765, 0);
-add(torso, new THREE.SphereGeometry(1, 16, 12), boneM, .055, .7, 0).scale.set(.045, .03, .05);
-function limb(par, len, r, br, glassM = gBody) {
+add(torso, new THREE.CapsuleGeometry(.14, .22, 8, 24), shirtM, 0, .25, 0).scale.set(1, 1, 1.25);
+add(torso, new THREE.SphereGeometry(1, 28, 20), shirtM, .01, .44, 0).scale.set(.15, .15, .23);
+add(torso, new THREE.CapsuleGeometry(.05, .06, 6, 16), skinM, .01, .6, 0);
+const headG = add(torso, new THREE.SphereGeometry(1, 32, 24), skinM, .02, .75, 0); headG.scale.set(.105, .125, .1);
+const hair = add(torso, new THREE.SphereGeometry(1, 32, 24, 0, Math.PI * 2, 0, Math.PI * .55), hairM, .0, .77, 0); hair.scale.set(.112, .13, .107); hair.rotation.z = .35;
+add(torso, new THREE.SphereGeometry(1, 12, 10), skinM, .118, .745, 0).scale.set(.022, .03, .02);
+for (const z of [-1, 1]) add(torso, new THREE.SphereGeometry(1, 12, 10), skinM, .0, .75, .1 * z).scale.set(.02, .032, .015);
+function limb(par, len, r, br, m = skinM, xray = false) {
   const g = new THREE.Group(); par.add(g);
-  add(g, new THREE.CapsuleGeometry(r, len - r, 6, 20), glassM, 0, -len / 2, 0);
-  add(g, new THREE.CylinderGeometry(br, br * 1.1, len * .92, 8), boneM, 0, -len / 2, 0);
+  add(g, new THREE.CapsuleGeometry(r, len - r, 6, 20), xray ? gBody : m, 0, -len / 2, 0);
+  if (xray) add(g, new THREE.CylinderGeometry(br, br * 1.1, len * .92, 8), boneM, 0, -len / 2, 0);
   const end = new THREE.Group(); end.position.y = -len; g.add(end); return { g, end };
 }
 function leg(side) {
+  const xr = side > 0;
   const hip = new THREE.Group(); hip.position.set(0, -.04, .1 * side); pelvis.add(hip);
-  const th = limb(hip, .44, .072, .022); const sh = limb(th.end, .43, .055, .018);
+  const th = limb(hip, .44, .074, .022, skinM);
+  add(th.g, new THREE.CylinderGeometry(.088, .095, .2, 20), shortM, 0, -.08, 0);
+  const sh = limb(th.end, .43, .055, .018, skinM, xr);
   const ank = new THREE.Group(); sh.end.add(ank);
   const foot = new THREE.Group(); ank.add(foot);
-  const fg = add(foot, new THREE.CapsuleGeometry(.045, .16, 6, 16), gBody, .06, -.035, 0); fg.rotation.z = Math.PI / 2;
-  add(foot, new RoundedBoxGeometry(.18, .03, .06, 2, .012), boneM, .06, -.04, 0);
-  add(foot, new THREE.SphereGeometry(.03, 12, 10), boneM, 0, -.005, 0);
-  const tip = new THREE.Object3D(); tip.position.set(.15, -.08, 0); foot.add(tip);
-  const heel = new THREE.Object3D(); heel.position.set(-.03, -.08, 0); foot.add(heel);
-  let lig = null;
-  if (side > 0) {
+  const fg = add(foot, new THREE.CapsuleGeometry(.05, .16, 6, 16), xr ? gBody : shoeM, .06, -.04, 0); fg.rotation.z = Math.PI / 2; fg.scale.set(1, 1, 1.15);
+  add(foot, new RoundedBoxGeometry(.27, .025, .1, 2, .01), soleM, .06, -.085, 0);
+  if (!xr) add(foot, new THREE.CylinderGeometry(.05, .05, .05, 16), sockM, 0, .01, 0);
+  if (xr) { add(foot, new RoundedBoxGeometry(.18, .03, .06, 2, .012), boneM, .06, -.04, 0); add(foot, new THREE.SphereGeometry(.03, 12, 10), boneM, 0, -.005, 0); }
+  const tip = new THREE.Object3D(); tip.position.set(.17, -.1, 0); foot.add(tip);
+  const heel = new THREE.Object3D(); heel.position.set(-.06, -.1, 0); foot.add(heel);
+  if (xr) {
     const cur = new THREE.CatmullRomCurve3([V(-.01, .01, .045), V(.02, -.015, .05), V(.05, -.035, .045)]);
-    lig = add(foot, new THREE.TubeGeometry(cur, 12, .011, 8), ligM, 0, 0, 0, 3);
+    add(foot, new THREE.TubeGeometry(cur, 12, .011, 8), ligM, 0, 0, 0, 3);
     glowA.position.set(.02, -.015, .06); glowA.scale.set(.22, .22, .22); glowA.renderOrder = 5; foot.add(glowA);
   }
   return { th: th.g, sh: sh.g, ank, foot, tip, heel };
@@ -156,8 +159,10 @@ function leg(side) {
 const LR = leg(1), LL = leg(-1);
 function arm(side) {
   const sh = new THREE.Group(); sh.position.set(0, .5, .21 * side); torso.add(sh);
-  const up = limb(sh, .29, .048, .016); const fo = limb(up.end, .26, .04, .013);
-  add(fo.end, new THREE.SphereGeometry(.045, 14, 12), gBody);
+  const up = limb(sh, .29, .05, .016);
+  add(up.g, new THREE.CapsuleGeometry(.062, .06, 6, 16), shirtM, 0, -.04, 0);
+  const fo = limb(up.end, .26, .042, .013);
+  add(fo.end, new THREE.SphereGeometry(.048, 14, 12), skinM).scale.set(1, 1.2, .8);
   return { up: up.g, fo: fo.g };
 }
 const AR = arm(1), AL = arm(-1);
@@ -251,7 +256,7 @@ const tendM = new THREE.MeshStandardMaterial({ color: 0xf0a090, roughness: .45, 
   add(f, new THREE.TubeGeometry(per2, 20, .05, 10), tendM, 0, 0, 0, 1);
 }
 // skin layer
-const gSkin = glass(0xe4f0fb, 0x2b6aa3, .07, .8, 2.2);
+const gSkin = glass(0xe9bb98, 0xa5643f, .30, .62, 1.8);
 {
   const s = LS;
   add(s.leg, new THREE.CapsuleGeometry(.66, 1.05, 8, 32), gSkin, -.1, 1.6, 0).scale.set(1.05, 1, .92);
@@ -336,9 +341,9 @@ const ACAM = [
   [23.9, [4.4, 1.6, 7.4], [0.25, -0.16, 0.06]],
 ];
 const RCAM = [
-  [0, [4.4, 1.35, 5.6], [.05, .62, 0]],
-  [.5, [3.8, 1.2, 4.9], [.1, .58, 0]],
-  [1.05, [3.6, 1.15, 4.6], [.1, .55, 0]],
+  [0, [4.4, 1.45, 5.6], [.05, .78, 0]],
+  [.5, [4.7, 1.35, 6.1], [.1, .8, 0]],
+  [1.05, [4.5, 1.3, 5.8], [.1, .76, 0]],
 ];
 function renderAt(t) {
   // --- crossfades
@@ -363,13 +368,13 @@ function renderAt(t) {
     if (!healthy) {
       keyCam(RCAM, t, CA);
       const k = eio(seg(t, .95, 1.75));
-      const p0 = CA.position.clone(), q0 = V(.1, .55, 0);
+      const p0 = CA.position.clone(), q0 = V(.1, .7, 0);
       const p1 = ankW.clone().add(V(.75, .3, 1.15)), q1 = ankW.clone().add(V(.03, -.12, .02));
       CA.position.copy(p0.lerp(p1, k)); CA.lookAt(q0.lerp(q1, k));
     } else {
       const a = .9 + (t - 23.6) * .09;
-      const r = lerp(7.2, 6.4, ease(seg(t, 23.6, 29)));
-      CA.position.set(Math.sin(a) * r, 1.3, Math.cos(a) * r); CA.lookAt(0, .55, 0);
+      const r = lerp(8.2, 7.4, ease(seg(t, 23.6, 29)));
+      CA.position.set(Math.sin(a) * r, 1.3, Math.cos(a) * r); CA.lookAt(0, .8, 0);
     }
     $('ca').style.opacity = oA * (1 - oEnd); RA.render(SA, CA);
   } else $('ca').style.opacity = 0;
