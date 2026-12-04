@@ -187,7 +187,7 @@ export default function SkullScene({ progress, className }: Props) {
     key.position.set(4, 5, 4);
     scene.add(key, new THREE.AmbientLight("#2a1a14", 0.5));
     // Magenta raspando a borda direita (como no board) e violeta por baixo, vindo do LED.
-    const pink = new THREE.PointLight(MAGENTA, 18, 9, 1.6);
+    const pink = new THREE.PointLight(MAGENTA, 30, 9, 1.6);
     pink.position.set(3.4, 0.8, -2.6);
     const pinkLow = new THREE.PointLight("#FF3D9A", 8, 7, 1.6);
     pinkLow.position.set(1.2, -2.4, 1.6);
@@ -196,6 +196,7 @@ export default function SkullScene({ progress, className }: Props) {
     scene.add(pink, pinkLow, violet);
 
     const lines = skullPolylines();
+    const skullBottom = Math.min(...lines.flat().map(([, y]) => y)) - 0.0375; // base da tira mais baixa
     const skull = new THREE.Group();
 
     // Metal dourado laqueado: base de latão com verniz brilhante por cima que pega os LEDs.
@@ -210,10 +211,10 @@ export default function SkullScene({ progress, className }: Props) {
       emissiveIntensity: 0.02,
     });
     const neonMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE08A").multiplyScalar(3.2),
+      color: new THREE.Color("#FFE08A").multiplyScalar(4.2),
     });
     const eyeMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE3A0").multiplyScalar(1.9),
+      color: new THREE.Color("#FFE3A0").multiplyScalar(2.6),
       transparent: true,
       opacity: 0.95,
       side: THREE.DoubleSide,
@@ -222,7 +223,7 @@ export default function SkullScene({ progress, className }: Props) {
 
     const geoms = [
       barGeometry(lines, 0.075, 0.16), // tiras de latão
-      tubeGeometry(lines, 0.012, 0.082), // tubo de neon na face da frente
+      tubeGeometry(lines, 0.016, 0.082), // tubo de neon na face da frente
       eyeGeometry(lines),
     ];
     const body = new THREE.Mesh(geoms[0], brass);
@@ -250,9 +251,9 @@ export default function SkullScene({ progress, className }: Props) {
     const composer = new EffectComposer(renderer, target);
     composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.5));
     const base = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
-    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0, 1.6);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.12, 0.95);
     // Halo curto, colado no neon: tira o peso dos mips largos (senão vira névoa na tela toda).
-    bloom.compositeMaterial.uniforms["bloomFactors"]!.value = [1, 0.55, 0.2, 0, 0];
+    bloom.compositeMaterial.uniforms["bloomFactors"]!.value = [1, 0.6, 0.22, 0, 0];
     const keepAlpha = new ShaderPass({
       uniforms: { tDiffuse: { value: null }, tBase: { value: base.texture } },
       vertexShader:
@@ -295,7 +296,8 @@ export default function SkullScene({ progress, className }: Props) {
         layout.y = visibleH * 0.2;
         layout.yaw = -0.42; // centralizada e de frente ela parece chapada: um giro leve mostra a profundidade
       }
-      layout.pedestalY = layout.y - layout.scale * 1.1;
+      // Topo do pedestal logo abaixo da base da caveira (com folga para o balanço de 0,04).
+      layout.pedestalY = layout.y + skullBottom * layout.scale - 0.06 - 0.12 * layout.scale * 0.95;
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -308,6 +310,20 @@ export default function SkullScene({ progress, className }: Props) {
       pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
+
+    // Toque na caveira: uma giradinha de leve (mola) que mostra a lateral e volta.
+    const nudge = { a: 0, v: 0 };
+    const probe = new THREE.Vector3();
+    const onTap = (e: PointerEvent) => {
+      const rect = host.getBoundingClientRect();
+      probe.copy(skull.position).project(camera);
+      const sx = rect.left + ((probe.x + 1) / 2) * rect.width;
+      const sy = rect.top + ((1 - probe.y) / 2) * rect.height;
+      const reach = (skull.scale.x / camera.position.z) * rect.height * 1.6;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > reach) return;
+      nudge.v += (e.clientX < sx ? 1 : -1) * 7;
+    };
+    window.addEventListener("pointerdown", onTap, { passive: true });
 
     let visible = true;
     const io = new IntersectionObserver(([entry]) => (visible = !!entry?.isIntersecting));
@@ -328,6 +344,10 @@ export default function SkullScene({ progress, className }: Props) {
       const intro = easeOut(t / INTRO);
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
+      // mola sub-amortecida: passa um pouco e assenta
+      const dt = 1 / 60;
+      nudge.v += (-60 * nudge.a - 9 * nudge.v) * dt;
+      nudge.a += nudge.v * dt;
 
       // Scroll: no meio da seção a caveira vai para o centro, cresce e gira; no fim recua.
       const toCenter = easeOut(ramp(p, 0.22, 0.5));
@@ -347,7 +367,8 @@ export default function SkullScene({ progress, className }: Props) {
         lerp(-Math.PI * 2.75, 0, intro) +
         (layout.yaw + Math.sin(t * 0.55) * (layout.yaw ? 0.3 : 0.22)) * intro +
         pointer.x * 0.35 +
-        spinEase * Math.PI * 2;
+        spinEase * Math.PI * 2 +
+        nudge.a;
       skull.rotation.x = pointer.y * 0.12 + lerp(0.25, 0, intro);
       skull.rotation.z = lerp(0.35, 0, intro);
 
@@ -372,6 +393,7 @@ export default function SkullScene({ progress, className }: Props) {
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onTap);
       geoms.forEach((g) => g.dispose());
       [brass, neonMat, eyeMat, pedestalMat].forEach((m) => m.dispose());
       pedestalGeo.dispose();
