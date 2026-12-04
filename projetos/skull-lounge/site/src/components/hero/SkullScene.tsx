@@ -7,7 +7,6 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { SavePass } from "three/examples/jsm/postprocessing/SavePass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
@@ -211,10 +210,10 @@ export default function SkullScene({ progress, className }: Props) {
       emissiveIntensity: 0.02,
     });
     const neonMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE08A").multiplyScalar(4.2),
+      color: new THREE.Color("#FFD27A").multiplyScalar(1.7),
     });
     const eyeMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#FFE3A0").multiplyScalar(2.6),
+      color: new THREE.Color("#FFC45C").multiplyScalar(2.1),
       transparent: true,
       opacity: 0.95,
       side: THREE.DoubleSide,
@@ -231,6 +230,16 @@ export default function SkullScene({ progress, className }: Props) {
     const eyes = new THREE.Mesh(geoms[2], eyeMat);
     eyes.position.z = 0.02;
     skull.add(body, neon, eyes);
+    // Lâmpada dentro de cada órbita: o latão em volta dos olhos acende por dentro.
+    const half = lines.length >> 1;
+    const eyeLights = [lines[4]!, lines[half + 4]!].map((pl) => {
+      const cx = pl.reduce((a, [x]) => a + x, 0) / pl.length;
+      const cy = pl.reduce((a, [, y]) => a + y, 0) / pl.length;
+      const l = new THREE.PointLight("#FFB24A", 0, 1.6, 2);
+      l.position.set(cx, cy, -0.02);
+      skull.add(l);
+      return l;
+    });
     scene.add(skull);
 
     // Pedestal preto brilhante onde a caveira pousa.
@@ -245,34 +254,64 @@ export default function SkullScene({ progress, className }: Props) {
     const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
     scene.add(pedestal);
 
-    // Pós-processamento: bloom de verdade no neon e nos reflexos magenta, mantendo o fundo
-    // transparente (o bloom do three apaga o alfa; o passe final recompõe a partir da cena salva).
-    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: mobile ? 0 : 4 });
+    // Brilho seletivo (técnica de jogo): um passe só com o que é luz (neon e olhos), com latão e
+    // pedestal pintados de preto para tapar o brilho de trás. O halo sai em HDR, então cresce com a
+    // intensidade: linhas com halo curto, olhos com halo forte. Depois soma por cima da cena normal.
+    const BLACK = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    // No passe de brilho cada fonte tem a própria força: linhas quase nada, olhos fortes.
+    const neonGlow = new THREE.MeshBasicMaterial({
+      color: new THREE.Color("#FFB347").multiplyScalar(0.9),
+    });
+    const eyeGlow = new THREE.MeshBasicMaterial({
+      color: new THREE.Color("#FFB347").multiplyScalar(5),
+      transparent: true,
+    });
+    const glowComposer = new EffectComposer(
+      renderer,
+      new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }),
+    );
+    glowComposer.renderToScreen = false;
+    glowComposer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 0.5 : 0.85));
+    glowComposer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.7, 0.1, 0);
+    bloom.compositeMaterial.uniforms["bloomFactors"]!.value = [1, 0.55, 0.2, 0.05, 0];
+    glowComposer.addPass(bloom);
+
+    const target = new THREE.WebGLRenderTarget(1, 1, {
+      type: THREE.HalfFloatType,
+      samples: mobile ? 0 : 4,
+    });
     const composer = new EffectComposer(renderer, target);
-    composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 0.85 : 1.5));
-    const base = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
-    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.12, 0.95);
-    // Halo curto, colado no neon: tira o peso dos mips largos (senão vira névoa na tela toda).
-    bloom.compositeMaterial.uniforms["bloomFactors"]!.value = [1, 0.6, 0.22, 0, 0];
-    const keepAlpha = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, tBase: { value: base.texture } },
+    composer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.5));
+    composer.addPass(new RenderPass(scene, camera));
+    const mixGlow = new ShaderPass({
+      uniforms: { tDiffuse: { value: null }, tGlow: { value: null } },
       vertexShader:
         "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: `uniform sampler2D tDiffuse; uniform sampler2D tBase; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tDiffuse; uniform sampler2D tGlow; varying vec2 vUv;
         void main(){
-          vec4 lit = texture2D(tDiffuse, vUv);
-          vec4 src = texture2D(tBase, vUv);
-          vec3 halo = max(lit.rgb - src.rgb - 0.008, 0.0);
-          float a = clamp(max(src.a, pow(max(halo.r, max(halo.g, halo.b)), 0.4545)), 0.0, 1.0);
-          gl_FragColor = vec4(lit.rgb, a);
+          vec4 base = texture2D(tDiffuse, vUv);
+          vec3 glow = texture2D(tGlow, vUv).rgb;
+          float g = clamp(max(glow.r, max(glow.g, glow.b)), 0.0, 1.0);
+          gl_FragColor = vec4(base.rgb + glow, max(base.a, g * 0.3)); // halo soma luz, quase não tapa o fundo
         }`,
     });
-    keepAlpha.uniforms["tBase"]!.value = base.texture; // o ShaderPass clona os uniforms
-    composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new SavePass(base));
-    composer.addPass(bloom);
-    composer.addPass(keepAlpha);
+    mixGlow.uniforms["tGlow"]!.value = bloom.renderTargetsHorizontal[0]!.texture;
+    composer.addPass(mixGlow);
     composer.addPass(new OutputPass());
+    const renderFrame = () => {
+      const solid = [body, pedestal] as THREE.Mesh[];
+      solid.forEach((m) => (m.material = BLACK));
+      eyeGlow.opacity = eyeMat.opacity;
+      neon.material = neonGlow;
+      eyes.material = eyeGlow;
+      glowComposer.render();
+      neon.material = neonMat;
+      eyes.material = eyeMat;
+      body.material = brass;
+      pedestal.material = pedestalMat;
+      composer.render();
+    };
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
     const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33, yaw: 0 };
@@ -281,6 +320,7 @@ export default function SkullScene({ progress, className }: Props) {
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
       composer.setSize(w, h);
+      glowComposer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       const visibleH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
@@ -378,7 +418,12 @@ export default function SkullScene({ progress, className }: Props) {
       skull.rotation.z = lerp(0.35, 0, intro);
 
       // Olhos pulsam a 120 bpm.
-      eyeMat.opacity = (0.72 + 0.23 * (0.5 + 0.5 * Math.sin(t * Math.PI * 4))) * intro;
+      const beat = 0.5 + 0.5 * Math.sin(t * Math.PI * 4);
+      eyeMat.opacity = (0.72 + 0.23 * beat) * intro;
+      for (const l of eyeLights) {
+        l.intensity = (2.2 + 1.2 * beat) * intro;
+        l.distance = 0.9 * s; // alcance acompanha o tamanho: só ilumina o latão em volta da órbita
+      }
 
       // O pedestal fica no lugar; quando a caveira sai para o centro, ele some.
       pedestal.position.set(layout.x, layout.pedestalY, 0);
@@ -388,7 +433,7 @@ export default function SkullScene({ progress, className }: Props) {
       pedestalMat.transparent = toCenter > 0;
       pedestalMat.opacity = 1 - toCenter;
 
-      composer.render();
+      renderFrame();
     };
     raf = requestAnimationFrame(frame);
 
@@ -406,7 +451,10 @@ export default function SkullScene({ progress, className }: Props) {
       pmrem.dispose();
       composer.dispose();
       bloom.dispose();
-      base.dispose();
+      glowComposer.dispose();
+      BLACK.dispose();
+      neonGlow.dispose();
+      eyeGlow.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
