@@ -403,7 +403,10 @@ export default function SkullScene({
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
     const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33, yaw: 0 };
+    // Versão parada: 3D estático, desenha só ao abrir e quando a tela muda de tamanho.
+    let staticFrames = 2;
     const resize = () => {
+      staticFrames = 2;
       const w = host.clientWidth || 1;
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
@@ -482,9 +485,13 @@ export default function SkullScene({
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
+      if (still) {
+        if (staticFrames <= 0) return;
+        staticFrames--;
+      }
       const rolling = now - scrolledAt < 250;
       if (now - last < minGap) return;
-      if ((mobile || still) && rolling) return;
+      if (mobile && !still && rolling) return;
       last = now;
       p = mobile ? lerp(p, target, 0.35) : target;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
