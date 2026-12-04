@@ -12,7 +12,7 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { skullPolylines } from "./skull-lines";
 
-/** still: versão do celular. Sem entrada e sem scroll; parada, só gira de leve ao tocar. */
+/** still: versão do celular. Sem entrada e sem scroll; só um balanço lento e a giradinha ao tocar. */
 type Props = {
   progress: MotionValue<number>;
   className?: string;
@@ -373,8 +373,6 @@ export default function SkullScene({ progress, className, still = false, onReady
     const renderFrame = () => (post ? post.render() : renderer.render(scene, camera));
 
     // Layout por proporção da tela: no desktop a caveira fica à direita do título; no celular, acima.
-    // Versão parada: só desenha quando algo muda (primeiros quadros, resize, toque).
-    let dirty = 3;
     const layout = { x: 1.6, y: 0.05, scale: 1, pedestalY: -1.33, yaw: 0 };
     const resize = () => {
       const w = host.clientWidth || 1;
@@ -382,7 +380,6 @@ export default function SkullScene({ progress, className, still = false, onReady
       renderer.setSize(w, h, false);
       post?.setSize(w, h);
       camera.aspect = w / h;
-      dirty = 2;
       camera.updateProjectionMatrix();
       const visibleH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
       const visibleW = visibleH * camera.aspect;
@@ -430,7 +427,11 @@ export default function SkullScene({ progress, className, still = false, onReady
     // logo que o dedo para, deslizando até a posição certa (sem salto).
     let scrolledAt = -1e9;
     const onScroll = () => (scrolledAt = performance.now());
-    if (mobile && !still) window.addEventListener("scroll", onScroll, { passive: true });
+    if (mobile) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      // O dedo encostou: pode ser começo de rolagem, então libera a GPU já.
+      window.addEventListener("touchstart", onScroll, { passive: true });
+    }
 
     let visible = true;
     const io = new IntersectionObserver(([entry]) => (visible = !!entry?.isIntersecting));
@@ -446,25 +447,22 @@ export default function SkullScene({ progress, className, still = false, onReady
 
     // Celular: 30 quadros por segundo bastam e deixam a rolagem lisa.
     let last = 0;
-    const minGap = mobile ? 1000 / 31 : 0;
+    // Versão parada do celular: 20 quadros por segundo para um balanço lento, que não pesa.
+    const minGap = still ? 1000 / 20 : mobile ? 1000 / 31 : 0;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) return;
       if (now - last < minGap) return;
-      if (mobile && now - scrolledAt < 140) return;
-      const moving = Math.abs(nudge.a) + Math.abs(nudge.v) > 1e-3;
-      if (still && !moving && dirty <= 0) return;
-      if (still && !moving) nudge.a = nudge.v = 0;
-      dirty--;
+      if (mobile && now - scrolledAt < 250) return;
       last = now;
       p = mobile ? lerp(p, target, 0.35) : target;
       // Tempo acumulado com passo máximo: em aparelho lento a entrada não é pulada.
-      if (!still) t += Math.min(clock.getDelta(), 1 / 30);
+      t += Math.min(clock.getDelta(), 1 / 20);
       const intro = easeOut(t / INTRO);
       pointer.x = lerp(pointer.x, pointer.tx, 0.05);
       pointer.y = lerp(pointer.y, pointer.ty, 0.05);
       // mola sub-amortecida: passa um pouco e assenta
-      const dt = mobile ? 1 / 30 : 1 / 60;
+      const dt = still ? 1 / 20 : mobile ? 1 / 30 : 1 / 60;
       nudge.v += (-60 * nudge.a - 9 * nudge.v) * dt;
       nudge.a += nudge.v * dt;
 
@@ -484,7 +482,7 @@ export default function SkullScene({ progress, className, still = false, onReady
       skull.scale.setScalar(s);
       skull.rotation.y =
         lerp(-Math.PI * 2.75, 0, intro) +
-        (layout.yaw + Math.sin(t * 0.55) * (layout.yaw ? 0.3 : 0.22)) * intro +
+        (layout.yaw + Math.sin(t * 0.55) * (still ? 0.14 : layout.yaw ? 0.3 : 0.22)) * intro +
         pointer.x * 0.35 +
         spinEase * Math.PI * 2 +
         nudge.a;
@@ -525,6 +523,7 @@ export default function SkullScene({ progress, className, still = false, onReady
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerdown", onTap);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("touchstart", onScroll);
       geoms.forEach((g) => g.dispose());
       [brass, neonMat, eyeMat, pedestalMat].forEach((m) => m.dispose());
       pedestalGeo.dispose();
