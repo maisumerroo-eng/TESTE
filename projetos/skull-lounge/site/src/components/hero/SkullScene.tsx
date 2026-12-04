@@ -419,9 +419,10 @@ export default function SkullScene({
       const visibleH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
       const visibleW = visibleH * camera.aspect;
       if (camera.aspect >= 1.1) {
-        layout.scale = Math.min(visibleH * 0.33, visibleW * 0.19);
+        // Um pouco menor e mais alta: o pedestal cabe inteiro em qualquer proporção de tela.
+        layout.scale = Math.min(visibleH * 0.3, visibleW * 0.18);
         layout.x = visibleW * 0.19;
-        layout.y = visibleH * 0.01;
+        layout.y = visibleH * 0.07;
         layout.yaw = 0;
       } else {
         layout.scale = Math.min(visibleW * 0.34, visibleH * 0.2);
