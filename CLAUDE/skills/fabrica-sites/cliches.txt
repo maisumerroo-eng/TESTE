@@ -1,0 +1,33 @@
+# Fonte única de clichês proibidos. 1 por linha, minúsculas. Casa palavra inteira; termine com * para radical (revolucion* casa revolucionar, revolucionário).
+# Usada por: scripts/qa.mjs, agente copywriter, regras-texto, qualidade.md.
+# "soluções" sozinha ficou de fora de propósito: negócio real usa ("soluções em piscinas"). Só a combinação clichê entra.
+eleve
+elevar
+desbloqueie
+destravar
+revolucion*
+transform* seu negócio
+próximo nível
+soluções inovadoras
+excelência e qualidade
+bem-vindo ao nosso site
+tecnologia de ponta
+sua melhor escolha
+entre em contato conosco
+experiência única
+mergulh*
+jornada
+sem igual
+incomparável
+saiba mais
+clique aqui
+lorem ipsum
+alavanc*
+robust*
+empoder*
+acionável
+orientado a dados
+sinergia
+escalável
+testamento
+panorama

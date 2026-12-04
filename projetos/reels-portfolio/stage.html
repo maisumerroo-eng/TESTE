@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reels 9:16 (720x1280): Doce Vício + construtora, desktop e celular, narrado. Sites em iframes: dv/ e cs/ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{--fundo:#0b1220;--tinta:#f3eee7;--amarelo:#f9b406;--azul:#1f49a0;--verde:#234c38}
+*{box-sizing:border-box}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:var(--fundo);font-family:Poppins,sans-serif;color:var(--tinta)}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 62%,rgba(31,73,160,.45),transparent 70%),radial-gradient(60% 40% at 20% 10%,rgba(249,180,6,.10),transparent 70%)}
+/* legenda (área segura do Reels: entre 110 e 330 px do topo) */
+.leg{position:absolute;left:40px;right:40px;top:118px;z-index:20;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.leg.sai{opacity:0;transform:translateY(-14px)}
+.leg small{display:inline-block;font-weight:700;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--fundo);background:var(--amarelo);padding:4px 12px;border-radius:6px}
+.leg b{display:block;margin-top:12px;font-family:Anton,sans-serif;font-weight:400;font-size:64px;line-height:1.02;text-transform:uppercase;text-wrap:balance}
+/* telas */
+.tela{position:absolute;opacity:0;transform-origin:0 0;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1);transform:translateY(40px) scale(var(--s,1))}
+.tela.on{opacity:1;transform:scale(var(--s,1))}
+.janela{left:20px;top:330px;width:680px;border-radius:14px;overflow:hidden;background:#f3eee7;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.janela .barra{height:30px;background:#e2dcd3;display:flex;align-items:center;gap:7px;padding:0 12px}
+.janela .barra i{width:11px;height:11px;border-radius:50%;background:#c9c1b6}
+.janela .barra span{margin-left:12px;font-size:13px;color:#7a7266;background:#f3eee7;border-radius:6px;padding:2px 12px}
+.janela .vis{position:relative;width:680px;height:382.5px;overflow:hidden}
+.janela iframe{width:1440px;height:810px;border:0;transform:scale(.47222);transform-origin:0 0;position:absolute;left:0;top:0}
+.cel{width:300px;height:640px;border-radius:44px;background:#05080f;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 0 0 2px #26324a}
+.cel .vis{position:relative;width:276px;height:616px;border-radius:33px;overflow:hidden;background:#fff}
+.cel iframe{width:390px;height:870px;border:0;transform:scale(.70769);transform-origin:0 0;position:absolute;left:0;top:0;transition:opacity .4s}
+.cel{z-index:5}
+/* capa (primeiros frames e capa do Reels): tudo importante dentro do recorte 3:4 do perfil (y 160 a 1120) */
+#capa{position:absolute;inset:0;z-index:50;overflow:hidden;transition:opacity .35s;
+  background:radial-gradient(55% 38% at 70% 58%,rgba(31,73,160,.85),transparent 72%),radial-gradient(45% 30% at 18% 70%,rgba(35,76,56,.9),transparent 70%),radial-gradient(60% 30% at 50% 8%,rgba(249,180,6,.16),transparent 70%),#0b1220}
+#capa.sai{opacity:0}
+#capa .kick{position:absolute;left:44px;top:176px;font-weight:700;font-size:22px;letter-spacing:.18em;color:#0b1220;background:#f9b406;padding:5px 14px;border-radius:6px}
+#capa h1{position:absolute;left:40px;right:30px;top:222px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:104px;line-height:.94;text-transform:uppercase;color:#f3eee7;letter-spacing:-.005em}
+#capa h1 em{font-style:normal;color:#f9b406}
+#capa .predio{position:absolute;left:262px;top:520px;width:450px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+#capa .caneca{position:absolute;left:22px;top:600px;width:310px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.65));transform:rotate(-6deg)}
+#capa .fita{position:absolute;left:-40px;top:826px;width:820px;height:66px;transform:rotate(-8deg);background:linear-gradient(180deg,#ffc928,#f9b406 45%,#e2a000);display:flex;align-items:center;overflow:hidden;box-shadow:0 14px 22px -8px rgba(0,0,0,.6);z-index:1}
+#capa .fita span{font-family:Anton,sans-serif;font-size:40px;color:#0b1220;white-space:nowrap;letter-spacing:.02em;transform:skewX(-6deg);padding-left:20px}
+#capa .caneca{z-index:2}#capa .predio{z-index:0}
+#capa .sub{position:absolute;left:44px;right:44px;top:944px;font-weight:600;font-size:27px;color:#f3eee7}
+#capa .cta{position:absolute;left:44px;top:990px;font-weight:700;font-size:30px;color:#0b1220;background:#f9b406;padding:13px 28px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(249,180,6,.6)}
+/* marcas */
+svg#ov{position:absolute;inset:0;width:720px;height:1280px;pointer-events:none;z-index:15}
+/* lista do diferencial */
+.lista{position:absolute;left:40px;right:40px;top:300px;z-index:21;display:flex;flex-wrap:wrap;gap:10px}
+.lista span{font-weight:700;font-size:24px;padding:8px 16px;border-radius:99px;background:rgba(243,238,231,.1);border:1.5px solid rgba(243,238,231,.25);opacity:0;transform:translateY(12px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.lista span.on{opacity:1;transform:none;background:var(--amarelo);color:var(--fundo);border-color:var(--amarelo)}
+/* fim */
+#fim{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .7s;background:radial-gradient(70% 50% at 50% 50%,#173a85,#0b1220 75%)}
+#fim.on{opacity:1}
+#fim b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:92px;line-height:.98;text-transform:uppercase}
+#fim .pill{display:inline-block;margin-top:34px;font-weight:700;font-size:34px;color:var(--fundo);background:var(--amarelo);padding:16px 34px;border-radius:99px;transform:rotate(-3deg) scale(.6);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+#fim.on .pill.on{transform:rotate(-3deg) scale(1);opacity:1}
+</style></head><body>
+<div class="leg sai" id="leg"><small id="legN"></small><b id="legT"></b></div>
+<div class="lista" id="lista"><span>Conceito exclusivo</span><span>Design fiel</span><span>Ação inesquecível</span><span>Celular primeiro</span></div>
+
+<div class="tela janela" id="jd"><div class="barra"><i></i><i></i><i></i><span>docevicio.com.br</span></div><div class="vis"><iframe id="dvD" src="dv/index.html"></iframe></div></div>
+<div class="tela janela" id="jc"><div class="barra"><i></i><i></i><i></i><span>construtora.com.br</span></div><div class="vis"><iframe id="csD" src="cs/index.html"></iframe></div></div>
+<div id="duo">
+  <div class="tela cel" id="c1"><div class="vis"><iframe id="dvP" src="dv/index.html"></iframe><iframe id="dvC" src="dv/cardapio/index.html" style="opacity:0"></iframe></div></div>
+  <div class="tela cel" id="c2"><div class="vis"><iframe id="csP" src="cs/index.html"></iframe></div></div>
+</div>
+<div id="capa">
+  <span class="kick">DOCERIA + CONSTRUTORA</span>
+  <h1>Site com cara<br>de <em>marca<br>grande</em></h1>
+  <img class="predio" src="capa/predio.webp" alt="">
+  <img class="caneca" src="capa/caneca.webp" alt="">
+  <div class="fita"><span>EM OBRA • EM OBRA • EM OBRA • EM OBRA • EM OBRA</span></div>
+  <span class="sub">Veja o clique que corta a fita</span>
+  <span class="cta">Manda QUERO no direct</span>
+</div>
+<svg id="ov"><g id="ink"></g></svg>
+<div id="fim"><div><b>Seu site<br>pode ser<br>assim</b><span class="pill" id="pill">Chama no direct</span></div></div>
+<script src="cues.js"></script>
+<script>
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg", ink=$("#ink");
+const sleep=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms)));
+const fr=id=>document.getElementById(id), doc=id=>fr(id).contentDocument, win=id=>fr(id).contentWindow;
+function mostra(...ids){document.querySelectorAll(".tela").forEach(t=>t.classList.toggle("on",ids.includes(t.id)))}
+const POS={mini:[452,590,.74],grande:[172,352,1.25],duoE:[40,430,.98],duoD:[386,430,.98]};
+function tam(id,m){const [l,t,k]=POS[m],e=fr(id);e.style.left=l+"px";e.style.top=t+"px";e.style.setProperty("--s",k)}
+function leg(n,t){const l=$("#leg");l.classList.add("sai");setTimeout(()=>{$("#legN").textContent=n;$("#legT").textContent=t;l.classList.remove("sai")},300)}
+function box(id,sel,pad=10,frac){const f=fr(id),fr_=f.getBoundingClientRect(),k=fr_.width/f.offsetWidth;let r=doc(id).querySelector(sel).getBoundingClientRect();
+  if(frac){const [a,b,c,d]=frac;r={left:r.left+r.width*a,top:r.top+r.height*b,width:r.width*(c-a),height:r.height*(d-b)}}
+  return {x:fr_.left+(r.left-pad)*k,y:fr_.top+(r.top-pad)*k,w:(r.width+2*pad)*k,h:(r.height+2*pad)*k}}
+function circ(b,c="#f9b406"){const cx=b.x+b.w/2,cy=b.y+b.h/2,rx=b.w/2,ry=b.h/2;let d="";for(let i=0;i<=46;i++){const t=-.35+i/40*Math.PI*2,k=1+.04*Math.sin(i*.7);
+  d+=(i?"L":"M")+(cx+rx*k*Math.cos(t)).toFixed(1)+","+(cy+ry*k*Math.sin(t)+i*.2).toFixed(1)}
+  const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",6);p.setAttribute("stroke-linecap","round");
+  p.style.filter="drop-shadow(0 3px 5px rgba(0,0,0,.5))";ink.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();
+  p.style.transition="stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)";p.style.strokeDashoffset=0}
+const limpa=()=>ink.innerHTML="";
+let mexe={};
+async function mouse(id){mexe[id]=true;const t0=performance.now();while(mexe[id]){const t=(performance.now()-t0)/1000,h=doc(id).querySelector(".hero"),r=h.getBoundingClientRect();
+  h.dispatchEvent(new (win(id).PointerEvent)("pointermove",{clientX:r.left+r.width*(.62+.3*Math.sin(t*1.4)),clientY:r.top+r.height*(.45+.3*Math.sin(t*2)),bubbles:true,pointerType:"mouse"}));await sleep(33)}}
+async function inclina(id){mexe[id]=true;const t0=performance.now();while(mexe[id]){const t=(performance.now()-t0)/1000;
+  win(id).dispatchEvent(new (win(id).DeviceOrientationEvent)("deviceorientation",{gamma:24*Math.sin(t*1.7),beta:40+20*Math.sin(t*2.2)}));await sleep(33)}}
+function rola(id,y,ms){const w=win(id),y0=w.scrollY,t0=performance.now();return new Promise(res=>{(function f(){const k=Math.min(1,(performance.now()-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;w.scrollTo(0,y0+(y-y0)*e);k<1?requestAnimationFrame(f):res()})()})}
+const DUR=window.DUR, C=window.CUE;
+const cena=f=>async k=>{const t0=performance.now(),at=ms=>sleep((ms??0)-(performance.now()-t0));return f(at,C[k]||{})};
+const S=[
+ cena(async(at,c)=>{setTimeout(()=>$("#capa").classList.add("sai"),1500);leg("Portfólio","Sites com cara de marca grande");tam("c1","mini");tam("c2","mini");mostra("jd","c1");mouse("dvD");inclina("dvP");await at((DUR[0]*1000)/2-150);mostra("jc","c2");doc("csD").getElementById("obra").click();doc("csP").getElementById("obra").click()}),
+ cena(async(at,c)=>{leg("Doce Vício · PC e celular","A caneca virou a estrela");mostra("jd","c1");await at(c.vapor-200);circ(box("dvD",".mug3d",-10));await at(c.titulo-200);limpa();circ(box("dvD",".hero__titulo",14),"#ffffff")}),
+ cena(async(at,c)=>{mexe.dvD=false;limpa();leg("Doce Vício · celular","Mesmo impacto no bolso");tam("c1","grande");mostra("c1");
+   await at(1000);const v=doc("dvP").getElementById("vitrine");rola("dvP",v.getBoundingClientRect().top+win("dvP").scrollY-40,900);
+   await at(c.cardapio-200);fr("dvC").style.opacity=1;leg("Cardápio","Busca, categoria e pedido pronto");
+   await at(c.busca-100);const inp=doc("dvC").getElementById("busca");inp.scrollIntoView({block:"start"});for(const ch of "nutella"){inp.value+=ch;inp.dispatchEvent(new (win("dvC").Event)("input",{bubbles:true}));await sleep(65)}
+   await at(c.whatsapp-900);doc("dvC").querySelector(".prod").click();await at(c.whatsapp-100);circ(box("dvC","#ppCta",8))}),
+ cena(async(at,c)=>{mexe.dvP=false;limpa();leg("Construtora · PC e celular","Do papel à chave");fr("dvC").style.opacity=0;win("dvP").scrollTo(0,0);tam("c2","mini");mostra("jc","c2");doc("csD").getElementById("obra").click();doc("csP").getElementById("obra").click();mouse("csD")}),
+ cena(async(at,c)=>{leg("A ação na hero","Clicou, cortou a fita");await at(c.botao-400);circ(box("csD","#cta",10));await at(c.botao+200);mexe.csD=false;doc("csD").getElementById("cta").click();
+   await at(c.inauguracao-200);limpa();const s=doc("csD").getElementById("selo");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}),
+ cena(async(at,c)=>{limpa();leg("Construtora · celular","Pôster no bolso");tam("c2","grande");mostra("c2");doc("csP").getElementById("obra").click();await at(c.inclina-500);inclina("csP")}),
+ cena(async(at,c)=>{leg("Nosso jeito","Por que é diferente");tam("c1","duoE");tam("c2","duoD");mostra("c1","c2");inclina("dvP");
+   const it=[...document.querySelectorAll("#lista span")];[c.conceito,c.design,c.acao,c.celular].forEach((t,i)=>at((t??i*1200)-150).then(()=>it[i].classList.add("on")))}),
+ cena(async(at,c)=>{mexe.dvP=mexe.csP=false;$("#leg").classList.add("sai");$("#lista").style.opacity=0;$("#fim").classList.add("on");await at(c.direct-300);$("#pill").classList.add("on")})
+];
+window.rodar=async()=>{["dvD","csD","dvP","dvC","csP"].forEach(i=>doc(i).documentElement.style.scrollBehavior="auto");
+  window.__ini=Date.now();for(let i=0;i<S.length;i++){const t=performance.now();S[i](i);await sleep(DUR[i]*1000-(performance.now()-t))}window.__fim=Date.now()};
+</script></body></html>

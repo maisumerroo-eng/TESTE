@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-base="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio completo · Doce Vício</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cordeiro-i.github.io/docevicio-natal/cardapio/">
+<meta property="og:title" content="Cardápio de Natal · Doce Vício">
+<meta property="og:description" content="Cardápio de Natal da Doce Vício por Juniane Cordeiro: taças, colombas, sobremesas, rabanadas, bolos e presentes artesanais. Encomendas até 23/12.">
+<meta property="og:image" content="https://cordeiro-i.github.io/docevicio-natal/img/mesa-3.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Cardápio de Natal da Doce Vício, em Goiânia, por Juniane Cordeiro: taças, colombas, sobremesas, rabanadas, bolos e presentes artesanais. Encomendas até 23/12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,100&family=Hanken+Grotesk:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+
+
+<div class="ribbon" aria-label="Promoção">
+  <div class="ribbon__track">
+    <span class="promo">10% OFF só hoje · 24/11</span><span>Encomendas até 23/12</span><span>Feito com carinho por Juniane Cordeiro</span><span>Retirada na loja · Centro, Goiânia · 8h às 20h</span>
+    <span class="promo">10% OFF só hoje · 24/11</span><span>Encomendas até 23/12</span><span>Feito com carinho por Juniane Cordeiro</span><span>Retirada na loja · Quadra 56, lote 21, Centro</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="Doce Vício, início"><img src="../img/logo.png" alt="Doce Vício por Juniane Cordeiro"></a>
+    <nav class="nav__links" aria-label="Categorias">
+      <a href="#tacas" data-cat="tacas">Taças</a><a href="#colombas" data-cat="colombas">Colomba</a><a href="#sobremesas" data-cat="sobremesas">Sobremesas</a><a href="#rabanadas" data-cat="rabanadas">Rabanadas</a><a href="#bolos" data-cat="bolos">Bolos</a><a href="#presentes" data-cat="presentes">Presentes</a><a href="../#info">Como pedir</a>
+    </nav>
+    <a class="btn btn--pine" data-wa="Olá! Vi o cardápio de Natal com 10% de desconto de hoje e quero fazer uma encomenda." href="#">Encomendar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap">
+    <!-- CARDÁPIO (busca + categorias + página de cada doce) -->
+    <section class="section cardapio cardapio--pagina" id="cardapio" aria-labelledby="cardapio-titulo">
+      <nav class="trilha" aria-label="Você está em"><a href="../">Início</a><span aria-hidden="true">/</span><span>Cardápio</span></nav>
+      <div class="sec-head">
+        <div><span class="sec-num">Cardápio · <b data-total>26</b> doces</span><h1 id="cardapio-titulo">Escolha <i>o seu doce</i></h1></div>
+        <p>Busque pelo nome ou ingrediente, filtre por categoria e toque no doce para ver os detalhes e pedir.</p>
+      </div>
+      <div class="cat-bar" id="catBar">
+        <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar no cardápio</span>
+          <input id="busca" type="search" placeholder="Buscar: brownie, Nutella, morango..." autocomplete="off" enterkeyhint="search"></label>
+        <div class="cats" id="cats" role="tablist" aria-label="Categorias"></div>
+      </div>
+      <p class="cat-status" id="catStatus" aria-live="polite"></p>
+      <div class="cat-lista" id="catLista"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <img src="../img/logo.png" alt="Doce Vício por Juniane Cordeiro">
+    <div data-nopromo="Cardápio de Natal artesanal · encomendas até 23/12.">Desconto de 10% válido somente hoje, 24/11, já aplicado nos preços do cardápio.</div>
+    <div class="links"><a data-wa="Olá!" href="#">WhatsApp</a><a href="https://www.instagram.com/docevicio___/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<dialog class="pp" id="pp" aria-labelledby="ppNome">
+  <div class="pp__in">
+    <button class="pp__fechar" id="ppFechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure class="pp__foto" id="ppFoto"></figure>
+    <div class="pp__corpo">
+      <span class="meta" id="ppCat"></span>
+      <h2 class="pp__nome" id="ppNome"></h2>
+      <div class="pp__preco" id="ppPreco"></div>
+      <p class="pp__desc" id="ppDesc"></p>
+      <ul class="pp__info" id="ppInfo"></ul>
+      <div class="pp__opc" id="ppOpc"></div>
+      <div class="pp__acao">
+        <div class="qtd" role="group" aria-label="Quantidade"><button type="button" id="ppMenos" aria-label="Diminuir">−</button><output id="ppQtd">1</output><button type="button" id="ppMais" aria-label="Aumentar">+</button></div>
+        <a class="btn btn--berry pp__cta" id="ppCta" target="_blank" rel="noopener" href="#">Pedir no WhatsApp</a>
+      </div>
+      <p class="pp__nota">O pedido vai pronto para o WhatsApp. Sinal de 50% confirma; retirada em Goiânia, 8h às 20h, até 23/12.</p>
+      <div class="pp__mais"><h3>Combina com</h3><div id="ppRel"></div></div>
+    </div>
+  </div>
+</dialog>
+
+<a class="fab" data-wa="Olá! Vi o cardápio de Natal com 10% de desconto de hoje e quero fazer uma encomenda." href="#" aria-label="Encomendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  <span>Encomendar</span>
+</a>
+
+<script src="../dados.js"></script>
+<script src="../cardapio.js"></script>
+</body>
+</html>

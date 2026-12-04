@@ -1,0 +1,13 @@
+# Roadmap
+- [x] Site Skull com carrossel, ingressos, checkout, webhook, painel admin
+- [x] Corrigir erros de build
+- [ ] Conectar gateway de pagamento (usuário configura)
+- [x] Páginas no estilo Sympla (ingressos e checkout), efeitos 21st.dev, tela Evento de agora no painel
+- [x] Persistir dados e imagem de "Evento de agora" no Neon
+- [x] Persistir pedidos, status de pagamento e check-ins no Neon
+- [x] Exibir contato e status do pagamento no painel admin
+- [x] Permitir baixar e compartilhar o QR Code do ingresso
+- [x] Integrar design v3: eventos futuros, galeria, parceiros e privacidade
+- [x] Atualizar catálogo para quatro tipos de ingresso e preços do design v3
+- [ ] Configurar Neon, Supabase Auth e variáveis no Vercel
+- [ ] Migrar pedidos existentes do Supabase, se houver

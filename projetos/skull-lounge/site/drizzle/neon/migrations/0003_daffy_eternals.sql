@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "orders_external_payment_id_unique" ON "orders" USING btree ("external_payment_id");

@@ -1,0 +1,2 @@
+CREATE INDEX "orders_affiliate_event_status_idx" ON "orders" USING btree ("affiliate_id","event_date","status");--> statement-breakpoint
+CREATE INDEX "orders_affiliate_reward_event_idx" ON "orders" USING btree ("affiliate_reward_for_id","event_date");

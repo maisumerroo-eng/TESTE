@@ -1,0 +1,2 @@
+window.DUR=[7.85, 10.2, 6.5, 10.7, 11.5, 9.4, 9.1, 9.8, 6.4, 6.4, 7.99];
+window.CUE=[{}, {"olho": 7150}, {}, {"selo": 4450}, {"sinal": 3250, "prazo": 8250}, {"vitrine": 1250, "agua": 6550, "cardapio": 8450}, {"busca": 2650, "categorias": 3650, "nutella": 5650}, {"foto": 1950, "descricao": 3150, "peso": 3750, "quantidade": 6050, "whatsapp": 8250}, {"rolagem": 2150, "toque": 4650}, {"polegar": 5650}, {"desejo": 850, "confianca": 1950, "pedido": 3950}];

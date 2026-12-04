@@ -1,0 +1,1 @@
+ALTER TABLE "event_settings" ADD COLUMN "location_map_url" text DEFAULT '' NOT NULL;

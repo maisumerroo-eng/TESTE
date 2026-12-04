@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTW Sports | Musculação no Setor Sudoeste</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1020;--navy2:#141C36;--cyan:#00F5FF;--txt:#E8EEF9}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:var(--txt);font-family:Archivo,system-ui,sans-serif}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+/* foto da sala: escura, desfocada, tingida de navy */
+.sala{position:absolute;inset:-20px;background:url(img/sala.webp) center 30%/cover;filter:blur(10px) saturate(.4) brightness(.45);z-index:-4}
+.tinta{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,32,.96) 0%,rgba(11,16,32,.75) 45%,rgba(11,16,32,.35) 100%);mix-blend-mode:multiply;z-index:-3}
+.tinta2{position:absolute;inset:0;background:var(--navy);opacity:.55;mix-blend-mode:color;z-index:-3}
+/* vinheta */
+.vinheta{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 62% 50%,transparent 30%,rgba(5,8,18,.85) 100%);z-index:2;pointer-events:none}
+.grao{position:absolute;inset:0;z-index:3;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* palavra gigante vazada */
+.gigante{position:absolute;right:1vw;top:50%;transform:translateY(-50%);font-weight:900;font-stretch:62%;font-size:min(22vw,58vh);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--cyan);filter:drop-shadow(0 0 10px rgba(0,245,255,.8)) drop-shadow(0 0 30px rgba(0,245,255,.4));opacity:.9;z-index:-1}
+.atleta{position:absolute;right:8vw;bottom:0;height:92%;z-index:1;filter:drop-shadow(0 0 40px rgba(0,245,255,.25)) brightness(.95) contrast(1.08)}
+/* luz de recorte ciano no atleta */
+.aro{position:absolute;right:8vw;bottom:0;height:92%;aspect-ratio:var(--ar,.6);z-index:1;background:radial-gradient(ellipse at 80% 30%,rgba(0,245,255,.25),transparent 60%);mix-blend-mode:screen;pointer-events:none}
+nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:28px clamp(16px,5vw,72px);z-index:5}
+.logo{font-weight:900;font-stretch:125%;font-size:30px;color:transparent;-webkit-text-stroke:1.5px var(--cyan);filter:drop-shadow(0 0 8px var(--cyan));letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.6em;-webkit-text-stroke:0;color:var(--cyan)}
+nav a.link{color:var(--txt);text-decoration:none;font-weight:800;margin-left:28px;font-size:15px}
+.texto{position:absolute;left:clamp(16px,5vw,72px);bottom:12vh;z-index:5;max-width:min(560px,90vw)}
+.conf{font-size:14px;color:#9fb0d6;margin-bottom:18px;letter-spacing:.02em}
+.conf b{color:var(--cyan);font-weight:800}
+h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(60px,8.4vw,128px);line-height:.86;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 18px rgba(0,245,255,.6),0 0 50px rgba(0,245,255,.3)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:var(--cyan);color:var(--navy);font-weight:800;font-size:17px;padding:18px 30px;border-radius:999px;text-decoration:none;box-shadow:0 0 30px rgba(0,245,255,.45)}
+.cta:active{transform:scale(.97)}
+@media (max-width:760px){
+ nav a.link{display:none}
+ .atleta,.aro{right:-12vw;height:74%}
+ .gigante{font-size:46vw;top:34%;right:-4vw}
+ .texto{bottom:6vh}
+ .vinheta{background:linear-gradient(0deg,rgba(5,8,18,.95) 0%,rgba(5,8,18,.6) 40%,transparent 70%),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(5,8,18,.8))}
+}
+</style></head><body>
+<section class="hero">
+ <div class="sala"></div><div class="tinta"></div><div class="tinta2"></div>
+ <div class="gigante" aria-hidden="true">FORTE</div>
+ <img class="atleta" src="img/atleta.webp" alt="Professor da CTW Sports na sala de musculação">
+ <div class="vinheta"></div><div class="grao"></div>
+ <nav><div class="logo">CTW<small>SPORTS</small></div><div><a class="link" href="#planos">Planos</a><a class="link" href="#unidade">Unidade</a><a class="link" href="https://wa.me/5562999018948">WhatsApp</a></div></nav>
+ <div class="texto">
+  <p class="conf"><b>Setor Sudoeste</b> · R. C 63, 343 · seg a sex 7h às 11h e 15h às 22h · sáb 7h às 11h</p>
+  <h1>Treine <em>forte</em><br>no Sudoeste</h1>
+  <a class="cta" href="#planos">Ver planos <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+</body></html>

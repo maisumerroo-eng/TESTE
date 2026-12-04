@@ -1,0 +1,152 @@
+/* Dra. Camila Sena · hero (board F aprovado: referencias/boards/hero-f.jpg)
+   Desenho de referência: 1600 px de largura (palco 2752x1536 do board). 1cqw = 16 px no desenho.
+   Paleta 60-30-10: céu (60) · tomate (30) · limão (10, só na ação) · tinta navy no texto. */
+:root{
+  --ceu:#DCEBFF; --ceu-2:#CFE2FC; --tomate:#F04A2E; --tomate-esc:#D63A20;
+  --limao:#E6F23A; --limao-hover:#F0F95A; --tinta:#14204A; --tinta-2:#2A3768;
+  --branco:#FCFDFF;
+  --fd:'M PLUS Rounded 1c','Nunito',ui-rounded,sans-serif; --f:'Nunito', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --mola:cubic-bezier(.34,1.56,.64,1); --saida:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ceu);color:var(--tinta);font-family:var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:6px}
+.pular{position:absolute;left:12px;top:-60px;z-index:50;background:var(--limao);color:var(--tinta);padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;border:2.5px solid var(--tinta)}
+.pular:focus{top:12px}
+main:focus{outline:none}
+
+/* ---------- navegação (fiel ao board) ---------- */
+.nav{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;height:6.9vw;padding:0 7.5vw;gap:0}
+.nav-marca{font-weight:1000;font-size:max(2.25vw,20px);letter-spacing:-.03em;text-decoration:none;color:var(--tinta);line-height:1;min-height:44px;display:inline-flex;align-items:center}
+.nav nav{position:absolute;left:37.9vw;display:flex;gap:2.95vw}
+.nav nav a{position:relative;font-weight:500;font-size:max(1.31vw,14px);min-width:44px;justify-content:center;text-decoration:none;color:var(--tinta);padding:.6vw 0;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a::after{content:"";position:absolute;left:-4%;right:-4%;bottom:.15vw;height:.55vw;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5c6-4 9 3 15 0s9-4 15 0 9 3 15 0 9-3 13 0' fill='none' stroke='%23F04A2E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--saida)}
+@media (hover:hover) and (pointer:fine){.nav nav a:hover::after{clip-path:inset(0 0 0 0)}}
+.nav nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
+
+/* ---------- palco: o board em camadas ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;background:var(--ceu);overflow:hidden;isolation:isolate}
+.palco{position:relative;width:100%;aspect-ratio:2752/1536;container-type:inline-size;isolation:isolate}
+.camada{position:absolute;will-change:auto;translate:calc(var(--px,0) * var(--k,0) * 1cqw) calc(var(--py,0) * var(--k,0) * 1cqw)}
+.fundo{inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.doutora{pointer-events:none;left:52.689%;top:17.318%;width:32.013%;height:auto;z-index:4;filter:drop-shadow(0 1.1cqw 1.4cqw rgba(20,32,74,.16))}
+
+/* dentinho */
+.dente{left:47.25%;top:34.2%;width:18.2%;aspect-ratio:1;z-index:3}
+.dente-toque{all:unset;position:absolute;inset:0;cursor:grab;touch-action:none;border-radius:40%}
+.dente-toque:active{cursor:grabbing}
+.dente-toque:focus-visible{outline:3px dashed var(--tinta);outline-offset:4px}
+.dente-mola{position:absolute;inset:0;transform-origin:55% 42%;
+  transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--dr,0deg) - 20deg)) scale(var(--sx,1),var(--sy,1));
+  filter:drop-shadow(0 .8cqw 1cqw rgba(110,20,8,.28))}
+.dente-mola img,.dente-olhos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dente-braco{transform-origin:22.7% 47.5%;rotate:var(--braco,0deg)}
+.dente-olhos{overflow:visible}
+.dente-olhos .olho{fill:#1B2350;transform-box:fill-box;transform-origin:center;transform:translate(var(--ox,0px),var(--oy,0px)) scaleY(var(--pisca,1));transition:transform .09s linear}
+.dente-olhos .brilho{fill:#fff;opacity:.9}
+
+/* balão "oi!" */
+.balao{position:absolute;left:75.55%;top:37.83%;z-index:6;margin:0;background:var(--branco);color:var(--tinta);font-weight:1000;font-size:2.75cqw;line-height:1;padding:1.15cqw 1.3cqw 1.2cqw;border:.22cqw solid var(--tinta);border-radius:50%;transform-origin:20% 100%;white-space:nowrap;rotate:-6deg;letter-spacing:-.01em}
+.balao::after{content:"";position:absolute;left:.55cqw;bottom:-.55cqw;width:1.5cqw;height:1.3cqw;background:var(--branco);border:solid var(--tinta);border-width:0 0 .22cqw .22cqw;clip-path:polygon(0 100%,100% 0,100% 30%,40% 100%);border-radius:0 0 0 .3cqw}
+.js .balao{scale:0;opacity:0}
+.js .balao.on{scale:1;opacity:1;transition:scale .5s var(--mola),opacity .2s}
+.balao.troca{animation:pula .45s var(--mola)}
+@keyframes pula{0%{scale:.82}100%{scale:1}}
+
+/* ---------- texto ---------- */
+.texto{position:absolute;left:7.5%;top:21.4%;z-index:8;width:40%}
+.kicker{margin:0;color:var(--tomate);font-weight:700;font-size:1.46cqw;letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.titulo{margin:1.3cqw 0 0 0;font-weight:1000;font-size:6.31cqw;line-height:.878;letter-spacing:.033em;-webkit-text-stroke:.03em currentColor;paint-order:stroke fill;color:var(--tinta)}
+.titulo .linha{display:block;overflow:clip;overflow-clip-margin:.4cqw;padding-bottom:.08em;margin-bottom:-.08em}
+.titulo .linha>span{display:inline-block}
+.titulo em{font-style:normal;color:var(--tomate)}
+.sub{margin:1.3cqw 0 0;font-weight:500;font-size:1.7cqw;line-height:1.3;color:var(--tinta)}
+.acao{position:relative;margin-top:2.6cqw;display:flex;align-items:center}
+
+/* CTA neo-brutalista com identidade: o botão "afunda" na sombra quando aperta */
+.cta{--sh:.52cqw;position:relative;display:inline-flex;align-items:center;gap:1.4cqw;height:4.75cqw;min-height:44px;padding:0 2.25cqw 0 2.3cqw;
+  background:var(--limao);color:var(--tinta);text-decoration:none;font-weight:800;font-size:1.66cqw;letter-spacing:-.005em;
+  border:.26cqw solid var(--tinta);border-radius:999px;box-shadow:var(--sh) var(--sh) 0 var(--tinta);
+  transition:box-shadow .18s var(--saida),translate .18s var(--saida),background .2s}
+.cta-seta{width:1.9cqw;height:1.9cqw;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--mola)}
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{--sh:.62cqw;translate:-.2cqw -.2cqw;background:var(--limao-hover)}
+  .cta:hover .cta-seta{translate:.45cqw 0}
+}
+.cta:active{--sh:0px;translate:var(--sh0,.42cqw) .42cqw;transition-duration:.07s}
+.cta:focus-visible{outline:3px solid var(--tomate);outline-offset:6px}
+.escova{position:absolute;left:26.13%;top:82.29%;width:5.45%;height:auto;z-index:9;transform-origin:30% 20%;pointer-events:none}
+.palco.cta-ativa .escova{animation:escovar .6s ease-in-out infinite}
+@keyframes escovar{0%,100%{rotate:0deg;translate:0 0}50%{rotate:-9deg;translate:-.35cqw -.15cqw}}
+
+/* ---------- entrada (uma vez; nada começa escondido sem JS) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js:not(.mo-safe) .hero:not(.entrou) .titulo .linha>span{translate:0 105%}
+  .js .titulo .linha>span{transition:translate .7s var(--saida)}
+  .js .titulo .linha:nth-child(2)>span{transition-delay:.08s}
+  .js .titulo .linha:nth-child(3)>span{transition-delay:.16s}
+  .js .titulo .linha:nth-child(4)>span{transition-delay:.24s}
+  .js:not(.mo-safe) .hero:not(.entrou) .kicker,.js:not(.mo-safe) .hero:not(.entrou) .sub,.js:not(.mo-safe) .hero:not(.entrou) .acao{opacity:0;translate:0 12px}
+  .js .kicker,.js .sub,.js .acao{transition:opacity .52s var(--saida) .45s,translate .52s var(--saida) .45s}
+  .entrou .titulo .linha>span{translate:0 0}
+  .entrou .kicker,.entrou .sub,.entrou .acao{opacity:1;translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .camada{translate:none}
+  .js .balao{scale:1;opacity:1}
+}
+
+/* cursor de escova sobre a hero (desktop) */
+@media (hover:hover) and (pointer:fine){
+  .hero{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2314204A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 30 52 58' stroke-width='6'/%3E%3Cpath d='M24 30 52 58' stroke='%232F5BEA' stroke-width='2.6'/%3E%3Crect x='6' y='10' width='22' height='12' rx='3' transform='rotate(45 17 16)' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") 4 4, auto}
+  .hero a,.hero button{cursor:pointer}
+  .hero .dente-toque{cursor:grab}
+}
+
+/* ---------- celular: composição testada a 390 (texto em cima, ela + sol + dentinho embaixo) ---------- */
+@media (max-width:720px){
+  .nav{height:64px;padding:0 20px;padding-top:env(safe-area-inset-top)}
+  .nav-marca{font-size:22px}
+  .nav nav{display:none}
+  .hero{align-items:start;min-height:100svh}
+  .palco{aspect-ratio:auto;height:max(100svh,700px);container-type:size}
+  .fundo{display:none}
+  .palco::before{content:"";position:absolute;width:112vw;aspect-ratio:1;left:4vw;bottom:-16vw;border-radius:50%;background:var(--tomate);
+    box-shadow:6px 2px 0 -1px var(--ceu),6px 2px 0 2px var(--tinta);z-index:0}
+  .texto{left:20px;right:20px;top:80px;width:auto}
+  .kicker{font-size:12.5px;letter-spacing:.01em}
+  .titulo{font-size:clamp(44px,12.6vw,60px);margin-top:10px;line-height:.9}
+  .sub{font-size:16px;margin-top:10px;max-width:16em}
+  .acao{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:0;z-index:30}
+  .cta{width:100%;justify-content:center;height:58px;font-size:18px;--sh:5px;border-width:2.5px;gap:12px}
+  .cta-seta{width:22px;height:22px}
+  .escova{display:none}
+  .doutora{left:auto;right:-9vw;top:auto;bottom:0;width:80vw}
+  .dente{left:5vw;top:auto;bottom:calc(80vw * 1.447 * .5);width:44vw}
+  .palco .balao.board,.palco .balao{left:auto;right:3vw;top:auto;bottom:calc(80vw * 1.447 * .8);width:auto}
+  .palco .balao.board{width:19vw}
+  .palco .balao:not(.board){font-size:17px;padding:9px 12px}
+}
+/* tracinhos de movimento do aceno (estavam no board) */
+.tracos{position:absolute;left:12%;top:8%;width:16%;aspect-ratio:1;overflow:visible;pointer-events:none;z-index:2;rotate:-20deg}
+.tracos path{fill:none;stroke:var(--tinta);stroke-width:7;stroke-linecap:round;transition:opacity .25s,translate .35s var(--mola)}
+.dente:not(.acenando) .tracos path{opacity:.95}
+.dente.acenando .tracos path{animation:traco .36s ease-in-out infinite alternate}
+@keyframes traco{from{translate:0 0;opacity:1}to{translate:-6px -3px;opacity:.55}}
+
+.titulo .linha:nth-child(3)>span{letter-spacing:.056em}
+
+/* balão do board (pixel idêntico) no repouso; o HTML assume quando a fala muda */
+.balao.board{left:75.363%;top:37.240%;width:6.286%;padding:0;border:0;background:none;rotate:0deg;border-radius:0}
+.balao.board::after{display:none}
+.balao.board .balao-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.balao:not(.board) .balao-board{display:none}
+.balao-board{width:100%;height:auto}
+.palco .balao:not(.board){border-radius:999px;rotate:-4deg}
+@media (max-width:720px){.palco .balao:not(.board){right:3vw}}
