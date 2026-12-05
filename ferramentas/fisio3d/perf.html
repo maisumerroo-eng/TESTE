@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920);r.shadowMap.enabled=true;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();const c=new THREE.PerspectiveCamera(40,1080/1920,0.1,100);c.position.set(0,2,8);
+s.add(new THREE.HemisphereLight(0xffffff,0x334455,1.2));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(3,6,4);d.castShadow=true;d.shadow.mapSize.set(1024,1024);s.add(d);
+for(let i=0;i<120;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.3,32,16),new THREE.MeshStandardMaterial({color:0x3366ff*Math.random()}));m.position.set((i%12-6)*0.7,0.3,-Math.floor(i/12));m.castShadow=true;s.add(m);}
+const f=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0xccbbaa}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+window.renderAt=(t)=>{c.position.x=Math.sin(t)*2;c.lookAt(0,0.5,-3);r.render(s,c);return true};
+window.ready=true;
+</script></body></html>
