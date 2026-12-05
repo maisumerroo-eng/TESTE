@@ -54,7 +54,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd3f5;font-fam
 .info{position:absolute;top:1130px;left:50%;transform:translateX(-50%);background:#fff;border:7px solid #14213d;border-radius:24px;padding:10px 34px;font:700 76px Fred;color:#14213d;white-space:nowrap;box-shadow:0 12px 0 rgba(0,0,0,.15)}
 .info b{color:#2a7fd8}
 .lock{position:absolute;left:800px;top:520px;width:170px;height:170px;border-radius:50%;background:#fff;border:7px solid #14213d;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 12px 0 rgba(0,0,0,.15)}
-.namecard{top:520px}
+.namecard{top:1560px}
 .endc{position:absolute;top:1090px;left:50%;transform:translateX(-50%);text-align:center;opacity:0}
 .endc .l1{font:700 80px Fred;color:#fff;-webkit-text-stroke:14px #14213d;paint-order:stroke fill}
 .endc .l2{display:inline-block;margin-top:6px;background:#ffd23f;border:8px solid #14213d;border-radius:22px;padding:4px 40px;font:700 124px Fred;color:#14213d;transform:rotate(-2deg);box-shadow:0 12px 0 rgba(0,0,0,.18)}
@@ -270,8 +270,19 @@ const PX = POOL.position.x, Z0 = -2.6, WY = -.14;
 const P = (x, y, z) => V(PX + x, y, z);
 
 // ---------- personagens ----------
-const rosana = makeChar({ doctor: false, skin: '#f1c6a6', hair: '#5b3b24', top: '#1d5c4b', pants: '#1d5c4b', shoes: '#f1c6a6' });
-const mae = makeChar({ doctor: false, skin: '#d9a07a', hair: '#24160e', top: '#ff7a6b', pants: '#ff7a6b', shoes: '#d9a07a' });
+const rosana = makeChar({ doctor: false, skin: '#efc3a2', hair: '#3a2418', top: '#1b2a5e', pants: '#1f2433', shoes: '#f4f4f4' });
+{ // uniforme Fisio Aquática: jaqueta marinho gola alta, ziper, gota + nome bordado
+  const tx = ctex(256, 256, (g, w, h) => { g.fillStyle = '#1b2a5e'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#16224d'; g.fillRect(86, 0, 84, 26); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.stroke();
+    g.fillStyle = '#5fc3ff'; g.beginPath(); g.moveTo(186, 70); g.quadraticCurveTo(204, 98, 194, 112); g.quadraticCurveTo(178, 122, 172, 104); g.quadraticCurveTo(174, 88, 186, 70); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 15px sans-serif'; g.fillText('Fisio Aquática', 150, 138); g.font = 'italic 700 13px serif'; g.fillText('Rosana Alves', 156, 156);
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.font = '700 13px sans-serif'; g.fillText('Fisioterapeuta', 34, 140); });
+  rosana.torso.material[4] = M(0xffffff, { map: tx });
+  const coat = mesh(BX(.86, .42, .5), M(0x1b2a5e), 0, .04, 0, rosana.hips); // jaqueta mais comprida
+}
+const mae = makeChar({ doctor: false, skin: '#d9a07a', hair: '#24160e', top: '#1f6b5a', pants: '#1f6b5a', shoes: '#d9a07a' });
+// mãe: maiô verde + touca azul (como na foto real)
+mae.capM = mesh(new THREE.SphereGeometry(.5, 24, 16, 0, Math.PI * 2, 0, Math.PI * .55), M(0x2a6fd6, { roughness: .3 }), 0, .6, -.06, mae.neck); mae.capM.scale.set(1.0, .8, 1.12);
 function makeBaby(o) {
   const b = makeChar(Object.assign({ doctor: false, hair: '#8a5a32', top: o.skin, pants: '#2a7fd8', shoes: o.skin }, o));
   b.root.scale.setScalar(o.s || .4);
@@ -298,6 +309,8 @@ const kid2 = makeKid({ skin: '#b98262', top: '#2a7fd8', cap: 0xffd23f });
 const kid3 = makeKid({ skin: '#f0c19b', top: '#5bd15b', cap: 0x2a7fd8 });
 for (const c of [rosana, mae, bebe, kid1, kid2, kid3]) scene.add(c.root);
 
+{ const lt = await new Promise(r => new THREE.TextureLoader().load('assets/logo.png', r)); lt.colorSpace = THREE.SRGBColorSpace;
+  const a = lt.image.width / lt.image.height; const pl = mesh(new THREE.PlaneGeometry(2.6 * a, 2.6), new THREE.MeshBasicMaterial({ map: lt, transparent: true, toneMapped: false }), 0, 0, 0, scene); pl.position.copy(P(-1.4, 2.6, Z0 - 3.68)); }
 // ---------- 6 gigante ----------
 const font = await new Promise(r => new FontLoader().load('node_modules/three/examples/fonts/helvetiker_bold.typeface.json', r));
 const sixG = new TextGeometry('6', { font, size: 2.4, depth: .55, curveSegments: 10, bevelEnabled: true, bevelThickness: .08, bevelSize: .06, bevelSegments: 4 }); sixG.center();
@@ -338,7 +351,7 @@ function setLock(t) {
   else if (t > 17.5 && t < 19.4) { const open = t > 18.1; el.innerHTML = open ? LOCKO : LOCKC; const k = eob(seg(t, 17.5, 17.8)); el.style.opacity = 1 - seg(t, 19.1, 19.4); el.style.transform = `scale(${k * (open ? 1 + .25 * Math.sin(Math.PI * seg(t, 18.1, 18.4)) : 1)})`; }
   else el.style.opacity = 0;
 }
-function setRcard(t) { const el = document.getElementById('rcard'); const k = eob(seg(t, 1.7, 2.0)); el.style.opacity = t > 1.7 && t < 2.6 ? 1 - seg(t, 2.45, 2.6) : 0; el.style.transform = `scale(${.5 + .5 * k})`; }
+function setRcard(t) { const el = document.getElementById('rcard'); const k = eob(seg(t, 3.3, 3.6)); el.style.opacity = t > 3.3 && t < 6.7 ? 1 - seg(t, 6.5, 6.7) : 0; el.style.transform = `scale(${.5 + .5 * k})`; }
 function setEnd(t) { const el = document.getElementById('endc'); const k = eob(seg(t, 22.95, 23.35)); el.style.opacity = t > 22.95 ? 1 : 0; el.style.transform = `translateX(-50%) scale(${.5 + .5 * k})`; }
 const CH = []; { let cur = [];
   WORDS.forEach((w, i) => { cur.push(w); const end = /[.,!?]$/.test(w[2]); const nxt = WORDS[i + 1]; const short = nxt && nxt[2].length <= 2 && cur.length < 3;
@@ -385,61 +398,63 @@ function update(t) {
   blink(rosana, t); blink(bebe, t, 1.1); blink(mae, t, 2); blink(kid1, t, .6); blink(kid2, t, 1.9); blink(kid3, t, 2.4);
   const bob = Math.sin(t * 2.1) * .03;
 
-  if (t < 1.15) { // S1: pezinho toca a água
-    rosana.root.visible = true; at(rosana, 0, -1.3 + bob, Z0 + .2); rosana.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25 });
-    holdBaby(rosana, t, { dy: .1 - .35 * ease(seg(t, 0, .5)) });
-    const kick = Math.sin(t * 9) * .25; bebe.pose({ sit: 0, armLz: .9, armRz: -.9 }); bebe.legL.rotation.x = -.3 + kick; bebe.legR.rotation.x = -.5 - kick;
-    ripples(t, .1, Z0 + .62, .38, .55, .8);
-    camK([[0, [1.2, .7, Z0 + 3.6], [0, .45, Z0 + .4]], [1.15, [1.5, .9, Z0 + 4.4], [0, .55, Z0 + .4]]], t);
-  } else if (t < 6.8) { // S2: 6 gigante + Rosana com bebê
-    rosana.root.visible = true; at(rosana, -.3, -1.3 + bob, Z0 + .3, .15); rosana.pose({ armLx: -1.2, armRx: -1.25, armLz: .25, armRz: -.3, nod: Math.sin(t * 2.4) * .05 });
-    talk(rosana, t); holdBaby(rosana, t, { dy: .02 }); bebe.pose({ armLz: 1.0 + Math.sin(t * 5) * .4, armRz: -1.0 - Math.sin(t * 5 + 1) * .4 }); bebe.legL.rotation.x = Math.sin(t * 6) * .3; bebe.legR.rotation.x = -Math.sin(t * 6) * .3;
-    SIX.visible = true; const r = eob(seg(t, 1.15, 1.75)); SIX.position.copy(P(1.6, lerp(-3.2, 1.55, r) + Math.sin(t * 1.6) * .05, Z0 - 1.0)); SIX.rotation.set(0, -.25 + Math.sin(t * .9) * .08, Math.sin(t * 1.3) * .04);
-    splash(t, 1.2, 1.6, Z0 - 1.0, 1.0); ripples(t, 1.6, Z0 - 1.0, 1.2, .7, 2.2);
-    camK([[1.15, [1.4, .9, Z0 + 5.6], [.5, .7, Z0]], [3.2, [1.0, .75, Z0 + 4.6], [.4, .65, Z0]], [6.8, [.6, .6, Z0 + 3.6], [.0, .55, Z0 + .3]]], t);
-  } else if (t < 9.5) { // S3: close na Rosana, piscadinha, cadeado
-    rosana.root.visible = true; at(rosana, 0, -1.3 + bob, Z0 + .3); rosana.pose({ armLx: -1.2, armRx: -1.0, armLz: .25, armRz: -.3, tilt: Math.sin(t * 1.8) * .06 });
-    talk(rosana, t); holdBaby(rosana, t, { dx: -.12 }); bebe.pose({ armLz: .6, armRz: -.6 });
-    if (t > 8.15 && t < 8.45) rosana.face.blink = 0; // piscadinha via olho (aproximação)
+  const DK = .0; // altura do deck
+  if (!window._fl) { window._fl = mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), M(0xeeeeec), 0, 0, 0, scene, false); window._fl.position.copy(P(0, -.21, Z0 + 20)); }
+  const sad = t < 6.8; mae.face.happy = !sad; mae.capM.visible = t >= 9.5;
+  if (t < 2.33) { // S1: mãe insegura na borda, bebê querendo a água
+    mae.root.visible = true; at(mae, .3, DK, Z0 + 2.75, .35 + Math.sin(t * 1.3) * .05); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25, tilt: -.06, nod: .12 });
+    holdBaby(mae, t, { dy: -.35, dx: .15 }); bebe.pose({ armLx: -2.4 + Math.sin(t * 6) * .3, armRx: -2.2 - Math.sin(t * 6) * .3 }); bebe.legL.rotation.x = Math.sin(t * 8) * .35; bebe.legR.rotation.x = -Math.sin(t * 8) * .35;
+    camK([[0, [-1.5, 2.6, Z0 + 10.5], [.3, 1.1, Z0 + 2.4]], [2.33, [-1.0, 2.4, Z0 + 9.5], [.3, 1.2, Z0 + 2.4]]], t);
+  } else if (t < 6.8) { // S2: Rosana chega de uniforme e explica; 6 sobe da piscina
+    mae.root.visible = true; at(mae, -.4, DK, Z0 + 2.75, .5); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25, turn: .25 }); holdBaby(mae, t, { dy: -.35, dx: .15 }); bebe.pose({ armLz: .9, armRz: -.9 + Math.sin(t * 5) * .3 });
+    const w = seg(t, 2.33, 3.3); rosana.root.visible = true; at(rosana, lerp(3.6, 1.3, eio(w)), DK, Z0 + 2.95, w < 1 ? -1.3 : -.55);
+    rosana.pose(w < 1 ? { walk: 1, phase: t * 9 } : { armRz: -.6 + Math.sin(t * 3) * .25, armRx: -.6, armLz: .2, nod: Math.sin(t * 2.4) * .05 }); talk(rosana, t);
+    SIX.visible = t > 3.0; const r = eob(seg(t, 3.0, 3.6)); SIX.position.copy(P(.45, lerp(-3.2, 2.5, r) + Math.sin(t * 1.6) * .05, Z0 - .6)); SIX.rotation.set(0, -.2 + Math.sin(t * .9) * .08, Math.sin(t * 1.3) * .04); SIX.scale.setScalar(.8);
+    splash(t, 3.05, .45, Z0 - .6, 1.0); ripples(t, .45, Z0 - .6, 3.05, .7, 2.2);
+    camK([[2.33, [.8, 3.0, Z0 + 12.5], [.8, 1.2, Z0 + 2.0]], [6.8, [.9, 2.8, Z0 + 11.5], [.8, 1.3, Z0 + 2.0]]], t);
+  } else if (t < 9.5) { // S3: close Rosana, cadeado
+    rosana.root.visible = true; at(rosana, 0, DK, Z0 + 2.9); rosana.pose({ armRz: -.4, armRx: -.9 + Math.sin(t * 3) * .15, armLz: .15, tilt: Math.sin(t * 1.8) * .06 }); talk(rosana, t);
     if (t > 8.15 && t < 8.45) rosana.face.blink = Math.sin(seg(t, 8.15, 8.45) * Math.PI);
-    camK([[6.8, [.35, .95, Z0 + 2.4], [0, .85, Z0 + .3]], [9.5, [.2, .95, Z0 + 2.0], [0, .88, Z0 + .3]]], t);
-  } else if (t < 13.4) { // S4: bebê chutando
-    rosana.root.visible = true; at(rosana, 0, -1.35 + bob, Z0 - .1); rosana.pose({ armLx: -1.45, armRx: -1.45, armLz: .1, armRz: -.1 }); talk(rosana, t);
-    bebe.root.visible = true; bebe.root.position.copy(P(0, WY + .05 + Math.sin(t * 3) * .02, Z0 + .55)); bebe.root.rotation.set(0, 0, Math.PI / 2 - .1);
-    const kk = Math.sin(t * 11) * .7; bebe.pose({ armLx: -.4, armRx: .4, armLz: 2.6, armRz: -2.6 + .3 }); bebe.legL.rotation.x = kk; bebe.legR.rotation.x = -kk;
-    bebe.face.mouth = (Math.sin(t * 3) > .3) ? .5 : 0;
-    ripples(t, -.55, Z0 + .6, 9.5, .35, .9); splash(t, 9.5 + Math.floor((t - 9.5) / .6) * .6, -.6, Z0 + .6, .25);
-    camK([[9.5, [.6, 1.0, Z0 + 2.9], [-.1, .1, Z0 + .5]], [13.4, [-.4, 1.15, Z0 + 2.7], [-.1, .1, Z0 + .5]]], t);
-  } else if (t < 17.5) { // S5: passeio pela piscina aquecida, turmas
+    camK([[6.8, [.5, 2.0, Z0 + 7.8], [0, 1.75, Z0 + 2.9]], [9.5, [.3, 2.0, Z0 + 7.0], [0, 1.8, Z0 + 2.9]]], t);
+  } else if (t < 13.4) { // S4: mãe e bebê na água, bebê chuta; Rosana orienta da borda
+    mae.root.visible = true; at(mae, -.2, -1.3 + bob, Z0 + .9, .1); mae.pose({ armLx: -1.45, armRx: -1.45, armLz: .1, armRz: -.1 });
+    bebe.root.visible = true; bebe.root.position.copy(P(-.2, WY + .05 + Math.sin(t * 3) * .02, Z0 + 1.45)); bebe.root.rotation.set(0, 0, Math.PI / 2 - .1);
+    const kk = Math.sin(t * 11) * .7; bebe.pose({ armLz: 2.6, armRz: -2.3 }); bebe.legL.rotation.x = kk; bebe.legR.rotation.x = -kk; bebe.face.mouth = (Math.sin(t * 3) > .3) ? .5 : 0;
+    rosana.root.visible = true; at(rosana, 1.25, DK, Z0 + 2.75, -.7); rosana.pose({ armRz: -.3, armRx: -1.1 + Math.sin(t * 2.5) * .2, armLz: .2, tilt: .1, nod: .15 }); talk(rosana, t);
+    ripples(t, -.75, Z0 + 1.45, 9.5, .35, .9); splash(t, 9.5 + Math.floor((t - 9.5) / .6) * .6, -.8, Z0 + 1.45, .25);
+    camK([[9.5, [-.3, 3.2, Z0 + 8.8], [.35, .5, Z0 + 1.6]], [13.4, [.5, 3.0, Z0 + 8.2], [.35, .5, Z0 + 1.6]]], t);
+  } else if (t < 17.5) { // S5: a piscina inteira: aquecida, turmas por idade
     for (const [k, x, z, ph] of [[kid1, -3.4, Z0 - .3, 0], [kid2, -1.6, Z0 + .4, 1.3], [kid3, .4, Z0 - .5, 2.2]]) {
       k.root.visible = true; at(k, x, -1.0 + Math.sin(t * 2.6 + ph) * .08, z, Math.sin(t + ph) * .3); k.pose({ armLz: 2.3 + Math.sin(t * 6 + ph) * .3, armRz: -2.3 - Math.sin(t * 6 + ph) * .3, hop: Math.max(0, Math.sin(t * 2.6 + ph)) * .2 }); k.face.mouth = .55 + .2 * Math.sin(t * 7 + ph);
     }
-    rosana.root.visible = true; at(rosana, 2.2, -1.3 + bob, Z0 + .2, -.4); rosana.pose({ armRz: -1.9 + Math.sin(t * 5) * .25, armLz: .3 }); talk(rosana, t);
+    mae.root.visible = true; at(mae, 2.4, -1.3 + bob, Z0 + .6, -.3); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25 }); holdBaby(mae, t, { dy: .02 });
+    rosana.root.visible = true; at(rosana, -1.0, DK, Z0 + 2.8, .2); rosana.pose({ armRz: -1.9 + Math.sin(t * 5) * .25, armLz: .3 }); talk(rosana, t);
     ripples(t, -1.6, Z0 + .4, 13.4, .7, 1.4);
-    camK([[13.4, [-5.0, 1.6, Z0 + 4.2], [-2.6, .2, Z0]], [17.5, [1.6, 1.4, Z0 + 4.6], [-.6, .2, Z0]]], t);
-  } else if (t < 22.95) { // S6: 1ª aula = adaptação no colo da mãe
-    mae.root.visible = true; at(mae, -.45, -1.3 + bob, Z0 + .3, .25); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25, tilt: .08 });
+    camK([[13.4, [-7, 4.4, Z0 + 10.5], [-1.0, .6, Z0 + .5]], [17.5, [3.5, 4.0, Z0 + 10.5], [-.4, .6, Z0 + .5]]], t);
+  } else if (t < 22.95) { // S6: 1ª aula = adaptação no colo, Rosana do lado; mãe já tranquila
+    mae.root.visible = true; at(mae, -.35, -1.3 + bob, Z0 + 1.0, .25); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25, tilt: .08 });
     holdBaby(mae, t, { dy: .05 + Math.sin(t * 1.6) * .03 }); bebe.pose({ armLz: .9 + Math.sin(t * 2) * .2, armRz: -.9 }); bebe.legL.rotation.x = Math.sin(t * 3) * .2; bebe.legR.rotation.x = -Math.sin(t * 3) * .2;
-    rosana.root.visible = true; at(rosana, .85, -1.3 + bob, Z0 + .1, -.55); rosana.pose({ armLx: -.9, armLz: -.2 + Math.sin(t * 2.2) * .1, armRz: -.2 }); talk(rosana, t);
-    ripples(t, -.3, Z0 + .8, 17.5, 1.1, .9);
-    camK([[17.5, [1.2, .9, Z0 + 5.0], [.2, .6, Z0 + .3]], [22.95, [.5, .8, Z0 + 3.9], [.1, .65, Z0 + .3]]], t);
-  } else { // S7: criança na prancha + CTA
-    BOARD.visible = true; const wob = Math.sin(t * 3.4) * .12; BOARD.position.copy(P(-.4, WY + .03, Z0 + .5)); BOARD.rotation.set(wob * .5, 0, wob);
-    kid1.root.visible = true; kid1.root.position.copy(P(-.4, WY + .08, Z0 + .5)); kid1.root.rotation.set(wob * .5, .3, wob); kid1.pose({ sit: .55, armLz: 1.4 + wob * 2, armRz: -1.4 + wob * 2 }); kid1.face.mouth = .6;
-    rosana.root.visible = true; at(rosana, 1.1, -1.3 + bob, Z0 + .1, -.35); rosana.pose({ armRz: -2.4 + Math.sin(t * 7) * .35, armLz: .3 }); talk(rosana, t);
-    ripples(t, -.4, Z0 + .5, 22.95, .9, 1.3);
-    camK([[22.95, [.3, .9, Z0 + 4.4], [.3, .3, Z0 + .3]], [27, [.2, 1.0, Z0 + 5.0], [.3, .35, Z0 + .3]]], t);
+    rosana.root.visible = true; at(rosana, 1.05, DK, Z0 + 2.65, -.5); rosana.pose({ armRx: -1.0, armRz: -.1 + Math.sin(t * 2.2) * .1, armLz: .2, tilt: .12, nod: .12 }); talk(rosana, t);
+    ripples(t, -.3, Z0 + 1.5, 17.5, 1.1, .9);
+    camK([[17.5, [1.4, 3.1, Z0 + 9.4], [.3, .9, Z0 + 1.8]], [22.95, [.6, 2.8, Z0 + 8.4], [.3, 1.0, Z0 + 1.8]]], t);
+  } else { // S7: CTA — mãe e bebê felizes, criança na prancha, Rosana acena
+    BOARD.visible = true; const wob = Math.sin(t * 3.4) * .12; BOARD.position.copy(P(-2.0, WY + .03, Z0 + .3)); BOARD.rotation.set(wob * .5, 0, wob);
+    kid1.root.visible = true; kid1.root.position.copy(P(-2.0, WY + .08, Z0 + .3)); kid1.root.rotation.set(wob * .5, .3, wob); kid1.pose({ sit: .55, armLz: 1.4 + wob * 2, armRz: -1.4 + wob * 2 }); kid1.face.mouth = .6;
+    mae.root.visible = true; at(mae, -.2, -1.3 + bob, Z0 + 1.0, .1); mae.pose({ armLx: -1.25, armRx: -1.25, armLz: .25, armRz: -.25 }); holdBaby(mae, t, { dy: .05 }); bebe.pose({ armRz: -2.4 + Math.sin(t * 7) * .4, armLz: .8 }); mae.face.mouth = .5;
+    rosana.root.visible = true; at(rosana, .95, DK, Z0 + 2.75, -.3); rosana.pose({ armRz: -2.4 + Math.sin(t * 7) * .35, armLz: .3 }); talk(rosana, t);
+    ripples(t, -2.0, Z0 + .3, 22.95, .9, 1.3);
+    camK([[22.95, [.0, 3.0, Z0 + 10.5], [-.2, .9, Z0 + 1.2]], [27, [.0, 3.3, Z0 + 11.5], [-.2, .9, Z0 + 1.2]]], t);
   }
   for (const c of [rosana, mae, bebe, kid1, kid2, kid3]) if (c.root.visible) c.updateFace();
 }
 let T = 0;
 window.renderAt = (t) => {
   update(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
-  fx.clearRect(0, 0, W, H); confetti(t, 1.15, 3.2, 40, 2, true); confetti(t, 23.0, 27, 100, 5, false);
+  fx.clearRect(0, 0, W, H); confetti(t, 3.05, 5.0, 40, 2, true); confetti(t, 23.0, 27, 100, 5, false);
   setHook(t); setInfo(t); setLock(t); setRcard(t); setEnd(t); setCaption(t);
   renderer.render(scene, cam); return true;
 };
-window.renderCover = () => { window.renderAt(2.2); ['cap', 'rcard', 'info'].forEach(i => document.getElementById(i).style.opacity = 0); document.getElementById('hook').innerHTML = 'SEU <span class="hl">BEBÊ</span> JÁ<br>PODE NADAR?'; document.getElementById('covc').style.display = 'block'; };
+window.renderCover = () => { window.renderAt(4.6); ['cap', 'rcard', 'info'].forEach(i => document.getElementById(i).style.opacity = 0); document.getElementById('hook').innerHTML = 'SEU <span class="hl">BEBÊ</span> JÁ<br>PODE NADAR?'; document.getElementById('covc').style.display = 'block'; };
 await document.fonts.ready;
 window.TOTAL = TOTAL; window.ready = true;
 
