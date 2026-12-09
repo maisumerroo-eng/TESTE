@@ -78,7 +78,7 @@ function setInfo(t) {
   const el = document.getElementById('info'); const b = INFO.find(b => t >= b[0] && t < b[1]);
   if (!b) { el.style.opacity = 0; return; }
   el.innerHTML = b[2]; const k = eob(seg(t, b[0], b[0] + .3)); const out = seg(t, b[1] - .12, b[1]);
-  el.style.opacity = 1 - out; const top = t > 5.3; el.style.top = top ? '300px' : '1130px'; el.style.transform = `translateX(-50%) scale(${(.5 + .5 * k) * (top ? 1.2 : 1)}) rotate(${(1 - k) * -5}deg)`;
+  el.style.opacity = 1 - out; const top = t > 5.3; el.style.top = top ? '300px' : '1130px'; el.style.transform = `translateX(-50%) scale(${(.5 + .5 * k) * (top ? Math.min(1.2, 940 / Math.max(1, el.offsetWidth)) : 1)}) rotate(${(1 - k) * -5}deg)`;
 }
 function setHook(t) { // título só enquanto a pergunta vale (até 'pediatra'); depois sai suave e libera o topo
   const el = document.getElementById('hook'); const k = eob(seg(t, 0, .3)); const o = eio(seg(t, 5.0, 5.6));

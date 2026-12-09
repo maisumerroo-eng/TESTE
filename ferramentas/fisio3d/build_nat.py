@@ -8,7 +8,7 @@ extra = """
 .info b{color:#2a7fd8}
 .lock{position:absolute;left:800px;top:520px;width:170px;height:170px;border-radius:50%;background:#fff;border:7px solid #14213d;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 12px 0 rgba(0,0,0,.15)}
 .namecard{top:1560px}
-.endc{position:absolute;top:1090px;left:50%;transform:translateX(-50%);text-align:center;opacity:0}
+.endc{position:absolute;top:1330px;left:50%;transform:translateX(-50%);text-align:center;opacity:0}
 .endc .l1{font:700 80px Fred;color:#fff;-webkit-text-stroke:14px #14213d;paint-order:stroke fill}
 .endc .l2{display:inline-block;margin-top:6px;background:#ffd23f;border:8px solid #14213d;border-radius:22px;padding:4px 40px;font:700 124px Fred;color:#14213d;transform:rotate(-2deg);box-shadow:0 12px 0 rgba(0,0,0,.18)}
 .endc .endsub{white-space:nowrap}
