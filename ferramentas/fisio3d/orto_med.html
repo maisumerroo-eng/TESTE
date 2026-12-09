@@ -1,0 +1,302 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+body{background:radial-gradient(110% 65% at 50% 45%,#ffffff 0%,#eef4f9 55%,#dbe6f0 100%)}
+canvas{position:absolute;left:0;top:0}
+#ui{position:absolute;inset:0;pointer-events:none}
+#hook{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:800;font-size:100px;letter-spacing:-3px;color:#0b2540;line-height:1}
+#hook b{color:#e0303a}
+#head{position:absolute;top:250px;left:40px;right:40px;text-align:center;font-weight:800;font-size:74px;letter-spacing:-2px;color:#0b2540;line-height:1.05;opacity:0}
+#head b{color:#0a7cc2}#head i{font-style:normal;color:#e0303a}
+#head .n{display:inline-block;width:86px;height:86px;line-height:86px;border-radius:50%;background:#0b2540;color:#fff;font-size:54px;letter-spacing:0;margin-right:18px;vertical-align:8px}
+#cap{position:absolute;top:1520px;left:60px;right:60px;text-align:center;font-weight:800;font-size:60px;color:#0b2540;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 9px;opacity:.35}#cap span.now{opacity:1;color:#0a7cc2}#cap span.done{opacity:1}
+#head,#cap,#hook{text-shadow:0 0 18px #fff,0 0 30px #fff,0 0 6px #fff}
+.lab{position:absolute;height:0;opacity:0}
+.lab i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c,#0a7cc2);box-sizing:border-box}
+.lab u{position:absolute;top:-1.5px;height:3px;background:#0b2540;opacity:.75}
+.lab span{position:absolute;top:-36px;white-space:nowrap;background:#fff;color:#0b2540;font-weight:800;font-size:40px;padding:10px 24px;border-radius:40px;box-shadow:0 8px 26px rgba(11,37,64,.18);border:4px solid var(--c,#0a7cc2)}
+.box{position:absolute;left:50%;top:400px;transform:translateX(-50%);background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(11,37,64,.2);padding:26px 40px;opacity:0;white-space:nowrap;color:#0b2540}
+.box h4{margin:0 0 12px;font-weight:800;font-size:34px;color:#6b7a93;letter-spacing:1px}
+.opt{font-weight:800;font-size:46px;padding:6px 0;display:flex;align-items:center;gap:18px}
+.opt i{font-style:normal;width:52px;height:52px;border-radius:14px;border:4px solid #c7d2de;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:36px}
+.opt.on i{background:#22b35a;border-color:#22b35a}.opt.off{color:#b5c0cc}
+.bar{width:520px;height:40px;border-radius:22px;background:#e8eef4;overflow:hidden;margin:4px 0 16px}.bar div{height:100%;border-radius:22px}
+.list3{position:absolute;top:400px;left:110px;right:110px}
+.list3 div{background:#fff;border-radius:30px;box-shadow:0 14px 40px rgba(11,37,64,.18);padding:20px 34px;margin-bottom:24px;font-weight:800;font-size:60px;color:#0b2540;opacity:0;white-space:nowrap}
+.list3 b{display:inline-block;width:78px;height:78px;line-height:78px;text-align:center;border-radius:50%;background:#0a7cc2;color:#fff;margin-right:24px;font-size:50px}
+.pills{position:absolute;top:400px;left:0;right:0;text-align:center}
+.pills div{display:inline-block;margin:0 8px 18px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(11,37,64,.18);padding:14px 34px;font-weight:800;font-size:46px;color:#0b2540;opacity:0;white-space:nowrap}
+.pills div.g{background:#0a7cc2;color:#fff}
+.stamp{position:absolute;opacity:0;font-weight:800;font-size:230px;color:#e0303a;transform:translate(-50%,-50%);text-shadow:0 0 0 #fff,0 8px 30px rgba(0,0,0,.2)}
+.therm{position:absolute;left:820px;top:470px;width:120px;opacity:0;text-align:center}
+.therm .t{margin:0 auto;width:46px;height:300px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(11,37,64,.2);position:relative;overflow:hidden}
+.therm .t div{position:absolute;left:8px;right:8px;bottom:8px;border-radius:16px}
+.therm .lb{margin-top:12px;font-weight:800;font-size:32px;color:#0b2540}
+.clk{position:absolute;left:110px;top:470px;width:190px;height:190px;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(11,37,64,.2);opacity:0}
+.clk .hd{position:absolute;left:50%;bottom:50%;width:10px;margin-left:-5px;background:#0b2540;border-radius:5px;transform-origin:50% 100%}
+.clk .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:14px;font-weight:800;font-size:32px;color:#0b2540;white-space:nowrap}
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 70% at 50% 38%,#ffffff 0%,#f2f6fa 55%,#e2eaf2 100%)}
+#ph{position:absolute;left:150px;top:250px;width:780px;height:1000px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(11,37,64,.28)}
+#ph img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#ph .g{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(transparent,rgba(5,20,38,.86))}
+#ph .nm{position:absolute;left:44px;bottom:96px;color:#fff;font-weight:800;font-size:58px;letter-spacing:-1px}
+#ph .cr{position:absolute;left:44px;right:30px;bottom:42px;color:#dbe9f6;font-weight:600;font-size:29px}
+#cta{position:absolute;top:1300px;left:0;right:0;text-align:center}
+#cta .p{display:inline-block;background:#0b2540;color:#fff;font-weight:800;font-size:84px;letter-spacing:-1px;padding:22px 56px;border-radius:70px}
+#cta .p b{color:#5cc3ff}
+#cta .s{margin-top:22px;font-weight:600;font-size:36px;color:#0b2540}
+#lg{position:absolute;top:1530px;left:0;right:0;text-align:center}#lg img{height:118px}
+#covc{display:none;position:absolute;top:1180px;left:0;right:0;text-align:center}
+#covc .s{display:inline-block;background:#e0303a;color:#fff;font-weight:800;font-size:58px;padding:14px 36px;border-radius:24px}
+#covc .c{margin-top:24px;font-weight:800;font-size:64px;color:#0b2540}#covc .c b{color:#0a7cc2}
+#covc img{display:block;margin:22px auto 0;height:110px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ui">
+<div id="hook"><b>VIROU</b> O<br>TORNOZELO?</div>
+<div id="head"></div>
+<div class="list3" id="list3"><div><b>1</b>Avaliação</div><div><b>2</b>Menos dor</div><div><b>3</b>Retorno seguro</div></div>
+<div class="box" id="ask"><h4>O QUE LESIONOU?</h4><div class="opt"><i>✓</i>ligamento</div><div class="opt"><i>✓</i>músculo</div><div class="opt"><i>✓</i>articulação</div></div>
+<div class="box" id="plan"><h4>SEU PLANO</h4><div class="opt on"><i>✓</i>o que lesionou</div><div class="opt on"><i>✓</i>tratamento</div><div class="opt on"><i>✓</i>volta ao esporte</div></div>
+<div class="box" id="bars"><h4>DOR</h4><div class="bar"><div id="bdor"></div></div><h4>MOVIMENTO</h4><div class="bar"><div id="bmov"></div></div></div>
+<div class="pills" id="pills"><div>terapia manual</div><div>exercício</div><div>laser · tecar · ondas de choque</div></div>
+<div class="therm" id="therm"><div class="t"><div id="tq"></div></div><div class="lb">pele</div></div>
+<div class="clk" id="clk"><div class="hd" id="hh" style="height:52px"></div><div class="hd" id="hm" style="height:78px;width:7px;margin-left:-3.5px"></div><div class="lb">dias...</div></div>
+<div class="stamp" id="stamp">✕</div>
+<div id="labs"></div>
+<div id="cap"></div>
+<div id="end"><div id="ph"><img src="assets/orto_foto.jpg"><div class="g"></div><div class="nm">Dr. Luiz Siqueira</div><div class="cr">Fisioterapia Ortopédica e Esportiva · CREFITO 19/57024-F</div></div>
+<div id="cta"><div class="p">COMENTA <b>PLANO</b></div><div class="s">e receba como funciona a avaliação</div></div><div id="lg"><img src="assets/logo.png"></div></div>
+<div id="covc"><div class="s">SÓ GELO NÃO BASTA</div><div class="c">Comenta <b>PLANO</b></div><img src="assets/logo.png"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W = 1080, H = 1920, TOTAL = 30.8, END = 26.45;
+const WORDS = await (await fetch('orto2_words.json')).json();
+await document.fonts.load('800 40px Inter'); await document.fonts.load('600 40px Inter');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eob = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H); R.setClearColor(0, 0); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(30, W / H, .05, 200);
+S.add(new THREE.HemisphereLight(0xffffff, 0xbfd0e2, 1.7));
+const kl = new THREE.DirectionalLight(0xffffff, 2.4); kl.position.set(3, 6, 6); S.add(kl);
+const rl = new THREE.DirectionalLight(0xbfe2ff, 1.3); rl.position.set(-5, 2, -4); S.add(rl);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+function add(par, geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); par.add(m); return m; }
+
+// ---------- materiais ----------
+const skinMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+  uniforms: { uB: { value: new THREE.Color(0xf3c9a8) }, uE: { value: new THREE.Color(0xffffff) }, uCold: { value: 0 }, uO: { value: 1 }, uX: { value: 0 } },
+  vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `uniform vec3 uB; uniform vec3 uE; uniform float uCold; uniform float uO; uniform float uX; varying vec3 vN; varying vec3 vV;
+    void main(){ float f = pow(1.-abs(dot(normalize(vN),normalize(vV))), 2.); vec3 b = mix(uB, vec3(.62,.84,1.), uCold);
+      float a = mix(.92, .12 + .7*f, uX); vec3 c = mix(b*(.75+.35*dot(normalize(vN),normalize(vec3(.4,.7,.6)))), mix(b, uE, .6), f*uX);
+      gl_FragColor = vec4(c, a*uO); }` });
+const boneM = M(0xf4ecdc, { roughness: .45, emissive: 0x6b604a, emissiveIntensity: .12 });
+
+// ---------- perna (pivô no tornozelo) ----------
+const LEG = new THREE.Group(); S.add(LEG);
+const SHIN = new THREE.Group(); LEG.add(SHIN);
+const FOOT = new THREE.Group(); SHIN.add(FOOT); // pé gira no tornozelo
+// tíbia
+add(SHIN, new THREE.CapsuleGeometry(.2, 2.6, 8, 20), boneM, -.05, 1.55, -.06);
+add(SHIN, new THREE.SphereGeometry(.3, 20, 14), boneM, -.05, .25, -.06).scale.set(1, .55, 1.1);
+add(SHIN, new THREE.SphereGeometry(.12, 16, 12), boneM, -.02, .02, -.33); // maléolo medial
+// fíbula (lateral = +z)
+add(SHIN, new THREE.CapsuleGeometry(.075, 2.5, 6, 14), boneM, -.12, 1.45, .3);
+add(SHIN, new THREE.SphereGeometry(.13, 16, 12), boneM, -.1, -.02, .32).scale.set(1, 1.35, 1); // maléolo lateral
+// músculo fibular (para destacar)
+const musM = new THREE.MeshStandardMaterial({ color: 0xc0464a, transparent: true, opacity: 0, roughness: .6, emissive: 0x801010, emissiveIntensity: .3, depthWrite: false });
+const MUS = add(SHIN, new THREE.CapsuleGeometry(.14, 1.6, 8, 16), musM, -.28, 1.6, .3);
+// cápsula articular
+const capM = new THREE.MeshStandardMaterial({ color: 0x5cc3ff, transparent: true, opacity: 0, emissive: 0x1a7fd0, emissiveIntensity: .5, depthWrite: false, side: THREE.DoubleSide });
+const CAPS = add(SHIN, new THREE.TorusGeometry(.42, .07, 12, 40), capM, 0, -.12, 0); CAPS.rotation.x = Math.PI / 2;
+// ossos do pé (no FOOT)
+add(FOOT, new THREE.SphereGeometry(.3, 20, 14), boneM, .05, -.2, 0).scale.set(1.25, .75, 1); // tálus
+add(FOOT, new THREE.SphereGeometry(.36, 20, 14), boneM, -.42, -.55, 0).scale.set(1.35, .9, .85); // calcâneo
+add(FOOT, new THREE.SphereGeometry(.22, 16, 12), boneM, .45, -.42, -.05).scale.set(1, .7, 1.4); // navicular/cuboide
+for (let i = 0; i < 5; i++) { const z = -.28 + i * .14; const mt = add(FOOT, new THREE.CapsuleGeometry(.055, .72, 6, 10), boneM, 1.05, -.62 + i * .01, z); mt.rotation.z = Math.PI / 2 - .22;
+  const ph = add(FOOT, new THREE.CapsuleGeometry(.045, .26 - i * .02, 6, 8), boneM, 1.62 - i * .03, -.73, z * 1.08); ph.rotation.z = Math.PI / 2 - .05; }
+// ligamento talofibular anterior: fibras
+const L1 = V(.02, -.2, .34); // na fíbula (SHIN)
+const F1 = V(.42, -.28, .26); // no tálus/colo (FOOT)
+const FIB = []; const fr = rng(3);
+for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 6), new THREE.MeshStandardMaterial({ color: 0xffe6dc, roughness: .4, emissive: 0, emissiveIntensity: .8 }));
+  const m2 = m.clone(); m2.material = m.material; SHIN.add(m); SHIN.add(m2); FIB.push({ m, m2, o: V((fr() - .5) * .1, (fr() - .5) * .12, (fr() - .5) * .05), br: 1.12 + fr() * .2 }); }
+const D0 = (() => { FOOT.updateMatrixWorld(true); return L1.distanceTo(F1); })();
+// inchaço
+const SW = add(SHIN, new THREE.SphereGeometry(.5, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff3b2e, transparent: true, opacity: 0, depthWrite: false }), .15, -.15, .42); SW.renderOrder = 5;
+const DROPS = []; for (let i = 0; i < 40; i++) { const d = add(SHIN, new THREE.SphereGeometry(.025, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff6a5a, transparent: true, opacity: 0 })); d.userData.r = [fr(), fr(), fr()]; DROPS.push(d); }
+
+// pele (marching cubes, deforma com o pé)
+const MC = new MarchingCubes(64, skinMat, false, false, 90000); MC.isolation = 80; MC.renderOrder = 10; S.add(MC);
+const MCS = 2.6, MCC = V(.5, .7, 0); MC.scale.setScalar(MCS);
+function ball(p, r) { const n = p.clone().sub(MCC).divideScalar(2 * MCS).addScalar(.5); const rn = r / (2 * MCS); MC.addBall(n.x, n.y, n.z, rn * rn * 92, 12); }
+function buildSkin() {
+  MC.reset(); LEG.updateMatrixWorld(true);
+  for (let i = 0; i <= 9; i++) { const y = .1 + i * .32; const r = .27 + .11 * Math.sin(Math.min(1, i / 8) * Math.PI) * (i > 3 ? 1 : .5); ball(SHIN.localToWorld(V(-.1 - (i > 4 ? .08 : 0), y, 0)), r); }
+  const fp = [[-.45, -.52, 0, .42], [-.05, -.35, 0, .38], [.35, -.45, 0, .36], [.75, -.55, 0, .34], [1.1, -.62, -.02, .32], [1.45, -.66, -.04, .28], [1.7, -.7, -.06, .24], [1.45, -.68, .18, .2]];
+  fp.forEach(([x, y, z, r]) => ball(FOOT.localToWorld(V(x, y, z)), r * .82));
+  ball(SHIN.localToWorld(V(-.08, -.02, .3)), .2); ball(SHIN.localToWorld(V(-.04, .0, -.32)), .2);
+  MC.update();
+}
+// chão / meio-fio
+const GROUND = new THREE.Group(); S.add(GROUND);
+add(GROUND, new THREE.BoxGeometry(12, .4, 8), M(0xd9dee4, { roughness: .9 }), 0, -1.35, 0);
+const CURB = add(GROUND, new RoundedBoxGeometry(12, .5, 3, 3, .06), M(0xb9c2cc, { roughness: .8 }), 0, -.9, -1.6);
+// gelo
+const ICE = new THREE.Group(); S.add(ICE);
+add(ICE, new RoundedBoxGeometry(.9, .22, .75, 4, .1), new THREE.MeshStandardMaterial({ color: 0xa8e2ff, transparent: true, opacity: .85, roughness: .15, emissive: 0x3aa0e0, emissiveIntensity: .25 }));
+const FROST = []; for (let i = 0; i < 70; i++) { const s = add(S, new THREE.SphereGeometry(.03, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); s.userData.r = [fr(), fr(), fr()]; FROST.push(s); }
+// mãos (luva)
+const gloveM = M(0x7fb6ff, { roughness: .45 });
+function hand() { const g = new THREE.Group(); add(g, new RoundedBoxGeometry(.55, .62, .2, 3, .08), gloveM);
+  for (let i = 0; i < 4; i++) add(g, new THREE.CapsuleGeometry(.065, .36, 6, 10), gloveM, -.2 + i * .135, .5, 0);
+  const th = add(g, new THREE.CapsuleGeometry(.075, .3, 6, 10), gloveM, .34, .05, .05); th.rotation.z = -.8; S.add(g); return g; }
+const HL = hand(), HR = hand(); HL.scale.setScalar(.7); HR.scale.setScalar(.7);
+// disco de equilíbrio, aparelho, ondas
+const DISC = add(S, new THREE.SphereGeometry(1.1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0x2a7fd8, { roughness: .35 }));
+const APP = new THREE.Group(); add(APP, new THREE.CylinderGeometry(.16, .2, .55, 20), M(0xe9edf2, { roughness: .3 })); add(APP, new THREE.CylinderGeometry(.2, .2, .1, 20), M(0x1f6fe0), 0, -.32, 0); S.add(APP);
+const RINGS = []; for (let i = 0; i < 5; i++) { const r = add(S, new THREE.TorusGeometry(1, .02, 8, 48), new THREE.MeshBasicMaterial({ color: 0x46c8ff, transparent: true, opacity: 0, depthWrite: false })); RINGS.push(r); }
+
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+function mkLab(txt, c) { const d = document.createElement('div'); d.className = 'lab'; d.style.setProperty('--c', c); d.innerHTML = `<i></i><u></u><span>${txt}</span>`; $('labs').appendChild(d); return d; }
+const LB = { lig: mkLab('ligamento', '#e0303a'), lig2: mkLab('ligamento', '#22b35a'), mus: mkLab('músculo', '#c0464a'), art: mkLab('articulação', '#0a7cc2'), inch: mkLab('inchaço', '#e0303a') };
+function proj(v) { const p = v.clone().project(cam); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; }
+function labAt(l, wp, o, dx = 260, dy = -120) { const [x, y] = proj(wp); l.style.opacity = o; l.style.left = x + 'px'; l.style.top = y + 'px';
+  const u = l.querySelector('u'), s = l.querySelector('span'); const L = Math.hypot(dx, dy); const ang = Math.atan2(dy, dx);
+  u.style.width = L + 'px'; u.style.left = '0px'; u.style.transformOrigin = '0 50%'; u.style.transform = `rotate(${ang}rad)`;
+  s.style.left = (dx > 0 ? dx : dx - s.offsetWidth) + 'px'; s.style.top = (dy - 36) + 'px'; }
+function popIn(el, t, a, b) { const k = eob(seg(t, a, a + .32)); el.style.opacity = (t >= a && t < b) ? Math.min(seg(t, a, a + .15), 1 - seg(t, b - .2, b)) : 0; return k; }
+const HEADS = [[1.44, 3.92, 'SÓ <b>GELO</b> NÃO BASTA'], [6.2, 13.2, '<span class="n">1</span>AVALIAÇÃO'], [13.2, 21.28, '<span class="n">2</span>MENOS DOR,<br>MAIS <b>MOVIMENTO</b>'], [21.3, END, '<span class="n">3</span>RETORNO <b>SEGURO</b>']];
+function setUI(t) {
+  { const el = $('hook'); const o = eio(seg(t, 1.0, 1.5)); const k = eob(seg(t, 0, .3)); el.style.opacity = 1 - o; el.style.filter = `blur(${o * 10}px)`; el.style.transform = `translateY(${-140 * o}px) scale(${.75 + .25 * k})`; }
+  { const el = $('head'); const h = HEADS.find(h => t >= h[0] && t < h[1]); if (h) { el.innerHTML = h[2]; const k = popIn(el, t, h[0], h[1]); el.style.transform = `scale(${.8 + .2 * k})`; } else el.style.opacity = 0; }
+  [...$('list3').children].forEach((d, i) => { const a = [4.88, 5.2, 5.36][i]; const k = eob(seg(t, a, a + .3)); d.style.opacity = (t >= a && t < 6.25) ? Math.min(1, seg(t, a, a + .12)) * (1 - seg(t, 6.05, 6.25)) : 0; d.style.transform = `translateX(${(1 - k) * -700}px)`; });
+  let k = popIn($('ask'), t, 9.0, 11.85); $('ask').style.transform = `translateX(-50%) scale(${.6 + .4 * k})`;
+  [...$('ask').querySelectorAll('.opt')].forEach((d, i) => { const a = [9.64, 10.4, 11.08][i]; d.className = 'opt ' + (t >= a ? 'on' : 'off'); });
+  k = popIn($('plan'), t, 11.9, 13.15); $('plan').style.transform = `translateX(-50%) scale(${.6 + .4 * k})`;
+  [...$('plan').querySelectorAll('.opt')].forEach((d, i) => d.style.opacity = ease(seg(t, 12.1 + i * .2, 12.3 + i * .2)));
+  k = popIn($('bars'), t, 13.84, 16.2); $('bars').style.transform = `translateX(-50%) scale(${.6 + .4 * k})`;
+  const dd = ease(seg(t, 14.2, 15.0)), mm = ease(seg(t, 14.84, 15.9));
+  $('bdor').style.width = (90 - 70 * dd) + '%'; $('bdor').style.background = `rgb(${224 - 190 * dd},${48 + 131 * dd},${58 + 32 * dd})`; $('bmov').style.width = (20 + 72 * mm) + '%'; $('bmov').style.background = '#22b35a';
+  [...$('pills').children].forEach((e, i) => { const a = [16.28, 17.24, 19.0][i]; const kk = eob(seg(t, a, a + .3)); e.style.opacity = (t >= a && t < 21.25) ? 1 - seg(t, 21.05, 21.25) : 0; e.style.transform = `scale(${.5 + .5 * kk})`; e.className = (t >= a && t < ([17.24, 19.0, 21.3][i])) ? 'g' : ''; });
+  k = popIn($('clk'), t, 2.4, 3.92); $('clk').style.transform = `scale(${.5 + .5 * k})`; const r = Math.max(0, t - 2.4) * 900; $('hm').style.transform = `rotate(${r}deg)`; $('hh').style.transform = `rotate(${r / 12}deg)`;
+  k = popIn($('therm'), t, 1.9, 3.92); $('therm').style.transform = `scale(${.5 + .5 * k})`; const tq = ease(seg(t, 2.0, 2.7)); $('tq').style.height = (85 - 60 * tq) + '%'; $('tq').style.background = `rgb(${224 - 170 * tq},${90 + 90 * tq},${80 + 160 * tq})`;
+  $('end').style.opacity = ease(seg(t, END, END + .4)); $('ph').style.transform = `scale(${.9 + .1 * eob(seg(t, END, END + .5))})`; $('cta').style.transform = `scale(${eob(seg(t, 26.68, 27.0))})`;
+  setCaption(t);
+}
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const e = /[.,!?:]$/.test(w[2]); const n = WORDS[i + 1]; if (e || cur.length >= 3 || !n || n[0] - w[1] > .35) { CH.push(cur); cur = []; } }); }
+function setCaption(t) { const el = $('cap'); if (t >= END) { el.innerHTML = ''; return; } let ci = -1; for (let i = 0; i < CH.length; i++) if (t >= CH[i][0][0] - .06) ci = i;
+  if (ci < 0) { el.innerHTML = ''; return; } const c = CH[ci]; if (t > c[c.length - 1][1] + .5 && (!CH[ci + 1] || t < CH[ci + 1][0][0] - .06)) { el.innerHTML = ''; return; }
+  el.innerHTML = c.map((w, j) => `<span class="${t < w[0] ? '' : (j === c.length - 1 || t < c[j + 1][0]) ? 'now' : 'done'}">${w[2].replace(/[,:]$/, '')}</span>`).join(''); }
+
+// ---------- cena ----------
+let lastStrain = 1;
+function setFibers(t, heal) {
+  const a = L1, b = FOOT.localToWorld(F1.clone()); SHIN.worldToLocal(b); FOOT.updateMatrixWorld(true);
+  const bw = SHIN.worldToLocal(FOOT.localToWorld(F1.clone()));
+  const strain = a.distanceTo(bw) / D0; lastStrain = strain;
+  FIB.forEach((f, i) => {
+    const pa = a.clone().add(f.o), pb = bw.clone().add(f.o); const broken = (strain > f.br || f.wasBroken) && heal < (i + 1) / FIB.length;
+    if (strain > f.br) f.wasBroken = true;
+    const col = heal > (i + 1) / FIB.length ? new THREE.Color(0x3fd27a) : new THREE.Color().lerpColors(new THREE.Color(0xffe6dc), new THREE.Color(0xff2a20), clamp((strain - 1) * 6));
+    f.m.material.color.copy(broken ? new THREE.Color(0xff2a20) : col); f.m.material.emissive.copy(broken || strain > 1.05 ? new THREE.Color(0x801010) : (heal > 0 ? new THREE.Color(0x0a5a2a) : new THREE.Color(0)));
+    const seg2 = (m, p, q) => { const d = q.clone().sub(p); m.position.copy(p).addScaledVector(d, .5); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.visible = d.length() > .001; };
+    if (!broken) { seg2(f.m, pa, pb); f.m2.visible = false; }
+    else { const fr2 = .38 + .08 * Math.sin(i * 3); seg2(f.m, pa, pa.clone().lerp(pb, fr2 - .1)); f.m2.visible = true; seg2(f.m2, pb, pb.clone().lerp(pa, (1 - fr2) - .15)); }
+  });
+}
+function resetFibers() { FIB.forEach(f => f.wasBroken = false); }
+function camSet(p, l) { p = l.clone().add(p.clone().sub(l).multiplyScalar(2.3)); cam.position.copy(p); cam.lookAt(l); cam.updateMatrixWorld(true); }
+function camK(keys, t) { let i = 0; while (i < keys.length - 1 && t > keys[i + 1][0]) i++; const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)]; const k = a === b ? 0 : eio(seg(t, a[0], b[0])); camSet(V(...a[1]).lerp(V(...b[1]), k), V(...a[2]).lerp(V(...b[2]), k)); }
+const ANK = () => SHIN.localToWorld(V(.1, -.15, .36));
+
+function update(t) {
+  // estado padrão
+  LEG.position.set(0, 0, 0); LEG.rotation.set(0, 0, 0); FOOT.rotation.set(0, 0, 0); GROUND.visible = false; ICE.visible = false; HL.visible = HR.visible = false; DISC.visible = false; APP.visible = false;
+  RINGS.forEach(r => r.material.opacity = 0); FROST.forEach(f => f.material.opacity = 0); DROPS.forEach(d => d.material.opacity = 0);
+  musM.opacity = 0; capM.opacity = 0; SW.material.opacity = 0; skinMat.uniforms.uCold.value = 0; skinMat.uniforms.uX.value = 1;
+  Object.values(LB).forEach(l => l.style.opacity = 0); $('stamp').style.opacity = 0;
+  let heal = 0, swell = 0;
+  if (t < 1.44) { // S1: pisa no meio-fio, pé vira pra dentro, ligamento rompe
+    GROUND.visible = true; skinMat.uniforms.uX.value = ease(seg(t, .35, .6));
+    const d = ease(seg(t, 0, .45)); LEG.position.set(-.2, lerp(1.6, 0, d), 0); LEG.rotation.z = lerp(.25, 0, d);
+    const inv = eio(seg(t, .45, .8)); FOOT.rotation.x = inv * .75; FOOT.rotation.z = -inv * .3; LEG.position.y -= inv * .2;
+    swell = ease(seg(t, .9, 1.44)) * .6; if (t < .45) resetFibers();
+    camK([[0, [2.2, 1.2, 7.2], [.4, .2, 0]], [.7, [1.4, .6, 5.2], [.3, -.1, .2]], [1.44, [1.2, .5, 4.6], [.2, -.1, .2]]], t);
+    if (t > .62) labAt(LB.lig, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(1, seg(t, .62, .8)), 220, -180);
+    setFibers(t, 0);
+  } else if (t < 3.95) { // S2: gelo esfria a pele, mas o ligamento continua rompido
+    FOOT.rotation.x = .05; skinMat.uniforms.uX.value = lerp(1, .5, ease(seg(t, 1.44, 1.9))) + .5 * ease(seg(t, 2.9, 3.3));
+    swell = .6 + .08 * Math.sin(t * 5);
+    const dn = eob(seg(t, 1.6, 2.0)); ICE.visible = true; const a = ANK(); ICE.position.copy(a).add(V(.05, lerp(1.6, .32, dn), .1)); ICE.rotation.set(.35, .2, -.15 + .05 * Math.sin(t * 3));
+    const cold = ease(seg(t, 2.0, 2.8)); skinMat.uniforms.uCold.value = cold;
+    FROST.forEach((f, i) => { const r = f.userData.r; const ph = ((t - 2.0) * .6 + r[0]) % 1; if (t > 2.0) { f.position.copy(a).add(V((r[1] - .5) * 1.2, .2 + ph * 1.1, .2 + (r[2] - .5) * .8)); f.material.opacity = Math.sin(ph * Math.PI) * .9; } });
+    camK([[1.44, [1.6, .9, 5.4], [.2, .1, .2]], [3.95, [1.3, .7, 4.8], [.2, .0, .2]]], t);
+    if (t > 2.9) { labAt(LB.lig, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(1, seg(t, 2.9, 3.1)), 240, 160); const [sx, sy] = proj(ICE.position); const s = $('stamp'); const k = eob(seg(t, 2.8, 3.05)); s.style.opacity = 1 - seg(t, 3.75, 3.92); s.style.left = sx + 'px'; s.style.top = sy + 'px'; s.style.transform = `translate(-50%,-50%) scale(${2 - k})`; }
+    setFibers(t, 0);
+  } else if (t < 6.26) { // S3: lista das 3 coisas, perna gira devagar
+    LEG.rotation.y = (t - 3.95) * .35; skinMat.uniforms.uX.value = 1; swell = .5;
+    camK([[3.95, [1.2, 1.2, 7.4], [.3, .4, 0]], [6.26, [1.0, 1.0, 6.8], [.3, .3, 0]]], t);
+    setFibers(t, 0);
+  } else if (t < 13.22) { // S4: avaliação — mãos palpam, gaveta anterior, estruturas destacadas
+    swell = .5; const a = ANK();
+    HL.visible = HR.visible = true; const pr = Math.sin(t * 5) * .04;
+    if (t < 9.0) { HR.position.copy(a).add(V(.25 + pr, .25, .35)); HR.rotation.set(-.4, .6, .9); HL.position.copy(SHIN.localToWorld(V(-.45, .35, .3))); HL.rotation.set(0, 1.2, -.2); }
+    else { const dr = Math.max(0, Math.sin((t - 9.0) * 3.2)) * .25; FOOT.rotation.z = dr * .4; FOOT.position.x = dr * .3; HR.position.copy(FOOT.localToWorld(V(-.55, -.5, .42))); HR.rotation.set(-.3, .2, 1.4); HL.position.copy(SHIN.localToWorld(V(.15, .55, .35))); HL.rotation.set(-.3, .4, -.2); }
+    if (t > 9.64) labAt(LB.lig, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(1, seg(t, 9.64, 9.8)) * (1 - seg(t, 11.7, 11.9)), 230, 210);
+    if (t > 10.4) { musM.opacity = .55 * Math.min(1, seg(t, 10.4, 10.6)) * (1 - seg(t, 11.7, 11.9)); labAt(LB.mus, SHIN.localToWorld(V(-.28, 1.3, .45)), musM.opacity / .55, -120, 260); }
+    if (t > 11.08) { capM.opacity = .7 * Math.min(1, seg(t, 11.08, 11.25)) * (1 - seg(t, 11.7, 11.9)); labAt(LB.art, SHIN.localToWorld(V(-.4, -.1, .1)), capM.opacity / .7, -230, 120); }
+    camK([[6.26, [1.6, 1.0, 5.6], [.2, .2, .2]], [9.0, [1.3, .8, 5.0], [.3, .0, .2]], [13.22, [1.5, .9, 5.6], [.3, .1, .2]]], t);
+    if (t < 9.0) labAt(LB.inch, a, Math.min(1, seg(t, 6.6, 6.8)) * (1 - seg(t, 8.8, 9.0)), 240, -160);
+    setFibers(t, 0); FOOT.position.x = 0;
+  } else if (t < 17.22) { // S5a: terapia manual — mãos mobilizam, inchaço desce, fibras se reorganizam
+    const mob = Math.sin(t * 3.2); FOOT.rotation.z = mob * .25 * ease(seg(t, 14.84, 15.3)); swell = .5 * (1 - ease(seg(t, 14.2, 15.4)));
+    HL.visible = HR.visible = true; HR.position.copy(FOOT.localToWorld(V(.8, -.4, .38))); HR.rotation.set(-.3, .1, -1.2); HL.position.copy(SHIN.localToWorld(V(-.05, .5, .36))); HL.rotation.set(-.3, .3, .1);
+    heal = ease(seg(t, 15.0, 17.0)) * .6;
+    camK([[13.22, [1.4, .9, 5.4], [.3, .1, .2]], [17.22, [1.7, 1.1, 6.0], [.3, .2, .2]]], t);
+    setFibers(t, heal); if (t > 15.6) labAt(LB.lig2, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(1, seg(t, 15.6, 15.8)), 230, 200);
+  } else if (t < 18.95) { // S5b: exercício de equilíbrio no disco
+    heal = .6 + .2 * seg(t, 17.22, 18.9); DISC.visible = true; DISC.position.set(.55, -1.2, 0); DISC.scale.set(1, .35, 1);
+    const w = Math.sin(t * 4.2) * .12; LEG.rotation.x = w * .6; FOOT.rotation.x = w; LEG.position.y = -.4 + .0; DISC.rotation.x = w;
+    MUS.visible = true; musM.opacity = .35 + .25 * Math.abs(Math.sin(t * 8));
+    camK([[17.22, [1.6, 1.4, 6.6], [.3, .2, 0]], [18.95, [1.4, 1.2, 6.2], [.3, .1, 0]]], t);
+    setFibers(t, heal); labAt(LB.mus, SHIN.localToWorld(V(-.28, 1.6, .45)), Math.min(seg(t, 17.6, 17.8), 1 - seg(t, 18.75, 18.95)), 220, -60);
+  } else if (t < 21.3) { // S5c: aparelho com ondas
+    heal = .8 + .2 * seg(t, 19, 21); APP.visible = true; const a = ANK(); APP.position.copy(a).add(V(.15, .55 + Math.sin(t * 9) * .02, .55)); APP.rotation.set(-.8, 0, .3);
+    RINGS.forEach((r, i) => { const ph = ((t * 1.6 + i / RINGS.length) % 1); r.position.copy(a).add(V(.05, 0, .25)); r.rotation.set(0, 0, 0); r.scale.setScalar(.05 + ph * .7); r.material.opacity = (1 - ph) * .8; });
+    camK([[18.95, [1.2, .9, 4.8], [.2, .0, .2]], [21.3, [1.5, 1.0, 5.4], [.2, .1, .2]]], t);
+    setFibers(t, heal);
+  } else if (t < END) { // S6: passos firmes, ligamento verde, pé estável
+    heal = 1; GROUND.visible = true; CURB.visible = true;
+    const ph = (t - 21.3) * 1.7 % 1; const up = Math.sin(ph * Math.PI); LEG.position.set(-.2, up * .9, 0); LEG.rotation.z = up * .2; FOOT.rotation.z = -up * .25;
+    if (t > 24.6) { const j = seg(t, 24.6, 25.4); LEG.position.y = Math.sin(j * Math.PI) * 1.4; FOOT.rotation.x = 0; }
+    camK([[21.3, [2.0, 1.0, 6.6], [.3, .2, 0]], [END, [1.6, .9, 6.0], [.3, .1, 0]]], t);
+    setFibers(t, heal); labAt(LB.lig2, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(seg(t, 22.0, 22.2), 1 - seg(t, 26.2, 26.4)), 230, 200);
+  } else { camSet(V(1.6, .9, 6), V(.3, .1, 0)); }
+  // inchaço
+  SW.material.opacity = swell * .4; SW.scale.setScalar(.5 + swell * .9 + .03 * Math.sin(t * 6));
+  DROPS.forEach(d => { const r = d.userData.r; const ph = (t * .5 + r[0]) % 1; d.position.set(.15 + (r[1] - .5) * .6, -.15 + (r[2] - .5) * .5, .42 + ph * .3); d.material.opacity = swell * Math.sin(ph * Math.PI) * .9; });
+  buildSkin();
+}
+window.renderAt = (t) => { if (t > 1.44 && t < END) cam.setViewOffset(W, H, 0, -240 * eio(seg(t, 1.44, 1.8)), W, H); else cam.clearViewOffset(); update(t); cam.updateMatrixWorld(true); setUI(t); R.render(S, cam); return true; };
+window.renderCover = () => { window.renderAt(.95); $('cap').style.opacity = 0; const h = $('hook'); h.style.opacity = 1; h.style.filter = 'none'; h.style.transform = 'none'; $('covc').style.display = 'block'; };
+window.TOTAL = TOTAL; window.ready = true;
+</script></body></html>
