@@ -145,11 +145,11 @@ const DROPS = []; for (let i = 0; i < 40; i++) { const d = add(SHIN, new THREE.S
 
 // pele (marching cubes, deforma com o pé)
 const MC = new MarchingCubes(64, skinMat, false, false, 90000); MC.isolation = 80; MC.renderOrder = 10; S.add(MC);
-const MCS = 2.6, MCC = V(.5, .7, 0); MC.scale.setScalar(MCS);
+const MCS = 2.9, MCC = V(.5, .9, 0); MC.scale.setScalar(MCS);
 function ball(p, r) { const n = p.clone().sub(MCC).divideScalar(2 * MCS).addScalar(.5); const rn = r / (2 * MCS); MC.addBall(n.x, n.y, n.z, rn * rn * 92, 12); }
 function buildSkin() {
-  MC.reset(); LEG.updateMatrixWorld(true);
-  for (let i = 0; i <= 9; i++) { const y = .1 + i * .32; const r = .27 + .11 * Math.sin(Math.min(1, i / 8) * Math.PI) * (i > 3 ? 1 : .5); ball(SHIN.localToWorld(V(-.1 - (i > 4 ? .08 : 0), y, 0)), r); }
+  MC.reset(); LEG.updateMatrixWorld(true); MCC.copy(LEG.position).add(V(.5, .9, 0)); MC.position.copy(MCC);
+  for (let i = 0; i <= 11; i++) { const y = .1 + i * .32; const r = .27 + .11 * Math.sin(Math.min(1, i / 8) * Math.PI) * (i > 3 ? 1 : .5) + (i > 8 ? .02 : 0); ball(SHIN.localToWorld(V(-.1 - (i > 4 ? .08 : 0), y, 0)), r); }
   const fp = [[-.45, -.52, 0, .42], [-.05, -.35, 0, .38], [.35, -.45, 0, .36], [.75, -.55, 0, .34], [1.1, -.62, -.02, .32], [1.45, -.66, -.04, .28], [1.7, -.7, -.06, .24], [1.45, -.68, .18, .2]];
   fp.forEach(([x, y, z, r]) => ball(FOOT.localToWorld(V(x, y, z)), r * .82));
   ball(SHIN.localToWorld(V(-.08, -.02, .3)), .2); ball(SHIN.localToWorld(V(-.04, .0, -.32)), .2);
@@ -157,8 +157,8 @@ function buildSkin() {
 }
 // chão / meio-fio
 const GROUND = new THREE.Group(); S.add(GROUND);
-add(GROUND, new THREE.BoxGeometry(12, .4, 8), M(0xd9dee4, { roughness: .9 }), 0, -1.35, 0);
-const CURB = add(GROUND, new RoundedBoxGeometry(12, .5, 3, 3, .06), M(0xb9c2cc, { roughness: .8 }), 0, -.9, -1.6);
+add(GROUND, new THREE.BoxGeometry(12, .4, 8), M(0xd9dee4, { roughness: .9 }), 0, -1.22, 0);
+const CURB = add(GROUND, new RoundedBoxGeometry(12, .3, 3, 3, .06), M(0xb9c2cc, { roughness: .8 }), 0, -.87, -1.75);
 // gelo
 const ICE = new THREE.Group(); S.add(ICE);
 add(ICE, new RoundedBoxGeometry(.9, .22, .75, 4, .1), new THREE.MeshStandardMaterial({ color: 0xa8e2ff, transparent: true, opacity: .85, roughness: .15, emissive: 0x3aa0e0, emissiveIntensity: .25 }));
@@ -238,7 +238,7 @@ function update(t) {
   if (t < 1.44) { // S1: pisa no meio-fio, pé vira pra dentro, ligamento rompe
     GROUND.visible = true; skinMat.uniforms.uX.value = ease(seg(t, .35, .6));
     const d = ease(seg(t, 0, .45)); LEG.position.set(-.2, lerp(1.6, 0, d), 0); LEG.rotation.z = lerp(.25, 0, d);
-    const inv = eio(seg(t, .45, .8)); FOOT.rotation.x = inv * .75; FOOT.rotation.z = -inv * .3; LEG.position.y -= inv * .2;
+    const inv = eio(seg(t, .45, .8)); FOOT.rotation.x = inv * .75; FOOT.rotation.z = -inv * .3; LEG.position.y -= inv * .04;
     swell = ease(seg(t, .9, 1.44)) * .6; if (t < .45) resetFibers();
     camK([[0, [2.2, 1.2, 7.2], [.4, .2, 0]], [.7, [1.4, .6, 5.2], [.3, -.1, .2]], [1.44, [1.2, .5, 4.6], [.2, -.1, .2]]], t);
     if (t > .62) labAt(LB.lig, SHIN.localToWorld(L1.clone().lerp(F1, .5)), Math.min(1, seg(t, .62, .8)), 220, -180);

@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+body{background:radial-gradient(110% 65% at 50% 45%,#ffffff 0%,#eef4f9 55%,#dbe6f0 100%)}
+#sv{position:absolute;left:0;top:0}
+#ui{position:absolute;inset:0;pointer-events:none}
+#hook{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:800;font-size:100px;letter-spacing:-3px;color:#0b2540;line-height:1}
+#hook b{color:#e0303a}
+#head{position:absolute;top:250px;left:40px;right:40px;text-align:center;font-weight:800;font-size:74px;letter-spacing:-2px;color:#0b2540;line-height:1.05;opacity:0}
+#head b{color:#0a7cc2}#head i{font-style:normal;color:#e0303a}
+#head .n{display:inline-block;width:86px;height:86px;line-height:86px;border-radius:50%;background:#0b2540;color:#fff;font-size:54px;letter-spacing:0;margin-right:18px;vertical-align:8px}
+#cap{position:absolute;top:1520px;left:60px;right:60px;text-align:center;font-weight:800;font-size:60px;color:#0b2540;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 9px;opacity:.35}#cap span.now{opacity:1;color:#0a7cc2}#cap span.done{opacity:1}
+#head,#cap,#hook{text-shadow:0 0 18px #fff,0 0 30px #fff,0 0 6px #fff}
+.lab{position:absolute;height:0;opacity:0}
+.lab i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c,#0a7cc2);box-sizing:border-box}
+.lab u{position:absolute;top:-1.5px;height:3px;background:#0b2540;opacity:.75}
+.lab span{position:absolute;top:-36px;white-space:nowrap;background:#fff;color:#0b2540;font-weight:800;font-size:40px;padding:10px 24px;border-radius:40px;box-shadow:0 8px 26px rgba(11,37,64,.18);border:4px solid var(--c,#0a7cc2)}
+.box{position:absolute;left:50%;top:400px;transform:translateX(-50%);background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(11,37,64,.2);padding:26px 40px;opacity:0;white-space:nowrap;color:#0b2540}
+.box h4{margin:0 0 12px;font-weight:800;font-size:34px;color:#6b7a93;letter-spacing:1px}
+.opt{font-weight:800;font-size:46px;padding:6px 0;display:flex;align-items:center;gap:18px}
+.opt i{font-style:normal;width:52px;height:52px;border-radius:14px;border:4px solid #c7d2de;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:36px}
+.opt.on i{background:#22b35a;border-color:#22b35a}.opt.off{color:#b5c0cc}
+.bar{width:520px;height:40px;border-radius:22px;background:#e8eef4;overflow:hidden;margin:4px 0 16px}.bar div{height:100%;border-radius:22px}
+.list3{position:absolute;top:400px;left:110px;right:110px}
+.list3 div{background:#fff;border-radius:30px;box-shadow:0 14px 40px rgba(11,37,64,.18);padding:20px 34px;margin-bottom:24px;font-weight:800;font-size:60px;color:#0b2540;opacity:0;white-space:nowrap}
+.list3 b{display:inline-block;width:78px;height:78px;line-height:78px;text-align:center;border-radius:50%;background:#0a7cc2;color:#fff;margin-right:24px;font-size:50px}
+.pills{position:absolute;top:400px;left:0;right:0;text-align:center}
+.pills div{display:inline-block;margin:0 8px 18px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(11,37,64,.18);padding:14px 34px;font-weight:800;font-size:46px;color:#0b2540;opacity:0;white-space:nowrap}
+.pills div.g{background:#0a7cc2;color:#fff}
+.stamp{position:absolute;opacity:0;font-weight:800;font-size:230px;color:#e0303a;transform:translate(-50%,-50%);text-shadow:0 0 0 #fff,0 8px 30px rgba(0,0,0,.2)}
+.therm{position:absolute;left:820px;top:470px;width:120px;opacity:0;text-align:center}
+.therm .t{margin:0 auto;width:46px;height:300px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(11,37,64,.2);position:relative;overflow:hidden}
+.therm .t div{position:absolute;left:8px;right:8px;bottom:8px;border-radius:16px}
+.therm .lb{margin-top:12px;font-weight:800;font-size:32px;color:#0b2540}
+.clk{position:absolute;left:110px;top:470px;width:190px;height:190px;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(11,37,64,.2);opacity:0}
+.clk .hd{position:absolute;left:50%;bottom:50%;width:10px;margin-left:-5px;background:#0b2540;border-radius:5px;transform-origin:50% 100%}
+.clk .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:14px;font-weight:800;font-size:32px;color:#0b2540;white-space:nowrap}
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 70% at 50% 38%,#ffffff 0%,#f2f6fa 55%,#e2eaf2 100%)}
+#ph{position:absolute;left:150px;top:250px;width:780px;height:1000px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(11,37,64,.28)}
+#ph img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#ph .g{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(transparent,rgba(5,20,38,.86))}
+#ph .nm{position:absolute;left:44px;bottom:96px;color:#fff;font-weight:800;font-size:58px;letter-spacing:-1px}
+#ph .cr{position:absolute;left:44px;right:30px;bottom:42px;color:#dbe9f6;font-weight:600;font-size:29px}
+#cta{position:absolute;top:1300px;left:0;right:0;text-align:center}
+#cta .p{display:inline-block;background:#0b2540;color:#fff;font-weight:800;font-size:84px;letter-spacing:-1px;padding:22px 56px;border-radius:70px}
+#cta .p b{color:#5cc3ff}
+#cta .s{margin-top:22px;font-weight:600;font-size:36px;color:#0b2540}
+#lg{position:absolute;top:1530px;left:0;right:0;text-align:center}#lg img{height:118px}
+#covc{display:none;position:absolute;top:1180px;left:0;right:0;text-align:center}
+#covc .s{display:inline-block;background:#e0303a;color:#fff;font-weight:800;font-size:58px;padding:14px 36px;border-radius:24px}
+#covc .c{margin-top:24px;font-weight:800;font-size:64px;color:#0b2540}#covc .c b{color:#0a7cc2}
+#covc img{display:block;margin:22px auto 0;height:110px}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="ui">
+<div id="hook"><b>VIROU</b> O<br>TORNOZELO?</div>
+<div id="head"></div>
+<div class="list3" id="list3"><div><b>1</b>Avaliação</div><div><b>2</b>Menos dor</div><div><b>3</b>Retorno seguro</div></div>
+<div class="box" id="ask"><h4>O QUE LESIONOU?</h4><div class="opt"><i>✓</i>ligamento</div><div class="opt"><i>✓</i>músculo</div><div class="opt"><i>✓</i>articulação</div></div>
+<div class="box" id="plan"><h4>SEU PLANO</h4><div class="opt on"><i>✓</i>o que lesionou</div><div class="opt on"><i>✓</i>tratamento</div><div class="opt on"><i>✓</i>volta ao esporte</div></div>
+<div class="box" id="bars"><h4>DOR</h4><div class="bar"><div id="bdor"></div></div><h4>MOVIMENTO</h4><div class="bar"><div id="bmov"></div></div></div>
+<div class="pills" id="pills"><div>terapia manual</div><div>exercício</div><div>laser · tecar · ondas de choque</div></div>
+<div class="therm" id="therm"><div class="t"><div id="tq"></div></div><div class="lb">pele</div></div>
+<div class="clk" id="clk"><div class="hd" id="hh" style="height:52px"></div><div class="hd" id="hm" style="height:78px;width:7px;margin-left:-3.5px"></div><div class="lb">dias...</div></div>
+<div class="stamp" id="stamp">✕</div>
+<div id="labs"></div>
+<div id="cap"></div>
+<div id="end"><div id="ph"><img src="assets/orto_foto.jpg"><div class="g"></div><div class="nm">Dr. Luiz Siqueira</div><div class="cr">Fisioterapia Ortopédica e Esportiva · CREFITO 19/57024-F</div></div>
+<div id="cta"><div class="p">COMENTA <b>PLANO</b></div><div class="s">e receba como funciona a avaliação</div></div><div id="lg"><img src="assets/logo.png"></div></div>
+<div id="covc"><div class="s">SÓ GELO NÃO BASTA</div><div class="c">Comenta <b>PLANO</b></div><img src="assets/logo.png"></div>
+</div>

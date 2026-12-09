@@ -143,6 +143,7 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 # Auditoria antes de ENVIAR qualquer vídeo (obrigatório)
 Antes de mandar o vídeo, montar grade de quadros (início, cada troca de cena, CTA) e checar item a item; corrigir e re-renderizar se algo falhar. Na entrega, listar o resultado.
 1. Nada tampado: texto/legenda/pílula não cobre rosto, bebê, produto ou elemento-chave; nada cortado na borda; sem objeto bugado/atravessando.
+   - Coerência física/anatômica (3D): osso sempre dentro da pele/músculo, nada atravessando chão, parede, maca ou outro objeto, pé apoiado no chão (sem afundar nem flutuar). Conferir em close nos quadros de contato.
 2. Visual explicado: cada fala tem um visual próprio que mostra o que é dito (funciona no mudo).
 3. Movimento: nenhum quadro parado; câmera ou personagem sempre se mexendo.
 4. Dopamina/ritmo: gancho em movimento no quadro 0, troca de visual a cada ~3-5s, re-gancho/promessa paga no fim, efeitos sonoros nas trocas.
