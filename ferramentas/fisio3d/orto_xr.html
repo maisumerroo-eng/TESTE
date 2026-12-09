@@ -148,6 +148,7 @@ const gMus = el('g', { opacity: .0 }, XR);
 const musB = el('path', { d: '', fill: 'url(#gMus)' }, gMus), musT = el('path', { d: '', fill: 'none', stroke: '#e9d5c4', 'stroke-width': 14, 'stroke-linecap': 'round' }, gMus);
 // inchaço / frio / cura
 const SL = el('line', { stroke: '#35d0ff', 'stroke-width': 5, filter: 'url(#glow)' }, XR);
+const MUSG = el('ellipse', { rx: 60, ry: 220, fill: 'url(#gSw)', opacity: 0 }, CAM);
 const SW = el('ellipse', { cx: 0, cy: 0, rx: 120, ry: 100, fill: 'url(#gSw)', opacity: 0 }, CAM);
 const COLD = el('ellipse', { cx: 0, cy: 0, rx: 190, ry: 160, fill: 'url(#gCold)', opacity: 0 }, CAM);
 const HEALG = el('ellipse', { cx: 0, cy: 0, rx: 150, ry: 110, fill: 'url(#gHeal)', opacity: 0 }, CAM);
@@ -203,6 +204,84 @@ function setCaption(t) { const el = $('cap'); if (t >= END) { el.innerHTML = '';
   if (ci < 0) { el.innerHTML = ''; return; } const c = CH[ci]; if (t > c[c.length - 1][1] + .5 && (!CH[ci + 1] || t < CH[ci + 1][0][0] - .06)) { el.innerHTML = ''; return; }
   el.innerHTML = c.map((w, j) => `<span class="${t < w[0] ? '' : (j === c.length - 1 || t < c[j + 1][0]) ? 'now' : 'done'}">${w[2].replace(/[,:]$/, '')}</span>`).join(''); }
 
+
+// ---------- paciente (corpo inteiro) ----------
+const PG = el('g', { opacity: 0 });
+const PGND = el('path', { fill: '#d7dee6', stroke: '#8a9aab', 'stroke-width': 6 }, PG);
+const PD = []; for (let i = 0; i < 10; i++) PD.push(el('rect', { y: 0, width: 70, height: 10, rx: 5, fill: '#c3ced9' }, PG));
+const PSH = el('ellipse', { rx: 110, ry: 14, fill: '#0b2540', opacity: .12 }, PG);
+const pl = (c, w) => el('polyline', { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, PG);
+const P_ = { armF: pl('#c98f6a', 24), legF: pl('#c98f6a', 34), shoeF: pl('#dfe7ee', 24), torso: pl('#0a7cc2', 74), shorts: pl('#0b2540', 46), shortsF: null, legN: pl('#e8b38e', 34), shoeN: pl('#ffffff', 24), armN: pl('#e8b38e', 24) };
+P_.shortsN = pl('#0b2540', 44);
+const PHEAD = el('circle', { r: 44, fill: '#e8b38e' }, PG); const PHAIR = el('path', { fill: '#3a2a20' }, PG); const PEYE = el('circle', { r: 5, fill: '#0b2540' }, PG);
+const PRING = el('circle', { r: 30, fill: 'url(#gSw)', opacity: 0 }, PG); const PHEAL = el('circle', { r: 50, fill: 'url(#gHeal)', opacity: 0 }, PG);
+const PZAP = el('g', { opacity: 0 }, PG); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el('line', { x1: Math.cos(a) * 22, y1: Math.sin(a) * 22, x2: Math.cos(a) * 50, y2: Math.sin(a) * 50, stroke: '#ff2a20', 'stroke-width': 7, 'stroke-linecap': 'round' }, PZAP); }
+const dg = a => [Math.sin(a * Math.PI / 180), Math.cos(a * Math.PI / 180)];
+const add2 = (p, d, L) => [p[0] + d[0] * L, p[1] + d[1] * L];
+function runPose(q) { const S = Math.sin(2 * Math.PI * q);
+  const leg = q => { const c = Math.cos(2 * Math.PI * q), sn = Math.sin(2 * Math.PI * q); return [34 * sn, 12 + 95 * Math.pow(Math.max(0, c), 1.4) + 8 * Math.max(0, -sn), 8 + 22 * Math.max(0, -c) * Math.max(0, -sn) * 2]; };
+  return { lean: 13, legs: [leg(q), leg(q + .5)], arms: [[-42 * S, 88], [42 * S, 88]] }; }
+const mixP = (a, b, k) => ({ lean: lerp(a.lean, b.lean, k), legs: a.legs.map((l, i) => l.map((v, j) => lerp(v, b.legs[i][j], k))), arms: a.arms.map((l, i) => l.map((v, j) => lerp(v, b.arms[i][j], k))) });
+function personPts(P, s) { // hip em 0,0
+  const tor = dg(180 - P.lean); const neck = add2([0, 0], tor, 118 * s); const head = add2(neck, tor, 52 * s); const shd = add2([0, 0], tor, 100 * s);
+  const legs = P.legs.map(([th, kn, ft]) => { const k = add2([0, 0], dg(th), 96 * s); const a = add2(k, dg(th - kn), 96 * s); const toe = add2(a, dg(th - kn + 90 - ft), 46 * s); const heel = add2(a, dg(th - kn - 90), 10 * s); return [[0, 0], k, a, toe, heel]; });
+  const arms = P.arms.map(([sh, e]) => { const el2 = add2(shd, dg(sh), 72 * s); return [shd, el2, add2(el2, dg(sh + e), 66 * s)]; });
+  return { neck, head, legs, arms };
+}
+function drawPerson(P, x, G, s, lift = 0, flat = false) {
+  const pts = personPts(P, s); let low = -1e9; pts.legs.forEach(L => [L[2], L[3], L[4]].forEach(p => low = Math.max(low, p[1] + 12 * s)));
+  const y = (flat ? G : G - low) - lift; const T2 = p => [p[0] + x, p[1] + y]; const S2 = a => a.map(T2).map(p => p.join(',')).join(' ');
+  P_.legF.setAttribute('points', S2(pts.legs[1].slice(0, 3))); P_.shoeF.setAttribute('points', S2([pts.legs[1][4], pts.legs[1][2], pts.legs[1][3]]));
+  P_.legN.setAttribute('points', S2(pts.legs[0].slice(0, 3))); P_.shoeN.setAttribute('points', S2([pts.legs[0][4], pts.legs[0][2], pts.legs[0][3]]));
+  const sh = L => [L[0], [lerp(L[0][0], L[1][0], .45), lerp(L[0][1], L[1][1], .45)]];
+  P_.shorts.setAttribute('points', S2(sh(pts.legs[1]))); P_.shortsN.setAttribute('points', S2(sh(pts.legs[0])));
+  P_.torso.setAttribute('points', S2([[0, -10 * s], pts.neck])); P_.armF.setAttribute('points', S2(pts.arms[1])); P_.armN.setAttribute('points', S2(pts.arms[0]));
+  const h = T2(pts.head); PHEAD.setAttribute('cx', h[0]); PHEAD.setAttribute('cy', h[1]); PHEAD.setAttribute('r', 44 * s);
+  PHAIR.setAttribute('d', `M${h[0] - 46 * s} ${h[1] - 2 * s} A ${46 * s} ${46 * s} 0 0 1 ${h[0] + 40 * s} ${h[1] - 22 * s} L ${h[0] - 10 * s} ${h[1] - 18 * s} Z`);
+  PEYE.setAttribute('cx', h[0] + 22 * s); PEYE.setAttribute('cy', h[1] + 2 * s);
+  [P_.legF, P_.legN].forEach(e => e.setAttribute('stroke-width', 34 * s)); [P_.armF, P_.armN].forEach(e => e.setAttribute('stroke-width', 24 * s)); [P_.shoeF, P_.shoeN].forEach(e => e.setAttribute('stroke-width', 24 * s)); P_.torso.setAttribute('stroke-width', 74 * s); [P_.shorts, P_.shortsN].forEach(e => e.setAttribute('stroke-width', 46 * s));
+  PSH.setAttribute('cx', x); PSH.setAttribute('cy', G + 4); PSH.setAttribute('opacity', .12 * clamp(1 - lift / 300));
+  return { ank: T2(pts.legs[0][2]), toe: T2(pts.legs[0][3]), y };
+}
+const STUMBLE = { lean: -8, legs: [[8, 18, 62], [38, 75, 10]], arms: [[-130, 40], [120, 30]] };
+const CROUCH = { lean: 25, legs: [[40, 85, 0], [36, 85, 0]], arms: [[-50, 20], [-40, 20]] };
+const TUCK = { lean: 8, legs: [[55, 100, 20], [45, 95, 20]], arms: [[160, 10], [-170, 10]] };
+const STAND = { lean: 0, legs: [[4, 6, 0], [-4, 6, 0]], arms: [[175, 0], [-172, 0]] };
+function personAt(t) {
+  if (t < 1.1) { // corre, pisa em falso na borda do meio-fio, o pé vira
+    const G = 1330, s = 1.5; let P, x;
+    const q = t / .34; const xr = 120 + 560 * Math.min(t, .5);
+    if (t < .5) { P = runPose(q); x = xr; } else { const k = eio(seg(t, .5, .7)); P = mixP(runPose(.5 / .34), STUMBLE, k); x = 120 + 560 * .5 + 40 * k; }
+    const r0 = (() => { const pp = personPts(runPose(.5 / .34), s); return null; })();
+    const o = drawPerson(P, x, G, s);
+    const edge = 120 + 280 + personPts(runPose(.5 / .34), s).legs[0][2][0] + 34;
+    PGND.setAttribute('d', `M-50 ${G} L${edge} ${G} L${edge} ${G + 70} L1200 ${G + 70} L1200 2000 L-50 2000 Z`);
+    PD.forEach(d => d.setAttribute('opacity', 0));
+    const zk = seg(t, .62, .95); PZAP.setAttribute('opacity', t > .62 && t < .95 ? 1 - zk : 0); PZAP.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${.6 + zk})`);
+    PRING.setAttribute('cx', o.ank[0]); PRING.setAttribute('cy', o.ank[1]); PRING.setAttribute('r', 40 + 20 * Math.sin(t * 12)); PRING.setAttribute('opacity', ease(seg(t, .62, .8)));
+    PHEAL.setAttribute('opacity', 0);
+    const zz = eio(seg(t, .82, 1.1)); PG.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${1 + zz * 2.2}) translate(${-o.ank[0]} ${-o.ank[1]})`);
+    PG.setAttribute('opacity', 1 - ease(seg(t, .9, 1.1))); return o;
+  }
+  if (t >= 21.3) { // corrida de verdade + salto
+    const G = 1400, s = 1.6, x = 470; let P, lift = 0, flat = false; const q = (t - 21.8) / .59 + .62;
+    if (t < 24.38) P = runPose(q);
+    else if (t < 24.55) P = mixP(runPose((24.38 - 21.8) / .59 + .62), CROUCH, eio(seg(t, 24.38, 24.55)));
+    else if (t < 25.38) { const j = seg(t, 24.55, 25.38); P = mixP(CROUCH, TUCK, ease(seg(j, 0, .35))); if (j > .6) P = mixP(TUCK, CROUCH, ease(seg(j, .6, 1))); lift = Math.sin(j * Math.PI) * 330; }
+    else { const k = seg(t, 25.38, 25.75); P = k < 1 ? CROUCH : STAND; P = mixP(CROUCH, STAND, eio(seg(t, 25.5, 25.9))); }
+    const speed = t < 24.4 ? 1 : 1 - ease(seg(t, 24.4, 25.6));
+    DOFF += 0; const off = (t - 21.3) * 820 * (t < 24.4 ? 1 : 0) + (t >= 24.4 ? 3.1 * 820 + (1 - Math.cos(Math.min(t - 24.4, 1.2) / 1.2 * Math.PI / 2)) * 300 : 0);
+    const o = drawPerson(P, x, G, s, lift);
+    PGND.setAttribute('d', `M-50 ${G} L1200 ${G} L1200 2000 L-50 2000 Z`);
+    PD.forEach((d, i) => { d.setAttribute('opacity', 1); d.setAttribute('y', G + 30); d.setAttribute('x', ((i * 130 - off) % 1300 + 1300) % 1300 - 110); });
+    PZAP.setAttribute('opacity', 0); PRING.setAttribute('opacity', 0);
+    PHEAL.setAttribute('cx', o.ank[0]); PHEAL.setAttribute('cy', o.ank[1]); PHEAL.setAttribute('opacity', .6 + .4 * Math.sin(t * 7));
+    PG.setAttribute('transform', ''); PG.setAttribute('opacity', ease(seg(t, 21.3, 21.6)) * (1 - ease(seg(t, END - .15, END)))); return o;
+  }
+  PG.setAttribute('opacity', 0); return null;
+}
+let EDGE = null, DOFF = 0;
+
 // ---------- cena ----------
 let wasBroken = [];
 const CAMK = (keys, t) => { let i = 0; while (i < keys.length - 1 && t > keys[i + 1][0]) i++; const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)]; const k = a === b ? 0 : eio(seg(t, a[0], b[0])); return a[1].map((v, j) => lerp(v, b[1][j], k)); };
@@ -211,13 +290,11 @@ function update(t) {
   let cam = [80, 0, 1.3, 1080], ly = 0, lx = 0, lr = 0, th = 0, fx = 0, Mw = T(0, 0);
   let swell = 0, cold = 0, heal = 0, strain = 1, mus = 0, joint = 0, curbO = 0, floorO = 0, discO = 0, iceO = 0, iceY = 0, appO = 0;
   let hands = null, labs = []; ARW.setAttribute('opacity', 0);
-  if (t < 1.44) { // S1: pisa na borda do meio-fio, pé vira, ligamento rompe
-    curbO = 1; const d = ease(seg(t, 0, .45)); ly = lerp(-320, 0, d); th = lerp(-.12, 0, d);
-    const inv = eio(seg(t, .45, .8)); th += inv * .5; ly += inv * 6; strain = 1 + inv * .45;
-    swell = ease(seg(t, .9, 1.44)) * .7; if (t < .45) wasBroken = [];
-    cam = CAMK([[0, [140, -170, .92, 1000]], [.8, [70, -40, 1.15, 1010]], [1.44, [60, -20, 1.25, 1040]]], t);
-ARW.setAttribute('opacity', ease(seg(t, .5, .65)) * (1 - seg(t, 1.2, 1.44)));
-    if (t > .62) labs.push(['lig', 'mid', Math.min(1, seg(t, .62, .8)), 200, -200]);
+  if (t < 1.44) { // S1: close no tornozelo já torcido na borda
+    curbO = 1; th = .5; ly = 6; strain = 1.45; swell = ease(seg(t, .9, 1.44)) * .7;
+    cam = CAMK([[0, [60, -20, 1.4, 1040]], [1.1, [60, -20, 1.4, 1040]], [1.44, [60, -20, 1.25, 1040]]], t);
+    ARW.setAttribute('opacity', ease(seg(t, 1.0, 1.15)) * (1 - seg(t, 1.3, 1.44)));
+    if (t > 1.05) labs.push(['lig', 'mid', Math.min(1, seg(t, 1.05, 1.2)), 200, -200]);
   } else if (t < 3.95) { // S2: gelo esfria a pele, ligamento segue rompido
     const k = ease(seg(t, 1.44, 1.9)); th = lerp(.5, .05, k); curbO = 1 - k; strain = 1.0;
     swell = .7 + .06 * Math.sin(t * 5); const dn = eob(seg(t, 1.6, 2.0)); iceO = seg(t, 1.55, 1.65); iceY = lerp(-520, -10, dn);
@@ -245,21 +322,15 @@ ARW.setAttribute('opacity', ease(seg(t, .5, .65)) * (1 - seg(t, 1.2, 1.44)));
   } else if (t < 21.3) { // S5c: aparelho
     heal = .8 + .2 * seg(t, 19, 21); appO = Math.min(1, seg(t, 18.95, 19.1)) * (1 - seg(t, 21.1, 21.3));
     cam = CAMK([[18.95, [60, -30, 1.36, 1110]], [21.3, [70, -20, 1.3, 1100]]], t);
-  } else if (t < END) { // S6: passos e salto
-    heal = 1; floorO = 1;
-    const ph = (t - 21.8) / .59; let up = 0; if (t < 24.45) up = Math.sin(((ph % 1) + 1) % 1 * Math.PI) * (t > 21.5 ? 1 : 0);
-    ly = -up * 110; th = up * .22;
-    if (t > 24.55) { const j = seg(t, 24.55, 25.38); const u = Math.sin(j * Math.PI); ly = -u * 300; th = u * .25; }
-    cam = CAMK([[21.3, [90, -60, 1.1, 1090]], [END, [90, -60, 1.12, 1090]]], t);
-    labs.push(['lig2', 'mid', Math.min(seg(t, 21.96, 22.16), 1 - seg(t, 26.2, 26.4)), 220, 230]);
+  } else if (t < END) { heal = 1; cam = [70, -20, 1.3, 1100];
   } else { cam = [90, -60, 1.12, 1090]; heal = 1; floorO = 1; }
   // matrizes
   const Mc = mul(T(540, cam[3]), mul(S_(cam[2]), T(-cam[0], -cam[1])));
   const Ml = mul(Mw, mul(T(lx, ly), R(lr))); const Mf = mul(Ml, mul(R(th), T(fx, 0)));
-  CAM.setAttribute('transform', ms(Mc)); gLegS.setAttribute('transform', ms(Ml)); gLegB.setAttribute('transform', ms(Ml)); gFootS.setAttribute('transform', ms(Mf)); gFootB.setAttribute('transform', ms(Mf));
+  CAM.setAttribute('transform', ms(Mc)); CAM.setAttribute('opacity', ease(seg(t, .9, 1.1)) * (1 - ease(seg(t, 21.3, 21.55)))); const PO = personAt(t); gLegS.setAttribute('transform', ms(Ml)); gLegB.setAttribute('transform', ms(Ml)); gFootS.setAttribute('transform', ms(Mf)); gFootB.setAttribute('transform', ms(Mf));
   JOINT.setAttribute('transform', ms(Ml)); JOINT.setAttribute('opacity', joint);
   const scr = p => ap(Mc, p);
-  { const c = ap(Ml, [60, 40]); const on = t < .5 ? 0 : eob(seg(t, .5, .8)); const ext = 260 * Math.min(1, mus * 1.5); const w = 620 * on, h = (420 + ext) * on; const xs = [c[0] - w / 2, c[1] + 150 * on - h];
+  { const c = ap(Ml, [60, 40]); const on = eob(seg(t, .95, 1.25)) * (1 - eio(seg(t, 12.95, 13.35))); const ext = 260 * Math.min(1, mus * 1.5); const w = 620 * on, h = (420 + ext) * on; const xs = [c[0] - w / 2, c[1] + 150 * on - h];
     [XBG, $('xcr')].forEach(e => { e.setAttribute('x', xs[0]); e.setAttribute('y', xs[1]); e.setAttribute('width', w); e.setAttribute('height', h); }); XBG.setAttribute('opacity', on > 0 ? .95 : 0);
     SL.setAttribute('x1', xs[0] + 10); SL.setAttribute('x2', xs[0] + w - 10); const sy2 = xs[1] + h * (.5 + .45 * Math.sin(t * 2.4)); SL.setAttribute('y1', sy2); SL.setAttribute('y2', sy2); SL.setAttribute('opacity', on * .8); }
   // chão
@@ -284,7 +355,7 @@ ARW.setAttribute('opacity', ease(seg(t, .5, .65)) * (1 - seg(t, 1.2, 1.44)));
   const m1 = ap(Ml, [-120, -560]), m2 = ap(Ml, [-80, -150]), m3 = ap(Ml, [-82, 70]), m4 = ap(Mf, [70, 150]), m5 = ap(Mf, [160, 150]);
   musB.setAttribute('d', `M${ap(Ml, [-112, -600])} C${ap(Ml, [-150, -420])} ${ap(Ml, [-130, -230])} ${ap(Ml, [-92, -150])} L${ap(Ml, [-78, -150])} C${ap(Ml, [-80, -260])} ${ap(Ml, [-82, -440])} ${ap(Ml, [-96, -600])} Z`);
   musT.setAttribute('d', `M${m2} C${ap(Ml, [-88, -40])} ${ap(Ml, [-100, 60])} ${m3} C${ap(Mf, [-40, 110])} ${m4} ${m5}`);
-  gMus.setAttribute('opacity', .32 + .68 * mus); musB.setAttribute('filter', mus > .2 ? 'url(#glow)' : '');
+  gMus.setAttribute('opacity', .32 + .68 * mus); { const mc = ap(Ml, [-110, -380]); MUSG.setAttribute('cx', mc[0]); MUSG.setAttribute('cy', mc[1]); MUSG.setAttribute('opacity', t > 13.3 ? mus * .9 : 0); } musB.setAttribute('filter', mus > .2 ? 'url(#glow)' : '');
   // inchaço / frio / cura (no maléolo lateral)
   const mal = ap(Ml, [-50, 50]); SW.setAttribute('cx', mal[0]); SW.setAttribute('cy', mal[1]); SW.setAttribute('opacity', swell); const sc = .7 + swell * .6 + .03 * Math.sin(t * 6); SW.setAttribute('transform', `translate(${mal[0]} ${mal[1]}) scale(${sc}) translate(${-mal[0]} ${-mal[1]})`);
   COLD.setAttribute('cx', mal[0]); COLD.setAttribute('cy', mal[1]); COLD.setAttribute('opacity', cold * (t < 3.95 ? 1 : 0));
@@ -308,12 +379,13 @@ ARW.setAttribute('opacity', ease(seg(t, .5, .65)) * (1 - seg(t, 1.2, 1.44)));
   Object.values(LB).forEach(l => l.style.opacity = 0);
   const AT = { mid: mid, sw: mal, mus: ap(Ml, [-112, -300]), joint: ap(Ml, [30, -28]) };
   labs.forEach(([n, w, o, dx2, dy2]) => labAt(LB[n], scr(AT[w]), o, dx2, dy2));
+  if (PO && t >= 21.3) labAt(LB.lig2, PO.ank, Math.min(seg(t, 21.96, 22.16), 1 - seg(t, 26.2, 26.4)), 150, -420);
   // carimbo ✕ no gelo
   const s = $('stamp'); s.style.opacity = 0;
   if (t > 2.8 && t < 3.95) { const [sx, sy] = scr([mal[0] + 20, mal[1] - 30]); const k = eob(seg(t, 2.8, 3.05)); s.style.opacity = 1 - seg(t, 3.75, 3.92); s.style.left = sx + 'px'; s.style.top = sy + 'px'; s.style.transform = `translate(-50%,-50%) scale(${2 - k})`; }
 }
 $('pills').style.top='440px'; $('bars').style.top='450px';
 window.renderAt = (t) => { update(t); setUI(t); return true; };
-window.renderCover = () => { window.renderAt(.95); $('cap').style.opacity = 0; const h = $('hook'); h.style.opacity = 1; h.style.filter = 'none'; h.style.transform = 'none'; $('covc').style.display = 'block'; };
+window.renderCover = () => { window.renderAt(1.3); $('cap').style.opacity = 0; const h = $('hook'); h.style.opacity = 1; h.style.filter = 'none'; h.style.transform = 'none'; $('covc').style.display = 'block'; };
 window.TOTAL = TOTAL; window.ready = true;
 </script></body></html>
