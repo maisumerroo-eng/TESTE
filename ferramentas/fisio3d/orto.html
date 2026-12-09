@@ -10,11 +10,11 @@ canvas{position:absolute;left:0;top:0}
 #ui{position:absolute;inset:0;pointer-events:none}
 #hook{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:800;font-size:92px;letter-spacing:-2px;color:#0b2540;line-height:1}
 #hook b{color:#e0303a}
-#head{position:absolute;top:1235px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-1.5px;color:#0b2540;line-height:1.05}
+#head{position:absolute;top:270px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-1.5px;color:#0b2540;line-height:1.05}
 #head b{color:#0a7cc2}
 #head,#cap{text-shadow:0 0 18px #fff,0 0 30px #fff,0 0 6px #fff}
 #head .n{display:inline-block;width:86px;height:86px;line-height:86px;border-radius:50%;background:#0b2540;color:#fff;font-size:54px;letter-spacing:0;margin-right:18px;vertical-align:8px}
-#cap{position:absolute;top:1470px;left:70px;right:70px;text-align:center;font-weight:800;font-size:56px;color:#0b2540;letter-spacing:-.5px}
+#cap{position:absolute;top:1500px;left:70px;right:70px;text-align:center;font-weight:800;font-size:56px;color:#0b2540;letter-spacing:-.5px}
 #cap span{display:inline-block;margin:0 9px;opacity:.38}
 #cap span.now{opacity:1;color:#0a7cc2}
 #cap span.done{opacity:1}
@@ -60,7 +60,7 @@ canvas{position:absolute;left:0;top:0}
   <div id="cta"><div class="p">COMENTA <b>PLANO</b></div><div class="s">e receba como funciona a avaliação</div></div>
   <div id="lg"><img src="assets/logo.png"></div>
 </div>
-<div id="plan" style="position:absolute;left:345px;top:560px;width:390px;background:#fff;border-radius:30px;box-shadow:0 14px 40px rgba(11,37,64,.2);padding:26px 30px;opacity:0;font-weight:800;color:#0b2540"><div style="font-size:34px;margin-bottom:12px">SEU PLANO</div><div class="pl" style="font-size:30px;line-height:1.7;font-weight:600"><div>✓ o que lesionou</div><div>✓ tratamento</div><div>✓ retorno</div></div></div>
+<div id="plan" style="position:absolute;left:600px;top:470px;box-sizing:border-box;width:390px;background:#fff;border-radius:30px;box-shadow:0 14px 40px rgba(11,37,64,.2);padding:26px 30px;opacity:0;font-weight:800;color:#0b2540"><div style="font-size:34px;margin-bottom:12px">SEU PLANO</div><div class="pl" style="font-size:30px;line-height:1.7;font-weight:600"><div>✓ o que lesionou</div><div>✓ tratamento</div><div>✓ retorno</div></div></div>
 <div id="cover"><div class="t"><b>VIROU</b> O<br>TORNOZELO?</div><div class="s"><span>SÓ GELO NÃO BASTA</span></div><div class="c">Comenta <b>PLANO</b></div><img src="assets/logo.png"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
@@ -404,7 +404,7 @@ function renderAt(t) {
       const r = lerp(8.2, 7.4, ease(seg(t, 23.6, 29)));
       CA.position.set(Math.sin(a) * r, 1.3, Math.cos(a) * r); CA.lookAt(0, .8, 0);
     }
-    $('ca').style.opacity = oA * (1 - oEnd); RA.render(SA, CA);
+    { const of = 170 * eio(seg(t, 1.4, 2.0)); CA.setViewOffset(W, H, 0, -of, W, H); } $('ca').style.opacity = oA * (1 - oEnd); RA.render(SA, CA);
   } else $('ca').style.opacity = 0;
   // --- ankle
   if (oB > 0.001) {
@@ -460,7 +460,7 @@ function renderAt(t) {
     scanM.uniforms.uO.value = sOn;
     scan.position.set(.3, lerp(3.2, -.55, .5 - .5 * Math.cos((t - 9.0) * 1.05)), .1);
     scan.visible = sOn > 0;
-    keyCam(ACAM, t, CB);
+    keyCam(ACAM, t, CB); { const of = 170 * eio(seg(t, 1.4, 2.0)); CB.setViewOffset(W, H, 0, -of, W, H); }
     $('cb').style.opacity = oB; RB.render(SB, CB);
     ank.updateMatrixWorld(true);
     // badges on layers
@@ -499,7 +499,7 @@ function renderAt(t) {
   // --- ui
   { const k = Math.min(eob(seg(t, 14.65, 15.0)), 1 - ease(seg(t, 15.55, 15.85))); const pe = $('plan'); pe.style.opacity = clamp(k); pe.style.transform = `scale(${.8 + .2 * clamp(k)})`;
     [...pe.querySelectorAll('.pl div')].forEach((d, i) => d.style.opacity = ease(seg(t, 14.8 + i * .2, 15.0 + i * .2))); }
-  $('hook').style.opacity = 1 - oEnd;
+  { const o = eio(seg(t, 0.95, 1.45)); const hk = $('hook'); hk.style.opacity = (1 - oEnd) * (1 - o); hk.style.transform = `translateY(${-140 * o}px)`; hk.style.filter = `blur(${o * 10}px)`; }
   setHead(t); setCaption(t);
   headEl.style.opacity = parseFloat(headEl.style.opacity || 0) * (1 - oEnd);
   const end = $('end'); end.style.opacity = oEnd;
