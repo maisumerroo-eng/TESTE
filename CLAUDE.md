@@ -129,3 +129,8 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 - Aquinho tem que ser FOFO e fiel à imagem do mascote: gota gorda, ponta curvada para a esquerda, lado marinho à esquerda com faixa branca, olhos 3D grandes com brilho, sobrancelhas, sorrisão com língua, bochechas, luvas brancas com polegar, tênis azul com sola branca. Modelo em `ferramentas/fisio3d/aquinho_model.js`; cena `aquinho_tail.js` (concatenada em `aquinho.html`).
 - Conferir elementos "bugados" (logo atravessando janela/porta, objetos flutuando) nas prévias antes de renderizar.
 - Voz do Aquinho: ElevenLabs "Zel" (O4zHchxaTYyyLhoM3tNt), eleven_v4.
+
+# Regra fixa (pedido da cliente, SEMPRE)
+- Todo roteiro/vídeo novo ou refeito: pesquisa real do nicho com SUBAGENTES (Agent tool) antes de escrever + invocar as skills do Ootto pela ferramenta Skill. Nunca pular.
+- Conteúdo educativo de verdade: explicar bem os benefícios para o público, não só exaltar a Fisio Aquática.
+- Natação bebês: não apresentar nem citar visualmente a Dra. Rosana (sem cartão de nome, sem nome no uniforme).
