@@ -13,7 +13,8 @@ extra = """
 .endc .l2{display:inline-block;margin-top:6px;background:#ffd23f;border:8px solid #14213d;border-radius:22px;padding:4px 40px;font:700 124px Fred;color:#14213d;transform:rotate(-2deg);box-shadow:0 12px 0 rgba(0,0,0,.18)}
 .endc .endsub{white-space:nowrap}
 .endc img{display:block;margin:26px auto 0;height:130px;background:rgba(255,255,255,.9);border-radius:28px;padding:12px 22px}
-.list{position:absolute;top:560px;left:110px;right:110px;display:flex;flex-direction:column;gap:22px;opacity:0}.list div{background:#fff;border:7px solid #14213d;border-radius:24px;padding:12px 30px;font:700 74px Fred;color:#14213d;box-shadow:0 10px 0 rgba(0,0,0,.15)}.list b{display:inline-block;width:80px;color:#2a7fd8}
+.list{position:absolute;top:330px;left:110px;right:110px;display:flex;flex-direction:column;gap:22px;opacity:0}.list div{background:#fff;border:7px solid #14213d;border-radius:24px;padding:12px 30px;font:700 74px Fred;color:#14213d;box-shadow:0 10px 0 rgba(0,0,0,.15)}.list b{display:inline-block;width:80px;color:#2a7fd8}
+.cap{top:1500px !important}
 #covc{display:none;position:absolute;top:1120px;left:0;right:0;text-align:center}
 #covc .s{display:inline-block;background:#ffd23f;border:7px solid #14213d;border-radius:22px;padding:8px 30px;font:700 72px Fred;color:#14213d}
 #covc .c{margin-top:26px;font:700 70px Fred;color:#fff;-webkit-text-stroke:13px #14213d;paint-order:stroke fill}

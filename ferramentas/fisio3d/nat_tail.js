@@ -78,9 +78,12 @@ function setInfo(t) {
   const el = document.getElementById('info'); const b = INFO.find(b => t >= b[0] && t < b[1]);
   if (!b) { el.style.opacity = 0; return; }
   el.innerHTML = b[2]; const k = eob(seg(t, b[0], b[0] + .3)); const out = seg(t, b[1] - .12, b[1]);
-  el.style.opacity = 1 - out; el.style.transform = `translateX(-50%) scale(${.5 + .5 * k}) rotate(${(1 - k) * -5}deg)`;
+  el.style.opacity = 1 - out; const top = t > 5.3; el.style.top = top ? '300px' : '1130px'; el.style.transform = `translateX(-50%) scale(${(.5 + .5 * k) * (top ? 1.2 : 1)}) rotate(${(1 - k) * -5}deg)`;
 }
-function setHook(t) { const el = document.getElementById('hook'); const k = eob(seg(t, 0, .3)); el.innerHTML = t < 5.0 ? '<span class="hl">QUANDO</span> O BEBÊ<br>PODE NADAR?' : 'O QUE A ÁGUA<br><span class="hl">FAZ PELO BEBÊ</span>'; el.style.opacity = t < 31.5 ? 1 : 1 - seg(t, 31.5, 31.75); el.style.transform = `translateX(-50%) scale(${.7 + .3 * k})`; }
+function setHook(t) { // título só enquanto a pergunta vale (até 'pediatra'); depois sai suave e libera o topo
+  const el = document.getElementById('hook'); const k = eob(seg(t, 0, .3)); const o = eio(seg(t, 5.0, 5.6));
+  el.innerHTML = '<span class="hl">QUANDO</span> O BEBÊ<br>PODE NADAR?';
+  el.style.opacity = 1 - o; el.style.filter = `blur(${o * 10}px)`; el.style.transform = `translateX(-50%) translateY(${-140 * o}px) scale(${(.7 + .3 * k) * (1 - .1 * o)})`; }
 const LOCKC = '<svg width="120" height="120" viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="5" fill="#ffd23f" stroke="#14213d" stroke-width="3.5"/><path d="M16 21v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#14213d" stroke-width="3.5"/></svg>';
 const LOCKO = '<svg width="120" height="120" viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="5" fill="#5bd15b" stroke="#14213d" stroke-width="3.5"/><path d="M16 21v-6a8 8 0 0 1 16 -2" fill="none" stroke="#14213d" stroke-width="3.5"/></svg>';
 function setLock(t) {
@@ -117,7 +120,7 @@ function confetti(t, t0, t1, n, seed, drops) {
 function at(ch, x, y, z, ry = 0) { ch.root.position.copy(P(x, y, z)); ch.root.rotation.set(0, ry, 0); }
 function camP(p, l) { cam.position.copy(P(...p)); cam.lookAt(P(...l)); }
 function camK(keys, t) { let i = 0; while (i < keys.length - 1 && t > keys[i + 1][0]) i++; const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)]; const k = a === b ? 0 : eio(seg(t, a[0], b[0]));
-  cam.position.copy(P(...a[1]).lerp(P(...b[1]), k)); cam.lookAt(P(...a[2]).lerp(P(...b[2]), k)); }
+  cam.position.copy(P(...a[1]).lerp(P(...b[1]), k)); cam.lookAt(P(...a[2]).lerp(P(...b[2]), k).add(V(0, (T > 9 && T < 31.6) ? .55 : (T > 5 && T < 9 ? .4 : 0), 0))); }
 function talk(ch, t, on = true) { const i = Math.min(MOUTH.length - 1, Math.floor(t * FPS)); ch.face.mouth = on && MOUTH[i] > .12 ? MOUTH[i] * .85 : 0; }
 function blink(ch, t, off = 0) { const p = (t + off) % 3.1; ch.face.blink = p < .12 ? Math.sin(p / .12 * Math.PI) : 0; }
 function ripples(t, x, z, t0, per = .5, big = 1) { RIP.forEach((r, i) => { const ph = ((t - t0) / per + i / RIP.length); const f = ph % 1; const on = t >= t0 && ph >= 0; r.visible = on; r.position.copy(P(x, WY + .01, z)); r.scale.setScalar(.05 + f * 1.1 * big); r.material.opacity = on ? (1 - f) * .8 : 0; }); }
