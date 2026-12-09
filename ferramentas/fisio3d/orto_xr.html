@@ -149,6 +149,8 @@ const musB = el('path', { d: '', fill: 'url(#gMus)' }, gMus), musT = el('path', 
 // inchaço / frio / cura
 const SL = el('line', { stroke: '#35d0ff', 'stroke-width': 5, filter: 'url(#glow)' }, XR);
 const MUSG = el('ellipse', { rx: 60, ry: 220, fill: 'url(#gSw)', opacity: 0 }, CAM);
+const CELLS = []; for (let i = 0; i < 16; i++) CELLS.push({ e: el('circle', { r: 7, fill: '#3fd27a', filter: 'url(#glow)' }, XR), r: [Math.random(), Math.random(), Math.random()] });
+const IW = []; for (let i = 0; i < 3; i++) IW.push(el('circle', { fill: 'none', stroke: '#7fe3ff', 'stroke-width': 5, filter: 'url(#glow)' }, XR));
 const SW = el('ellipse', { cx: 0, cy: 0, rx: 120, ry: 100, fill: 'url(#gSw)', opacity: 0 }, CAM);
 const COLD = el('ellipse', { cx: 0, cy: 0, rx: 190, ry: 160, fill: 'url(#gCold)', opacity: 0 }, CAM);
 const HEALG = el('ellipse', { cx: 0, cy: 0, rx: 150, ry: 110, fill: 'url(#gHeal)', opacity: 0 }, CAM);
@@ -330,7 +332,7 @@ function update(t) {
   CAM.setAttribute('transform', ms(Mc)); CAM.setAttribute('opacity', ease(seg(t, .9, 1.1)) * (1 - ease(seg(t, 21.3, 21.55)))); const PO = personAt(INTRO ? PT : t, INTRO); gLegS.setAttribute('transform', ms(Ml)); gLegB.setAttribute('transform', ms(Ml)); gFootS.setAttribute('transform', ms(Mf)); gFootB.setAttribute('transform', ms(Mf));
   JOINT.setAttribute('transform', ms(Ml)); JOINT.setAttribute('opacity', joint);
   const scr = p => ap(Mc, p);
-  { const c = ap(Ml, [60, 40]); const on = eob(seg(t, .95, 1.25)) * (1 - eio(seg(t, 12.95, 13.35))); const ext = 260 * Math.min(1, mus * 1.5); const w = 620 * on, h = (420 + ext) * on; const xs = [c[0] - w / 2, c[1] + 150 * on - h];
+  { const c = ap(Ml, [60, 40]); const on = eob(seg(t, .95, 1.25)) * (1 - eio(seg(t, 12.95, 13.35))) + eob(seg(t, 18.95, 19.3)) * (1 - eio(seg(t, 20.95, 21.3))); const ext = 260 * Math.min(1, mus * 1.5); const w = 620 * on, h = (420 + ext) * on; const xs = [c[0] - w / 2, c[1] + 150 * on - h];
     [XBG, $('xcr')].forEach(e => { e.setAttribute('x', xs[0]); e.setAttribute('y', xs[1]); e.setAttribute('width', w); e.setAttribute('height', h); }); XBG.setAttribute('opacity', on > 0 ? .95 : 0);
     SL.setAttribute('x1', xs[0] + 10); SL.setAttribute('x2', xs[0] + w - 10); const sy2 = xs[1] + h * (.5 + .45 * Math.sin(t * 2.4)); SL.setAttribute('y1', sy2); SL.setAttribute('y2', sy2); SL.setAttribute('opacity', on * .8); }
   // chão
@@ -375,6 +377,11 @@ function update(t) {
   // aparelho
   APP.setAttribute('opacity', appO); const tip = ap(Ml, [-20, 60]); APP.setAttribute('transform', `translate(${tip[0] + 60} ${tip[1] - 40 + Math.sin(t * 9) * 3}) rotate(40)`);
   RINGS.forEach((r, i) => { const ph = (t * 1.6 + i / RINGS.length) % 1; r.setAttribute('cx', mid[0]); r.setAttribute('cy', mid[1]); r.setAttribute('r', 10 + ph * 150); r.setAttribute('opacity', appO * (1 - ph) * .9); });
+  { const xo = t > 18.95 && t < 21.3 ? Math.min(1, seg(t, 19.1, 19.4)) * (1 - seg(t, 21.0, 21.3)) : 0;
+    CELLS.forEach(c => { const ph = (t * .7 + c.r[0]) % 1; const a = c.r[1] * Math.PI * 2, R0 = 190 + 80 * c.r[2]; const k = ease(ph); c.e.setAttribute('cx', mid[0] + Math.cos(a) * R0 * (1 - k)); c.e.setAttribute('cy', mid[1] + Math.sin(a) * R0 * (1 - k)); c.e.setAttribute('opacity', xo * Math.sin(ph * Math.PI)); });
+    IW.forEach((w, i) => { const ph = (t * 1.6 + i / 3) % 1; w.setAttribute('cx', mid[0]); w.setAttribute('cy', mid[1]); w.setAttribute('r', 200 * (1 - ph) + 8); w.setAttribute('opacity', xo * ph * .9); });
+    if (xo > 0) FIB.forEach((f, i) => f.a.setAttribute('stroke-width', 7 + 4 * xo * (.5 + .5 * Math.sin(t * 14 + i)))); else FIB.forEach(f => f.a.setAttribute('stroke-width', 7));
+    if (xo > 0) labs.push(['cic', 'mid', xo, 230, 170]); }
   // labels
   Object.values(LB).forEach(l => l.style.opacity = 0);
   const AT = { mid: mid, sw: mal, mus: ap(Ml, [-112, -300]), joint: ap(Ml, [30, -28]) };
