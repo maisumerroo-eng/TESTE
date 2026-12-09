@@ -247,21 +247,21 @@ const STUMBLE = { lean: -8, legs: [[8, 18, 62], [38, 75, 10]], arms: [[-130, 40]
 const CROUCH = { lean: 25, legs: [[40, 85, 0], [36, 85, 0]], arms: [[-50, 20], [-40, 20]] };
 const TUCK = { lean: 8, legs: [[55, 100, 20], [45, 95, 20]], arms: [[160, 10], [-170, 10]] };
 const STAND = { lean: 0, legs: [[4, 6, 0], [-4, 6, 0]], arms: [[175, 0], [-172, 0]] };
-function personAt(t) {
-  if (t < 1.1) { // corre, pisa em falso na borda do meio-fio, o pé vira
+function personAt(t, intro) {
+  if (intro) { // corre, pisa em falso na borda do meio-fio, o pé vira
     const G = 1330, s = 1.5; let P, x;
-    const q = t / .34; const xr = 120 + 560 * Math.min(t, .5);
-    if (t < .5) { P = runPose(q); x = xr; } else { const k = eio(seg(t, .5, .7)); P = mixP(runPose(.5 / .34), STUMBLE, k); x = 120 + 560 * .5 + 40 * k; }
+    const q = t / .42; const xr = 90 + 330 * Math.min(t, 1.0);
+    if (t < 1.0) { P = runPose(q); x = xr; } else { const k = eio(seg(t, 1.0, 1.45)); P = mixP(runPose(1.0 / .42), STUMBLE, k); x = 90 + 330 + 30 * k; }
     const r0 = (() => { const pp = personPts(runPose(.5 / .34), s); return null; })();
     const o = drawPerson(P, x, G, s);
-    const edge = 120 + 280 + personPts(runPose(.5 / .34), s).legs[0][2][0] + 34;
+    const edge = 90 + 330 + personPts(runPose(1.0 / .42), s).legs[0][2][0] + 34;
     PGND.setAttribute('d', `M-50 ${G} L${edge} ${G} L${edge} ${G + 70} L1200 ${G + 70} L1200 2000 L-50 2000 Z`);
     PD.forEach(d => d.setAttribute('opacity', 0));
-    const zk = seg(t, .62, .95); PZAP.setAttribute('opacity', t > .62 && t < .95 ? 1 - zk : 0); PZAP.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${.6 + zk})`);
-    PRING.setAttribute('cx', o.ank[0]); PRING.setAttribute('cy', o.ank[1]); PRING.setAttribute('r', 40 + 20 * Math.sin(t * 12)); PRING.setAttribute('opacity', ease(seg(t, .62, .8)));
+    const zk = seg(t, 1.15, 1.6); PZAP.setAttribute('opacity', t > 1.15 && t < 1.6 ? 1 - zk : 0); PZAP.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${.6 + zk})`);
+    PRING.setAttribute('cx', o.ank[0]); PRING.setAttribute('cy', o.ank[1]); PRING.setAttribute('r', 40 + 20 * Math.sin(t * 12)); PRING.setAttribute('opacity', ease(seg(t, 1.15, 1.35)));
     PHEAL.setAttribute('opacity', 0);
-    const zz = eio(seg(t, .82, 1.1)); PG.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${1 + zz * 2.2}) translate(${-o.ank[0]} ${-o.ank[1]})`);
-    PG.setAttribute('opacity', 1 - ease(seg(t, .9, 1.1))); return o;
+    const zz = eio(seg(t, 1.8, 3.0)); PG.setAttribute('transform', `translate(${o.ank[0]} ${o.ank[1]}) scale(${1 + zz * 2.4}) translate(${-o.ank[0]} ${-o.ank[1]})`);
+    PG.setAttribute('opacity', 1 - ease(seg(t, 2.6, 3.0))); return o;
   }
   if (t >= 21.3) { // corrida de verdade + salto
     const G = 1400, s = 1.6, x = 470; let P, lift = 0, flat = false; const q = (t - 21.8) / .59 + .62;
@@ -280,7 +280,7 @@ function personAt(t) {
   }
   PG.setAttribute('opacity', 0); return null;
 }
-let EDGE = null, DOFF = 0;
+let EDGE = null, DOFF = 0, INTRO = false, PT = 0; const D = 1.8, TOT2 = TOTAL + D;
 
 // ---------- cena ----------
 let wasBroken = [];
@@ -327,7 +327,7 @@ function update(t) {
   // matrizes
   const Mc = mul(T(540, cam[3]), mul(S_(cam[2]), T(-cam[0], -cam[1])));
   const Ml = mul(Mw, mul(T(lx, ly), R(lr))); const Mf = mul(Ml, mul(R(th), T(fx, 0)));
-  CAM.setAttribute('transform', ms(Mc)); CAM.setAttribute('opacity', ease(seg(t, .9, 1.1)) * (1 - ease(seg(t, 21.3, 21.55)))); const PO = personAt(t); gLegS.setAttribute('transform', ms(Ml)); gLegB.setAttribute('transform', ms(Ml)); gFootS.setAttribute('transform', ms(Mf)); gFootB.setAttribute('transform', ms(Mf));
+  CAM.setAttribute('transform', ms(Mc)); CAM.setAttribute('opacity', ease(seg(t, .9, 1.1)) * (1 - ease(seg(t, 21.3, 21.55)))); const PO = personAt(INTRO ? PT : t, INTRO); gLegS.setAttribute('transform', ms(Ml)); gLegB.setAttribute('transform', ms(Ml)); gFootS.setAttribute('transform', ms(Mf)); gFootB.setAttribute('transform', ms(Mf));
   JOINT.setAttribute('transform', ms(Ml)); JOINT.setAttribute('opacity', joint);
   const scr = p => ap(Mc, p);
   { const c = ap(Ml, [60, 40]); const on = eob(seg(t, .95, 1.25)) * (1 - eio(seg(t, 12.95, 13.35))); const ext = 260 * Math.min(1, mus * 1.5); const w = 620 * on, h = (420 + ext) * on; const xs = [c[0] - w / 2, c[1] + 150 * on - h];
@@ -385,7 +385,16 @@ function update(t) {
   if (t > 2.8 && t < 3.95) { const [sx, sy] = scr([mal[0] + 20, mal[1] - 30]); const k = eob(seg(t, 2.8, 3.05)); s.style.opacity = 1 - seg(t, 3.75, 3.92); s.style.left = sx + 'px'; s.style.top = sy + 'px'; s.style.transform = `translate(-50%,-50%) scale(${2 - k})`; }
 }
 $('pills').style.top='440px'; $('bars').style.top='450px';
-window.renderAt = (t) => { update(t); setUI(t); return true; };
-window.renderCover = () => { window.renderAt(1.3); $('cap').style.opacity = 0; const h = $('hook'); h.style.opacity = 1; h.style.filter = 'none'; h.style.transform = 'none'; $('covc').style.display = 'block'; };
-window.TOTAL = TOTAL; window.ready = true;
+const HW = [WORDS[0], WORDS[1], WORDS[2]]; $('hook').innerHTML = '<span><b>VIROU</b></span> <span>O</span><br><span>TORNOZELO?</span>'; $('hook').style.fontSize = '128px';
+window.renderAt = (t) => {
+  if (t >= 1.44 + D) { INTRO = false; update(t - D); setUI(t - D); return true; }
+  INTRO = true; PT = t; const ot = t < 2.6 ? .5 : lerp(.9, 1.44, seg(t, 2.6, 1.44 + D));
+  update(ot); setUI(ot); setCaption(Math.min(t, 1.3)); if (t > 2.4) $('cap').innerHTML = '';
+  const h = $('hook'); const ex = eio(seg(t, 2.7, 3.2)); h.style.opacity = 1 - ex; h.style.filter = `blur(${ex * 10}px)`;
+  const sh = t > 1.15 && t < 1.6 ? Math.sin(t * 90) * 14 * (1 - seg(t, 1.15, 1.6)) : 0;
+  h.style.transform = `translateY(${-140 * ex}px) translateX(${sh}px)`;
+  [...h.children].filter(e => e.tagName === 'SPAN').forEach((e, i) => { const a = Math.max(0, HW[i][0] - .08); const k = eob(seg(t, a, a + .25)); e.style.display = 'inline-block'; e.style.opacity = t >= a ? 1 : 0; e.style.transform = `scale(${.4 + .6 * k})`; });
+  return true; };
+window.renderCover = () => { window.renderAt(3.1); $('cap').style.opacity = 0; const h = $('hook'); h.style.opacity = 1; h.style.filter = 'none'; h.style.transform = 'none'; [...h.children].forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); $('covc').style.display = 'block'; };
+window.TOTAL = TOT2; window.ready = true;
 </script></body></html>
