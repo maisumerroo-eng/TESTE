@@ -1,7 +1,7 @@
 """Mixagem do vídeo 3 (natação bebês): narração + trilha ElevenLabs (ducking) + SFX sintetizados (boom, whoosh, tick)."""
 import numpy as np, subprocess, sys, os
 A = sys.argv[1]; OUT = sys.argv[2]
-SR = 48000; T = 27.0; N = int(T * SR)
+SR = 48000; T = 35.5; N = int(T * SR)
 rng = np.random.default_rng(7)
 
 
@@ -45,7 +45,7 @@ def tick():
     return st(s / np.abs(s).max())
 
 
-voice = np.zeros((N, 2), np.float32); place(voice, load('narracao_rosana.wav'), 0.0)
+voice = np.zeros((N, 2), np.float32); place(voice, load('narracao_v2.wav'), 0.0)
 R = lambda t: t
 mus = load('trilha.mp3', 0, T); mus = np.pad(mus, ((0, max(0, N - len(mus))), (0, 0)))[:N]
 env = np.abs(voice).mean(1); k = int(.25 * SR); env = np.convolve(env, np.ones(k) / k, 'same')
@@ -55,9 +55,9 @@ mus = mus * (duck * g)[:, None]
 
 sfx = np.zeros((N, 2), np.float32)
 B, Wh, Tk = boom(), whoosh(), tick()
-place(sfx, B, 1.15, .35)         # 6 sobe da água
-for t in [6.8, 9.5, 13.4, 17.5, 22.95]: place(sfx, Wh, t, .2)
-for t in [3.25, 4.21, 5.81, 10.65, 11.57, 12.45, 14.45, 16.29, 20.09, 21.73, 23.25]: place(sfx, Tk, t, .1)
+place(sfx, B, 2.05, .35)         # 6 sobe da água
+for t in [1.9, 5.0, 9.0, 15.4, 20.6, 26.2, 31.6]: place(sfx, Wh, t - .3, .2)
+for t in [2.9, 3.85, 6.0, 6.25, 6.5, 6.75, 9.05, 10.35, 15.4, 20.6, 23.95, 24.85, 26.2, 28.95, 32.0]: place(sfx, Tk, t, .1)
 mix = voice + mus * .30 + sfx
 tmp = OUT + '.raw.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', tmp], input=mix.astype(np.float32).tobytes())
