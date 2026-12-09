@@ -134,3 +134,17 @@ Aplicar por padrão em qualquer conteúdo, sem esperar ela pedir de novo.
 - Todo roteiro/vídeo novo ou refeito: pesquisa real do nicho com SUBAGENTES (Agent tool) antes de escrever + invocar as skills do Ootto pela ferramenta Skill. Nunca pular.
 - Conteúdo educativo de verdade: explicar bem os benefícios para o público, não só exaltar a Fisio Aquática.
 - Natação bebês: não apresentar nem citar visualmente a Dra. Rosana (sem cartão de nome, sem nome no uniforme).
+
+# Layout de título e legenda (aprovado no reel de natação, vale para TODOS os vídeos)
+- O título/gancho do topo só fica enquanto é relevante (até a pergunta ser respondida). Depois sai com transição suave (sobe + blur + fade ~0,6s). Nada de segundo título fixo.
+- Legenda palavra por palavra no 1/4 inferior (top ~1500px em 1080x1920, dentro da área 4:5).
+- O espaço que o título libera vai para a informação/elemento visual de cada momento (pílula numerada no topo ~300px) e a cena desce (lookAt mais alto) para não sobrar chão vazio.
+
+# Auditoria antes de ENVIAR qualquer vídeo (obrigatório)
+Antes de mandar o vídeo, montar grade de quadros (início, cada troca de cena, CTA) e checar item a item; corrigir e re-renderizar se algo falhar. Na entrega, listar o resultado.
+1. Nada tampado: texto/legenda/pílula não cobre rosto, bebê, produto ou elemento-chave; nada cortado na borda; sem objeto bugado/atravessando.
+2. Visual explicado: cada fala tem um visual próprio que mostra o que é dito (funciona no mudo).
+3. Movimento: nenhum quadro parado; câmera ou personagem sempre se mexendo.
+4. Dopamina/ritmo: gancho em movimento no quadro 0, troca de visual a cada ~3-5s, re-gancho/promessa paga no fim, efeitos sonoros nas trocas.
+5. Skills do Ootto invocadas pela Skill tool (checklist de 8 pontos do gancho, humanizer, CTA, legenda) + pesquisa com subagentes.
+6. Técnico: capa 6 quadros + PNG, sem B-frames, sem início escuro, transcrição whisper completa, regras COFFITO.
