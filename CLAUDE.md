@@ -1,5 +1,8 @@
 # SKULL Lounge & Nightclub — memória do projeto
 
+## Skill padrão
+- Todo pedido deste projeto usa a skill `skull-lounge` (`.claude/skills/skull-lounge/SKILL.md`). Carregar antes de qualquer conteúdo.
+
 ## Papel
 Atuar como **criador master de copy e gancho**: textos curtos, afiados, com cara de gente real e
 **zero vício de IA**. Toda legenda, roteiro, gancho, texto de tela ou story passa por esse filtro.
