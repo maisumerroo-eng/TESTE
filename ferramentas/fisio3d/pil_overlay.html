@@ -13,11 +13,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 #end{position:absolute;inset:0;opacity:0}
 #drop{position:absolute;left:50%;width:200px;height:333px;margin-left:-100px;background:url(assets/logo_branco.png) no-repeat;background-size:925px auto;background-position:-330px 0}
 #ring{position:absolute;left:50%;top:930px;border:6px solid #fff;border-radius:50%;opacity:0}
-#logo{position:absolute;left:50%;top:600px;width:620px;margin-left:-310px}
+#logo{position:absolute;left:50%;top:600px;width:620px;margin-left:-310px;transform-origin:50% 30%}
 #cta{position:absolute;top:1170px;left:0;right:0;text-align:center}
 </style></head><body>
-<div id="caps"></div>
-<div id="end"><div id="ring"></div><img id="logo" src="assets/logo_branco.png"><div id="drop"></div>
+<div id="caps"></div><canvas id="fx" width="1080" height="1920" style="position:absolute;inset:0"></canvas>
+<div id="end"><img id="logo" src="assets/logo_branco.png">
 <div id="cta" class="b" style="opacity:1"></div></div>
 <script>
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a),0,1),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -32,20 +32,42 @@ const caps=document.getElementById('caps');
 const els=B.map(([a,b,top,k,ls])=>{const d=document.createElement('div');d.className='b';d.style.top=top+'px';
  d.innerHTML=(k?'<div class="k">'+k+'</div>':'')+ls.map(l=>'<div class="ln"><div>'+l.match(/\*[^*]+\*|\S+/g).map(w=>w[0]=='*'?'<span class="w m">'+w.slice(1,-1)+'</span>':'<span class="w">'+w+'</span>').join('')+'</div></div>').join('');caps.appendChild(d);return d;});
 // junta palavras marcadas consecutivas
+
+const FX=document.getElementById('fx'),G=FX.getContext('2d');const LIMG=new Image();LIMG.src='assets/logo_branco.png';
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+const CUTS=[4.6,9.8,14.4];
+function wave(t){ // onda de água sobe e varre a tela no corte
+ for(const c of CUTS){const a=c-.32,b=c+.3;if(t<a||t>b)continue;
+  const pin=eio(seg(t,a,c)),pout=eio(seg(t,c,b));const y1=1920*(1-pin)-80,y2=1920*(1-pout)+(pout>0?0:2100);
+  const grd=G.createLinearGradient(0,0,0,1920);grd.addColorStop(0,'#3cc2ff');grd.addColorStop(1,'#0a5fb0');
+  G.fillStyle=grd;G.beginPath();const top=Math.max(-100,y1),bot=pout>0?y2:2000;
+  G.moveTo(0,bot);for(let x=0;x<=1080;x+=20)G.lineTo(x,top+Math.sin(x*.012+t*14)*34);G.lineTo(1080,bot);
+  if(pout>0){for(let x=1080;x>=0;x-=20)G.lineTo(x,bot+Math.sin(x*.012+t*12+2)*30);}G.closePath();G.fill();
+  G.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<26;i++){const bx=rnd(i)*1080,by=top+80+((rnd(i+50)*1600+(t-a)*900*(.5+rnd(i+9)))%1700);if(by<bot-20)G.beginPath(),G.arc(bx,by,6+rnd(i+3)*16,0,7),G.fill();}
+  if(pin>.6&&pout<.4&&LIMG.complete){G.globalAlpha=Math.min(1,(pin-.6)*4)*(1-pout*2.5);G.drawImage(LIMG,379,0,307,512,540-90,820,180,300);G.globalAlpha=1;}}
+}
+function endfx(te){if(te<0||!LIMG.complete)return;const imp=.62;const X=540,Y=930;
+ // gota cai com rastro e estica
+ if(te<imp){const f=seg(te,.15,imp),y=-300+f*f*(Y-150+300);for(let k=4;k>=0;k--){G.globalAlpha=k?.12*(5-k)/5:1;const yy=y-k*f*55;G.save();G.translate(X,yy);G.scale(1-f*.15,1+f*.45);G.drawImage(LIMG,379,0,307,512,-75,-125,150,250);G.restore();}G.globalAlpha=1;}
+ // impacto: coroa de gotas, anéis e flash
+ if(te>=imp){const d=te-imp;
+  for(let r=0;r<3;r++){const q=seg(d,r*.12,r*.12+.9);if(q<=0||q>=1)continue;const R=60+eo(q)*560;G.strokeStyle=`rgba(255,255,255,${.85*(1-q)})`;G.lineWidth=10*(1-q)+2;G.beginPath();G.ellipse(X,Y+40,R,R*.26,0,0,7);G.stroke();}
+  for(let i=0;i<28;i++){const ang=-Math.PI*(.08+.84*rnd(i)),sp=700+rnd(i+7)*900,tt=Math.min(d,1.1);const px=X+Math.cos(ang)*sp*tt,py=Y+Math.sin(ang)*sp*tt+1600*tt*tt;if(py>Y+60)continue;const sz=(6+rnd(i+2)*14)*(1-tt*.6);G.fillStyle='rgba(190,235,255,.95)';G.beginPath();G.ellipse(px,py,sz*.8,sz*1.2,ang,0,7);G.fill();}
+  const fl=1-seg(d,0,.25);if(fl>0){const g2=G.createRadialGradient(X,Y,0,X,Y,500);g2.addColorStop(0,`rgba(255,255,255,${.75*fl})`);g2.addColorStop(1,'rgba(255,255,255,0)');G.fillStyle=g2;G.fillRect(0,0,1080,1920);}
+  // brilhos
+  for(let i=0;i<10;i++){const q=seg(d,.3+i*.05,.9+i*.05);if(q<=0||q>=1)continue;const sx=X+(rnd(i+90)-.5)*700,sy=650+rnd(i+70)*500;const s2=Math.sin(q*Math.PI)*16;G.fillStyle='#fff';G.beginPath();G.moveTo(sx,sy-s2*2);G.lineTo(sx+s2*.4,sy);G.lineTo(sx,sy+s2*2);G.lineTo(sx-s2*.4,sy);G.fill();G.beginPath();G.moveTo(sx-s2*2,sy);G.lineTo(sx,sy+s2*.4);G.lineTo(sx+s2*2,sy);G.lineTo(sx,sy-s2*.4);G.fill();}}
+}
 const E0=14.4;
-window.renderAt=t=>{
+window.renderAt=t=>{G.clearRect(0,0,1080,1920);G.setTransform(1,0,0,1,0,0);if(t>=E0+.62&&t<E0+.9){const sh=(1-seg(t,E0+.62,E0+.9))*14;G.setTransform(1,0,0,1,Math.sin(t*90)*sh,Math.cos(t*80)*sh);}wave(t);endfx(t-E0);G.setTransform(1,0,0,1,0,0);
  els.forEach((d,i)=>{const[a,b]=B[i];const on=t>=a-.01&&t<=b+.35;d.style.opacity=on?1:0;if(!on)return;
   const out=eio(seg(t,b,b+.3));d.style.transform=`translateY(${-60*out}px)`;d.style.filter=`blur(${out*10}px)`;d.style.opacity=1-out;
   d.querySelectorAll('.ln').forEach((ln,j)=>{const ws=ln.querySelectorAll('.w');ws.forEach((w,k)=>{const st=a+j*.22+k*.07;const p=eo(seg(t,st,st+.35));w.style.transform=`translateY(${(1-p)*110}%)`;});
    ln.querySelectorAll('.m').forEach(m=>m.style.setProperty('--p',(100*eio(seg(t,a+.45,a+.8)))+'%'));});
   const k=d.querySelector('.k');if(k){const p=eo(seg(t,a,a+.4));k.style.opacity=p;k.style.transform=`translateY(${(1-p)*20}px)`;}});
  const e=document.getElementById('end');const te=t-E0;e.style.opacity=te>0?1:0;
- if(te>0){const dr=document.getElementById('drop');const f=seg(te,.2,.95);dr.style.top=(-380+f*f*1180)+'px';dr.style.opacity=te<1.0?1:0;
-  dr.style.transform=`scaleY(${1+f*f*.25})`;
-  const r=document.getElementById('ring'),rp=eo(seg(te,.95,1.8));const R=40+rp*520;r.style.width=R+'px';r.style.height=R*.28+'px';r.style.marginLeft=-R/2+'px';r.style.marginTop=-R*.14+'px';r.style.opacity=(1-rp)*(te>.95?.9:0);
-  const lg=document.getElementById('logo'),lp=eo(seg(te,1.0,1.55));lg.style.opacity=lp;lg.style.transform=`translateY(${(1-lp)*40}px) scale(${.92+.08*lp})`;lg.style.clipPath=`inset(0 0 ${100-lp*100}% 0)`;
-  const c=document.getElementById('cta');const cp=eo(seg(te,1.6,2.0)),cp2=eo(seg(te,1.9,2.3));
-  c.innerHTML=`<div class="k" style="opacity:${cp}">Pilates na Fisio Aquática</div><div class="ln"><div style="transform:translateY(${(1-cp2)*110}%)">Comenta <span class="w m" style="--p:${100*eio(seg(te,2.2,2.55))}%">PILATES</span></div></div><div class="k" style="margin-top:22px;font-size:34px;letter-spacing:3px;opacity:${eo(seg(te,2.4,2.8))}">e agende sua avaliação</div>`;}
+ if(te>0){const lg=document.getElementById('logo'),lp=seg(te,.85,1.3);const ob=lp<=0?0:1+Math.sin(lp*Math.PI)*.18*(1-lp)+(1-eo(lp))*-.6;lg.style.opacity=lp>0?1:0;lg.style.transform=`scale(${lp<=0?0:Math.max(0,ob)})`;lg.style.clipPath='none';
+  const c=document.getElementById('cta');const cp=eo(seg(te,1.5,1.9)),cp2=eo(seg(te,1.35,1.6));
+  c.innerHTML=`<div class="k" style="opacity:${cp}">Pilates na Fisio Aquática</div><div class="ln"><div style="transform:scale(${1+.35*(1-cp2)});opacity:${cp2}">Comenta <span class="w m" style="--p:${100*eio(seg(te,1.55,1.85))}%">PILATES</span></div></div><div class="k" style="margin-top:22px;font-size:34px;letter-spacing:3px;opacity:${eo(seg(te,1.8,2.2))}">e agende sua avaliação</div>`;}
 };
 window.TOTAL=18.6;document.fonts.load('800 50px Inter').then(()=>document.fonts.load('600 30px Inter')).then(()=>{window.ready=true});
 </script></body></html>
