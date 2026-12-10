@@ -82,7 +82,7 @@ svg.layer{position:absolute;inset:0;overflow:visible}
   </div>
   <div id="white" class="full" style="background:var(--bg);opacity:0"></div>
   <!-- 3. o simbolo vira o celular com o site do cliente (anchor) -->
-  <div class="center" id="phc"><div id="phone"><img id="phsym" src="assets/fator-simbolo.png" style="position:absolute;left:0;top:25px;width:300px;transform-origin:150px 125px">
+  <div class="center" id="phc"><div id="phone">
    <div id="site" style="opacity:0;transform-origin:236px 739px"><img class="hero" src="assets/site_conceito_barber.png" style="width:732px;display:block;transform-origin:236px 739px"><div id="btn">AGENDE SEU CORTE</div></div></div></div>
   <!-- 4. o botao vira a agenda -->
   <div class="center" id="agc" style="opacity:0"><div id="ag"><div id="agbtn">AGENDE SEU CORTE</div><div id="agin" style="opacity:0">
@@ -124,22 +124,22 @@ M.k('#s1', [[T.rib+.3,{o:1}],[T.rib+.31,{o:0}]]);
 // 2. faixa da marca varre; atras dela o fundo vira navy (o simbolo e a ancora)
 FX.ribbon('#rib', T.rib, {dur:.5, hold:.5});
 FX.ribbon('#rib2', T.rib+.06, {dur:.5, hold:.45});
-M.k('#navy', [[T.rib+.3,{o:0}],[T.rib+.31,{o:1}],[T.phone+.5,{o:1}],[T.phone+.9,{o:0}]]);
+M.k('#navy', [[T.rib+.3,{o:0}],[T.rib+.31,{o:1}],[T.phone+.7,{o:1}],[T.phone+1.1,{o:0}]]);
 // logo-fantasma real: entra crescendo com revelacao circular, gira e deriva devagar
 const ghostIn=(sel,t0,o)=>{ const el=document.querySelector(sel);
   M.k(sel,[[t0,{s:1.5,r:-12}],[t0+1.2,{s:1,r:0},'expo']]);
   M.on(t=>{ const p=Math.min(1,Math.max(0,(t-t0)/.9)); el.style.clipPath=`circle(${p*1400}px at 30% 75%)`; if(t>t0) el.style.rotate=`${(t-t0)*o}deg`; }); };
-ghostIn('#ghost', T.rib+.3, 2.5); ghostIn('#ghost2', T.wipe+.25, -2);
+ghostIn('#ghost', T.rib+.3, 2.5);
+M.k('#ghost',[[T.phone,{s:1,x:0,y:0,o:1}],[T.phone+.3,{o:1}],[T.phone+.45,{s:.17,x:60,y:134,o:0},'inout']]); ghostIn('#ghost2', T.wipe+.25, -2);
 M.k('#c2', [[T.phone+.1,{o:1,y:0}],[T.phone+.45,{o:0,y:-60},'inout']]);
 
 // 3. simbolo -> celular (morph de forma). Fundo: navy -> branco, celular parado no centro
-M.k('#white', [[T.phone+.45,{o:0}],[T.phone+.9,{o:1},'inout']]);
-M.k('#phone', [[0,{o:0,w:300,h:300,rad:150,s:.4}],[T.rib+.45,{o:0,s:.4}],[T.rib+.8,{o:1,s:1},'back'],
-  [T.phone,{w:300,h:300,rad:150}],[T.phone+.6,{w:760,h:1500,rad:80},'inout']]);
+M.k('#white', [[T.phone+.7,{o:0}],[T.phone+1.1,{o:1},'inout']]);
+M.k('#phone', [[0,{o:0,w:300,h:300,rad:150}],[T.phone+.32,{o:0}],[T.phone+.44,{o:1}],
+  [T.phone+.45,{w:300,h:300,rad:150}],[T.phone+1.0,{w:760,h:1500,rad:80},'inout']]);
 document.querySelector('#phone').style.border='0';
-M.on(t=>{document.querySelector('#phone').style.borderWidth = (t>T.phone+.15? 14:0)+'px'; document.querySelector('#phone').style.background = t>T.phone+.15?'#0d0d0d':'transparent';});
-M.k('#phsym', [[T.phone,{o:1,s:1}],[T.phone+.3,{o:0,s:.5},'inout']]);
-M.k('#site', [[T.phone+.3,{o:0}],[T.phone+.6,{o:1}]]);
+M.on(t=>{document.querySelector('#phone').style.borderWidth = (t>T.phone+.7? 14:0)+'px'; document.querySelector('#phone').style.background = t>T.phone+.7?'#0d0d0d':'#0b3a8a';});
+M.k('#site', [[T.phone+.6,{o:0}],[T.phone+.85,{o:1}]]);
 M.k('#site', [[T.phone+.3,{s:1.15}],[T.push+.8,{s:1.0},'lin']]);
 M.k('#btn', [[T.phone+1.1,{s:1}],[T.phone+1.25,{s:1.08}],[T.phone+1.5,{s:1},'back'],[T.push-.4,{s:1}],[T.push-.25,{s:.94}],[T.push-.05,{s:1},'back']]);
 // 3b. camera entra no botao: alvo y do botao na tela = 960-750+14+1150+65 = 1439
