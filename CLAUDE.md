@@ -1,3 +1,5 @@
+# SEMPRE: em qualquer edição/criação de vídeo, invocar a skill `elite-video-editor` (todas as regras + 12 conceitos de motion sem cara de IA).
+
 # Edição de vídeo: referências antes de editar
 
 Sempre que for editar ou criar vídeo, antes de decidir cortes, efeitos, texto e som, buscar referências e se inspirar nelas (ou usar direto quando couber):
