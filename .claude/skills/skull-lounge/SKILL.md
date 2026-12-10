@@ -90,3 +90,4 @@ Mandar arquivo (SendUserFile) + legenda + dicas pro story; commit e push no bran
 - Tudo que gerar no Canva (vídeo/imagem): baixar e guardar em `skull/canva/` + commit.
 - Antes de vídeo, gerar exemplos de cena em qualquer motor de imagem (terraço, caveira dançando, etc).
 - Nunca retratar artista real (ex: MC Jacaré); só "passinho no estilo funk" pela caveira.
+- Dublagem sobre vídeo IA: medir janela de fala original (RMS banda 250-3500Hz), voz ElevenLabs entra no início da janela; atempo até 1.2 e o resto desacelerando o trecho do vídeo (setpts). Tela de celular: rastrear tela clara (OpenCV, HSV V>175 S<70, minAreaRect) e warpPerspective da arte, preservando dedos.
