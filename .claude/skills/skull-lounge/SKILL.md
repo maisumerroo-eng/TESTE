@@ -38,6 +38,11 @@ description: Tudo de conteúdo da SKULL Lounge & Nightclub (Goiânia) - fatos da
   - Engrossar local (grátis, mantém o tempo e o lipsync): `asetrate=44100*0.80,aresample=44100,atempo=1.25,bass=g=6:f=110,acrusher=bits=12:mix=0.15,aecho=0.8:0.5:18:0.15`.
 - Imagem: ElevenLabs edit `gpt-image-2.5-sunburst` com referência (~760-900 créditos em 2K). SEMPRE setar aspect_ratio (default é 16:9 = zoom enorme depois). Prompt: mesma cena/pose/ângulo da referência, "wider framing", "phone front-camera look, slight grain, no text".
 
+## Linguajar dos personagens
+- Caveira: bandidão de quebrada, gente boa mas noia. Gírias: "menor", "parceiro", "tá ligado", "ih, olha isso aí", "que porra é essa", "mlk", "cê vai apanhar", "próximo". Fala arrastada, segura, debochada, olhando de lado.
+- Vilão cômico padrão: playboy loirinho engomadinho (polo rosa, suéter nas costas, óculos na testa, franja lambida), voz fininha mimada: "gente", "amigo", "sabe quem é meu pai?", "nunca paguei pra entrar em festa". Sempre ridicularizado, perde no final.
+- Pancadaria só pastelão de desenho (ossos voando, crânio quicando), nunca sangue ou realista.
+
 ## Ética
 - Não clonar voz de artista real nem gerar ele falando. Só a caveira fala a linha da SKULL. Meme com clipe dele pode, cortando antes da parte que não serve.
 
