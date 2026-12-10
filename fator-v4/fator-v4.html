@@ -65,6 +65,11 @@ svg.layer{position:absolute;inset:0;overflow:visible}
 .grade{position:absolute;inset:-60px;background:linear-gradient(160deg,#012057 0%,#00539f 45%,#017d9f 100%);mix-blend-mode:soft-light;opacity:.7}
 .blight{position:absolute;inset:-60px;background:radial-gradient(60% 40% at 85% 15%,#01e4af66,#0000 70%);mix-blend-mode:screen}
 .ph{filter:saturate(.8) contrast(1.06)}
+.studio{position:absolute;inset:-60px;background:linear-gradient(180deg,#f8f8f6 0%,#e2e8ec 100%)}
+.cut{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:drop-shadow(0 40px 50px #01205740) drop-shadow(0 8px 14px #01205726)}
+.lt .cap{color:#012057;text-shadow:none}
+.lt .bok{display:none}
+
 .bgl{filter:saturate(.8) contrast(1.06) blur(3px) brightness(.88)}
 .fg{filter:saturate(.85) contrast(1.08) drop-shadow(0 30px 40px #0008)}
 .bok{position:absolute;border-radius:50%;filter:blur(18px);mix-blend-mode:screen;pointer-events:none}
@@ -79,8 +84,8 @@ svg.layer{position:absolute;inset:0;overflow:visible}
 <div id="stage">
  <div id="cam"><div id="drift">
   <!-- 1. sabado vazio (foto 1) -->
-  <div id="s1" class="full"><div id="ph1" class="ph bgl" style="background-image:url(assets/barbeiro_vazio.png)"></div><div id="fg1" class="ph fg" style="background-image:url(assets/barbeiro_vazio_fg.png)"></div><div id="bk1" class="full"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
-   <div class="cap" id="c1" style="top:1380px"><b id="c1a">Sábado.</b><span id="c1b">Agenda vazia.</span></div></div>
+  <div id="s1" class="full lt"><div id="ph1" class="studio"><div class="gl" id="gs1" style="background:rgba(0,83,159,.10)"></div></div><div id="fg1" class="cut" style="background-image:url(assets/barbeiro_vazio_cut.png)"></div><div id="bk1" class="full"></div>
+   <div class="cap" id="c1" style="top:250px"><b id="c1a">Sábado.</b><span id="c1b">Agenda vazia.</span></div></div>
   <!-- 2. a Fator entra: fundo navy + logo fantasma -->
   <div id="navy" class="full" style="opacity:0">
    <div class="gl" id="ghost" style="background:#0b3a8a"></div>
@@ -101,8 +106,8 @@ svg.layer{position:absolute;inset:0;overflow:visible}
  <div id="chips" class="full" style="pointer-events:none"></div><div id="fxh" class="full" style="pointer-events:none"></div>
  <div class="cap" id="c3" style="top:1380px;text-align:center;color:var(--navy);text-shadow:none;opacity:0"><b style="font-size:110px">Agenda cheia.</b></div>
  <!-- 5. recompensa (foto 2) revelada pelo circulo do check -->
- <div id="ph2wrap"><div id="ph2" class="ph bgl" style="background-image:url(assets/barbearia_lotada.png)"></div><div id="fg2" class="ph fg" style="background-image:url(assets/barbearia_lotada_fg.png)"></div><div id="bk2" class="full"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
-  <div class="cap" id="c4" style="top:1420px"><b id="c4a">Sábado lotado.</b></div></div>
+ <div id="ph2wrap" class="lt"><div id="ph2" class="studio"><div class="gl" id="gs2" style="background:rgba(0,83,159,.10)"></div></div><div id="fg2" class="cut" style="background-image:url(assets/barbearia_lotada_cut.png)"></div><div id="bk2" class="full"></div>
+  <div class="cap" id="c4" style="top:250px"><b id="c4a">Sábado lotado.</b></div></div>
  <!-- 6. cor da Fator sobe + promessa -->
  <div id="wipe" class="full"><div class="gl" id="ghost2" style="background:rgba(255,255,255,.11)"></div>
   <div id="prom">Marketing que vira <span class="g">pedido.</span></div></div>
