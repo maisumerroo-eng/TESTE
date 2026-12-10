@@ -48,6 +48,16 @@ def sparkle(l=1.0):
 def put_local(b, x, t):
     i = int(t*SR); j = min(len(b), i+len(x)); b[i:j] += x[:j-i]
 
+# ---------- sons reais do ElevenLabs substituem os sintetizados quando existem ----------
+import os
+def opt(n): return load(f'assets/audio/{n}') if os.path.exists(f'assets/audio/{n}') else None
+_R, _I, _P, _D = opt('sfx_riser.mp3'), opt('sfx_impact.mp3'), opt('sfx_pop.mp3'), opt('sfx_ding.mp3')
+_riser, _impact, _pop, _ding = riser, impact, pop, ding
+if _R is not None: riser = lambda l: _R[-int(l*SR):] * 1.2   # usa o fim do riser, que termina no corte
+if _I is not None: impact = lambda: _I * 1.1
+if _P is not None: pop = lambda f=900: _P * (.9 if f < 1000 else .7)
+if _D is not None: ding = lambda: _D * 1.2
+
 # ---------- trilha 120 BPM (beat .5 s), drop em 2.9 s ----------
 mus = np.zeros(N); beat = .5
 chords = [(110, [440, 523.25, 659.25]), (87.31, [349.23, 440, 523.25]), (130.81, [392, 523.25, 659.25]), (98, [392, 493.88, 587.33])]
@@ -62,6 +72,13 @@ for b in range(int(DUR/beat)):
         put(mus, bass(root, beat*.95), t)
         for k, f in enumerate([notes[0], notes[2], notes[1], notes[2]]): put(mus, pluck(f*2), t + k*beat/4, .9)
 mus *= .55
+MUS = opt('musica.mp3')
+if MUS is not None:  # trilha do ElevenLabs: termina ~16,5 s; estende repetindo os ultimos 4 s energicos (12-16 s) com crossfade
+    a, b, xf = int(12*SR), int(16*SR), int(.05*SR)
+    loop = MUS[a:b].copy(); head = MUS[:b].copy()
+    head[-xf:] = head[-xf:]*np.linspace(1, 0, xf) + loop[:xf]*np.linspace(0, 1, xf)
+    ext = np.concatenate([head, loop[xf:], loop])
+    mus = np.pad(ext, (0, max(0, N-len(ext))))[:N] * .6
 
 # ---------- SFX nos tempos do HTML ----------
 sfx = np.zeros(N)
@@ -89,7 +106,7 @@ voz = np.pad(voz, (0, max(0, N-len(voz))))[:N]
 e = np.convolve(np.abs(voz), np.ones(int(.05*SR))/(.05*SR), 'same'); duck = 1 - .65*np.clip(e/ (e.max()*.15 + 1e-9), 0, 1)
 duck = np.convolve(duck, np.ones(int(.08*SR))/(.08*SR), 'same')
 mix = mus*duck + sfx*.55 + voz*1.0
-fade = np.ones(N); fl = int(.6*SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
+fade = np.ones(N); fl = int(.3*SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
 mix = np.tanh(mix*1.2) / np.tanh(1.2)
 with wave.open('assets/audio/mix.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1)*32000).astype(np.int16).tobytes())
