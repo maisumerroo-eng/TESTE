@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter}
+.b{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.k{font-weight:600;font-size:38px;letter-spacing:6px;color:#fff;text-transform:uppercase;text-shadow:0 3px 14px rgba(0,0,0,.6);margin-bottom:14px}
+.ln{overflow:hidden;padding:4px 0}
+.ln>div{display:inline-block;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-2.5px;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+.w{display:inline-block;margin:0 .12em}
+.m{position:relative;color:#0b2540;text-shadow:none;padding:0 .14em}
+.m::before{content:'';position:absolute;left:0;top:.08em;bottom:.02em;width:var(--p,0%);background:#ffd84d;border-radius:12px;z-index:-1}
+.m{z-index:0}
+#end{position:absolute;inset:0;opacity:0}
+#drop{position:absolute;left:50%;width:200px;height:333px;margin-left:-100px;background:url(assets/logo_branco.png) no-repeat;background-size:925px auto;background-position:-330px 0}
+#ring{position:absolute;left:50%;top:930px;border:6px solid #fff;border-radius:50%;opacity:0}
+#logo{position:absolute;left:50%;top:600px;width:620px;margin-left:-310px}
+#cta{position:absolute;top:1170px;left:0;right:0;text-align:center}
+</style></head><body>
+<div id="caps"></div>
+<div id="end"><div id="ring"></div><img id="logo" src="assets/logo_branco.png"><div id="drop"></div>
+<div id="cta" class="b" style="opacity:1"></div></div>
+<script>
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a),0,1),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+// [início, fim, topo(px), kicker, linhas] ; *palavra* = marcador amarelo
+const B=[[0.15,2.55,1250,'',['Sua *lombar* trava','no fim do dia?']],
+ [2.75,4.55,1300,'Setor Marista · Goiânia',['Pilates na','*Fisio Aquática*']],
+ [4.75,7.15,1300,'',['Aula *acompanhada*','de perto']],
+ [7.35,9.75,1300,'',['Alongar','*sem embalo*']],
+ [9.95,12.35,1300,'',['Core firme','*pode ajudar* a lombar']],
+ [12.55,14.35,1300,'',['Pra *qualquer*','idade']]];
+const caps=document.getElementById('caps');
+const els=B.map(([a,b,top,k,ls])=>{const d=document.createElement('div');d.className='b';d.style.top=top+'px';
+ d.innerHTML=(k?'<div class="k">'+k+'</div>':'')+ls.map(l=>'<div class="ln"><div>'+l.match(/\*[^*]+\*|\S+/g).map(w=>w[0]=='*'?'<span class="w m">'+w.slice(1,-1)+'</span>':'<span class="w">'+w+'</span>').join('')+'</div></div>').join('');caps.appendChild(d);return d;});
+// junta palavras marcadas consecutivas
+const E0=14.4;
+window.renderAt=t=>{
+ els.forEach((d,i)=>{const[a,b]=B[i];const on=t>=a-.01&&t<=b+.35;d.style.opacity=on?1:0;if(!on)return;
+  const out=eio(seg(t,b,b+.3));d.style.transform=`translateY(${-60*out}px)`;d.style.filter=`blur(${out*10}px)`;d.style.opacity=1-out;
+  d.querySelectorAll('.ln').forEach((ln,j)=>{const ws=ln.querySelectorAll('.w');ws.forEach((w,k)=>{const st=a+j*.22+k*.07;const p=eo(seg(t,st,st+.35));w.style.transform=`translateY(${(1-p)*110}%)`;});
+   ln.querySelectorAll('.m').forEach(m=>m.style.setProperty('--p',(100*eio(seg(t,a+.45,a+.8)))+'%'));});
+  const k=d.querySelector('.k');if(k){const p=eo(seg(t,a,a+.4));k.style.opacity=p;k.style.transform=`translateY(${(1-p)*20}px)`;}});
+ const e=document.getElementById('end');const te=t-E0;e.style.opacity=te>0?1:0;
+ if(te>0){const dr=document.getElementById('drop');const f=seg(te,.2,.95);dr.style.top=(-380+f*f*1180)+'px';dr.style.opacity=te<1.0?1:0;
+  dr.style.transform=`scaleY(${1+f*f*.25})`;
+  const r=document.getElementById('ring'),rp=eo(seg(te,.95,1.8));const R=40+rp*520;r.style.width=R+'px';r.style.height=R*.28+'px';r.style.marginLeft=-R/2+'px';r.style.marginTop=-R*.14+'px';r.style.opacity=(1-rp)*(te>.95?.9:0);
+  const lg=document.getElementById('logo'),lp=eo(seg(te,1.0,1.55));lg.style.opacity=lp;lg.style.transform=`translateY(${(1-lp)*40}px) scale(${.92+.08*lp})`;lg.style.clipPath=`inset(0 0 ${100-lp*100}% 0)`;
+  const c=document.getElementById('cta');const cp=eo(seg(te,1.6,2.0)),cp2=eo(seg(te,1.9,2.3));
+  c.innerHTML=`<div class="k" style="opacity:${cp}">Pilates na Fisio Aquática</div><div class="ln"><div style="transform:translateY(${(1-cp2)*110}%)">Comenta <span class="w m" style="--p:${100*eio(seg(te,2.2,2.55))}%">PILATES</span></div></div><div class="k" style="margin-top:22px;font-size:34px;letter-spacing:3px;opacity:${eo(seg(te,2.4,2.8))}">e agende sua avaliação</div>`;}
+};
+window.TOTAL=18.6;document.fonts.load('800 50px Inter').then(()=>document.fonts.load('600 30px Inter')).then(()=>{window.ready=true});
+</script></body></html>
