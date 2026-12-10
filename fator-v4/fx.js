@@ -20,12 +20,12 @@ const FX = {
       for (let i = 0; i < events.length; i++) { const [te, val] = events[i]; if (t < te) break;
         const prev = i ? events[i - 1][1] : base, p = Math.min(1, (t - te) / roll); v = prev + (val - prev) * (1 - Math.pow(1 - p, 3)); }
       el.textContent = fmt(v); });
-    M.k(sel, events.flatMap(([te]) => [[te, { s: 1 }], [te + .06, { s: 1.12 }], [te + .22, { s: 1 }, 'back']]));
+    M.k(sel, events.flatMap(([te]) => [[te, { s: 1 }], [te + .06, { s: 1.12 }], [te + .22, { s: 1 }, 'el']]));
   },
   letters(sel, t0, step = .07, o = {}) {
     document.querySelectorAll(sel).forEach(el => {
       const txt = el.textContent; el.innerHTML = [...txt].map(c => `<span class="lt" style="display:inline-block;white-space:pre">${c}</span>`).join('');
-      el.querySelectorAll('.lt').forEach((s, i) => M.k_el(s, [[t0 + i * step, { o: 0, y: o.y ?? 40, s: o.s ?? .6, blur: 6 }], [t0 + i * step + .35, { o: 1, y: 0, s: 1, blur: 0 }, 'back']]));
+      el.querySelectorAll('.lt').forEach((s, i) => M.k_el(s, [[t0 + i * step, { o: 0, y: o.y ?? 40, s: o.s ?? .6, blur: 6 }], [t0 + i * step + .35, { o: 1, y: 0, s: 1, blur: 0 }, 'el']]));
     });
   },
   burst(host, cx, cy, t0, o = {}) {
@@ -42,7 +42,7 @@ const FX = {
     h.insertAdjacentHTML('beforeend', `<div id="${id}h" style="position:absolute;left:${cx - r * 1.6}px;top:${cy - r * 1.6}px;width:${r * 3.2}px;height:${r * 3.2}px;border-radius:50%;background:${col};opacity:0"></div>
       <svg id="${id}" style="position:absolute;left:${cx - r}px;top:${cy - r}px;overflow:visible" width="${r * 2}" height="${r * 2}" viewBox="0 0 100 100">
       <circle id="${id}c" cx="50" cy="50" r="50" fill="${col}"/><path id="${id}p" d="M29 52 L44 66 L72 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-    M.k('#' + id + 'c', [[t0, { s: 0 }], [t0 + .35, { s: 1 }, 'back']]);
+    M.k('#' + id + 'c', [[t0, { s: 0 }], [t0 + .35, { s: 1 }, 'el']]);
     document.querySelector('#' + id + 'c').style.transformOrigin = '50px 50px';
     M.k('#' + id + 'p', [[t0 + .25, { draw: 0 }], [t0 + .55, { draw: 1 }, 'expo']]);
     M.k('#' + id + 'h', [[0, { o: 0 }], [t0 + .29, { o: 0 }], [t0 + .3, { o: .35, s: .4 }], [t0 + 1.0, { o: 0, s: 1.1 }, 'out']]); // halo pulsa
@@ -67,14 +67,14 @@ const FX = {
       o.label ? `<div style="position:absolute;left:${(o.size || 80) * .6}px;top:${(o.size || 80) * .85}px;padding:8px 18px;border-radius:20px;background:${o.color || '#111'};color:#fff;font:700 26px Inter;white-space:nowrap">${o.label}</div>` : ''}</div>`);
     const keys = [[0, { o: 0 }]];
     o.path.forEach(([t, x, y, click], i) => { if (i === 0) keys.push([t - .01, { o: 0, x, y }], [t + .12, { o: 1 }]);
-      keys.push([t, { x, y }, 'expo']); if (click) keys.push([t + .02, { s: 1 }], [t + .1, { s: .8 }], [t + .24, { s: 1 }, 'back']); });
+      keys.push([t, { x, y }, 'expo']); if (click) keys.push([t + .02, { s: 1 }], [t + .1, { s: .8 }], [t + .24, { s: 1 }, 'el']); });
     if (o.out) keys.push([o.out, { o: 1 }], [o.out + .2, { o: 0 }]);
     M.k('#' + id, keys);
   },
   chips(sel, t0, o = {}) { // container com filhos .chip; desliza e acende o indice o.pick
     const c = document.querySelector(sel), kids = [...c.children], w = o.step || 240;
     M.k(sel, [[t0, { x: 0 }], [t0 + .5, { x: -(o.pick || 0) * w }, 'inout'], [t0 + (o.after || 1.4), { x: -(o.pick || 0) * w }], [t0 + (o.after || 1.4) + .6, { x: -(o.pick || 0) * w - (o.drift || 2) * w }, 'inout']]);
-    M.k_el(kids[o.pick || 0], [[t0 + .45, { s: 1 }], [t0 + .55, { s: 1.12 }], [t0 + .75, { s: 1 }, 'back']]);
+    M.k_el(kids[o.pick || 0], [[t0 + .45, { s: 1 }], [t0 + .55, { s: 1.12 }], [t0 + .75, { s: 1 }, 'el']]);
     M.on(t => kids.forEach((k, i) => k.classList.toggle('on', i === (o.pick || 0) && t >= t0 + .5)));
   },
 };

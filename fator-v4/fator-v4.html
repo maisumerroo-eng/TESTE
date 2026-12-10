@@ -65,6 +65,12 @@ svg.layer{position:absolute;inset:0;overflow:visible}
 .grade{position:absolute;inset:-60px;background:linear-gradient(160deg,#012057 0%,#00539f 45%,#017d9f 100%);mix-blend-mode:soft-light;opacity:.7}
 .blight{position:absolute;inset:-60px;background:radial-gradient(60% 40% at 85% 15%,#01e4af66,#0000 70%);mix-blend-mode:screen}
 .ph{filter:saturate(.8) contrast(1.06)}
+.bgl{filter:saturate(.8) contrast(1.06) blur(3px) brightness(.88)}
+.fg{filter:saturate(.85) contrast(1.08) drop-shadow(0 30px 40px #0008)}
+.bok{position:absolute;border-radius:50%;filter:blur(18px);mix-blend-mode:screen;pointer-events:none}
+.chip{position:absolute;padding:14px 26px;border-radius:40px;background:#fff;color:#012057;font:800 34px Inter;box-shadow:0 14px 40px #01205740;z-index:46;opacity:0;white-space:nowrap}
+.chip i{font-style:normal}
+#dots{position:absolute;inset:-200px;background-image:radial-gradient(#00539f22 3px,transparent 3.5px);background-size:54px 54px}
 #grain{position:absolute;inset:0;width:1080px;height:1920px;z-index:99;opacity:.07;mix-blend-mode:overlay;pointer-events:none;image-rendering:pixelated}
 .mw{text-decoration:none;display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.mw>i{display:inline-block;font-style:normal}
 .sub{position:absolute;left:60px;right:60px;text-align:center;font:800 58px/1.15 Inter;color:var(--navy);z-index:45}
@@ -73,14 +79,14 @@ svg.layer{position:absolute;inset:0;overflow:visible}
 <div id="stage">
  <div id="cam"><div id="drift">
   <!-- 1. sabado vazio (foto 1) -->
-  <div id="s1" class="full"><div id="ph1" class="ph" style="background-image:url(assets/barbeiro_vazio.png)"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
+  <div id="s1" class="full"><div id="ph1" class="ph bgl" style="background-image:url(assets/barbeiro_vazio.png)"></div><div id="fg1" class="ph fg" style="background-image:url(assets/barbeiro_vazio_fg.png)"></div><div id="bk1" class="full"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
    <div class="cap" id="c1" style="top:1380px"><b id="c1a">Sábado.</b><span id="c1b">Agenda vazia.</span></div></div>
   <!-- 2. a Fator entra: fundo navy + logo fantasma -->
   <div id="navy" class="full" style="opacity:0">
    <div class="gl" id="ghost" style="background:#0b3a8a"></div>
    <div class="cap" id="c2" style="top:1420px;text-align:center"><span id="c2a" style="font-size:64px">Aí a Fator entra.</span></div>
   </div>
-  <div id="white" class="full" style="background:var(--bg);opacity:0"></div>
+  <div id="white" class="full" style="background:var(--bg);opacity:0"><div id="dots"></div></div>
   <!-- 3. o simbolo vira o celular com o site do cliente (anchor) -->
   <div class="center" id="phc"><div id="phone">
    <div id="site" style="opacity:0;transform-origin:236px 739px"><img class="hero" src="assets/site_conceito_barber.png" style="width:732px;display:block;transform-origin:236px 739px"><div id="btn">AGENDE SEU CORTE</div></div></div></div>
@@ -92,10 +98,10 @@ svg.layer{position:absolute;inset:0;overflow:visible}
  <!-- fora da camera: toast, cursores, check -->
  <div id="toast" style="opacity:0"><img src="assets/cliente_avatar.png"><span>Novo corte <em id="tn">09:00</em></span></div>
  <div class="sub" id="sub1" style="top:80px">Seu site vira agendamento.</div><div class="sub" id="sub2" style="top:1700px">Cada clique, um corte marcado.</div>
- <div id="fxh" class="full" style="pointer-events:none"></div>
+ <div id="chips" class="full" style="pointer-events:none"></div><div id="fxh" class="full" style="pointer-events:none"></div>
  <div class="cap" id="c3" style="top:1380px;text-align:center;color:var(--navy);text-shadow:none;opacity:0"><b style="font-size:110px">Agenda cheia.</b></div>
  <!-- 5. recompensa (foto 2) revelada pelo circulo do check -->
- <div id="ph2wrap"><div id="ph2" class="ph" style="background-image:url(assets/barbearia_lotada.png)"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
+ <div id="ph2wrap"><div id="ph2" class="ph bgl" style="background-image:url(assets/barbearia_lotada.png)"></div><div id="fg2" class="ph fg" style="background-image:url(assets/barbearia_lotada_fg.png)"></div><div id="bk2" class="full"></div><div class="grade"></div><div class="blight"></div><div class="scrim"></div>
   <div class="cap" id="c4" style="top:1420px"><b id="c4a">Sábado lotado.</b></div></div>
  <!-- 6. cor da Fator sobe + promessa -->
  <div id="wipe" class="full"><div class="gl" id="ghost2" style="background:rgba(255,255,255,.11)"></div>
@@ -118,7 +124,8 @@ const drift = document.querySelector('#drift');
 M.on(t => { drift.style.transform = `translate(${Math.sin(t*.7)*8}px,${Math.cos(t*.53)*10}px) rotate(${Math.sin(t*.4)*.35}deg)`; });
 
 // 1. sabado vazio: push-in lento na foto + texto
-M.k('#ph1', [[0,{s:1.18,y:-30}],[T.rib+.6,{s:1.0,y:20},'lin']]);
+M.k('#ph1', [[0,{s:1.16,y:-20}],[T.rib+.6,{s:1.04,y:10},'lin']]);
+M.k('#fg1', [[0,{s:1.26,y:-50}],[T.rib+.6,{s:1.0,y:40},'lin']]);
 M.k('#s1', [[T.rib+.3,{o:1}],[T.rib+.31,{o:0}]]);
 
 // 2. faixa da marca varre; atras dela o fundo vira navy (o simbolo e a ancora)
@@ -130,27 +137,27 @@ const ghostIn=(sel,t0,o)=>{ const el=document.querySelector(sel);
   M.k(sel,[[t0,{s:1.5,r:-12}],[t0+1.2,{s:1,r:0},'expo']]);
   M.on(t=>{ const p=Math.min(1,Math.max(0,(t-t0)/.9)); el.style.clipPath=`circle(${p*1400}px at 30% 75%)`; if(t>t0) el.style.rotate=`${(t-t0)*o}deg`; }); };
 ghostIn('#ghost', T.rib+.3, 2.5);
-M.k('#ghost',[[T.phone,{s:1,x:0,y:0,o:1}],[T.phone+.3,{o:1}],[T.phone+.45,{s:.17,x:60,y:134,o:0},'inout']]); ghostIn('#ghost2', T.wipe+.25, -2);
-M.k('#c2', [[T.phone+.1,{o:1,y:0}],[T.phone+.45,{o:0,y:-60},'inout']]);
+M.k('#ghost',[[T.phone,{s:1,x:0,y:0,o:1}],[T.phone+.3,{o:1}],[T.phone+.45,{s:.17,x:60,y:134,o:0},'snap']]); ghostIn('#ghost2', T.wipe+.25, -2);
+M.k('#c2', [[T.phone+.1,{o:1,y:0}],[T.phone+.45,{o:0,y:-60},'snap']]);
 
 // 3. simbolo -> celular (morph de forma). Fundo: navy -> branco, celular parado no centro
-M.k('#white', [[T.phone+.7,{o:0}],[T.phone+1.1,{o:1},'inout']]);
+M.k('#white', [[T.phone+.7,{o:0}],[T.phone+1.1,{o:1},'snap']]);
 M.k('#phone', [[0,{o:0,w:300,h:300,rad:150}],[T.phone+.32,{o:0}],[T.phone+.44,{o:1}],
-  [T.phone+.45,{w:300,h:300,rad:150}],[T.phone+1.0,{w:760,h:1500,rad:80},'inout']]);
+  [T.phone+.45,{w:300,h:300,rad:150}],[T.phone+1.0,{w:760,h:1500,rad:80},'snap']]);
 document.querySelector('#phone').style.border='0';
 M.on(t=>{document.querySelector('#phone').style.borderWidth = (t>T.phone+.7? 14:0)+'px'; document.querySelector('#phone').style.background = t>T.phone+.7?'#0d0d0d':'#0b3a8a';});
 M.k('#site', [[T.phone+.6,{o:0}],[T.phone+.85,{o:1}]]);
 M.k('#site', [[T.phone+.3,{s:1.15}],[T.push+.8,{s:1.0},'lin']]);
-M.k('#btn', [[T.phone+1.1,{s:1}],[T.phone+1.25,{s:1.08}],[T.phone+1.5,{s:1},'back'],[T.push-.4,{s:1}],[T.push-.25,{s:.94}],[T.push-.05,{s:1},'back']]);
+M.k('#btn', [[T.phone+1.1,{s:1}],[T.phone+1.25,{s:1.08}],[T.phone+1.5,{s:1},'el'],[T.push-.4,{s:1}],[T.push-.25,{s:.94}],[T.push-.05,{s:1},'el']]);
 // 3b. camera entra no botao: alvo y do botao na tela = 960-750+14+1150+65 = 1439
 const bx = 410.5, by = 963, zs = 2.6;
-M.k('#cam', [[0,{s:1,x:0,y:0}],[T.push,{s:1,x:0,y:0}],[T.ag,{s:zs,x:-(bx-540)*zs,y:-(by-960)*zs},'inout'],[T.ag+.001,{s:1,x:0,y:0}]]);
+M.k('#cam', [[0,{s:1,x:0,y:0}],[T.push,{s:1,x:0,y:0}],[T.ag,{s:zs,x:-(bx-540)*zs,y:-(by-960)*zs},'snap'],[T.ag+.001,{s:1,x:0,y:0}]]);
 M.k('#phc', [[T.ag,{o:1}],[T.ag+.001,{o:0}]]);
 
 // 4. botao (do tamanho que ficou na tela) vira a agenda
 const bw = 405*zs, bh = 95*zs;
 M.k('#agc', [[T.ag,{o:0}],[T.ag+.001,{o:1}]]);
-M.k('#ag', [[0,{w:bw,h:bh,rad:0}],[T.ag,{w:bw,h:bh,rad:0}],[T.ag+.55,{w:940,h:1400,rad:60},'inout']]);
+M.k('#ag', [[0,{w:bw,h:bh,rad:0}],[T.ag,{w:bw,h:bh,rad:0}],[T.ag+.55,{w:940,h:1400,rad:60},'snap']]);
 const ag = document.querySelector('#ag');
 M.on(t=>{ const p=Math.min(1,Math.max(0,(t-T.ag)/.35)); const c=Math.round(255*(1-p)+13*p);
   ag.style.background = `rgb(${232+23*p},${170+85*p},${78+177*p})`; });
@@ -162,7 +169,7 @@ horas.forEach((h,i)=>{ rows.insertAdjacentHTML('beforeend',`<div class="row" id=
  <div class="fl" id="f${i}"><span class="tm">${h}</span><span class="nm">Corte agendado</span><img src="assets/cliente_avatar.png"></div></div>`);
  const tc = T.click0 + i*T.step; clicks.push(tc);
  M.k('#f'+i, [[0,{clip:0}],[tc,{clip:0}],[tc+.28,{clip:1},'expo']]);
- M.k('#r'+i, [[T.ag+.45+i*.04,{o:0,x:60}],[T.ag+.8+i*.04,{o:1,x:0},'expo'],[tc,{s:1}],[tc+.06,{s:1.04}],[tc+.25,{s:1},'back']]);
+ M.k('#r'+i, [[T.ag+.45+i*.04,{o:0,x:60}],[T.ag+.8+i*.04,{o:1,x:0},'expo'],[tc,{s:1}],[tc+.06,{s:1.04}],[tc+.25,{s:1},'el']]);
 });
 FX.ticker('#cntn', clicks.map((t,i)=>[t,i+1]), {fmt:v=>Math.round(v)});
 // agenda na tela: card 940x1400 centrado -> top 260, left 70. cursor com o avatar (foto 3) clica cada horario
@@ -171,9 +178,9 @@ FX.cursor('cur', '#fxh', {img:'assets/cliente_avatar.png', size:90, av:84, path,
 // toast: cada clique troca o horario e da um pulo
 const tn = document.querySelector('#tn');
 M.on(t=>{ let k=-1; clicks.forEach((c,i)=>{ if(t>=c) k=i; }); tn.textContent = horas[Math.max(0,k)]; });
-M.k('#toast', [[clicks[0],{o:0,y:-160}],[clicks[0]+.3,{o:1,y:0},'back'], ...clicks.slice(1).flatMap(c=>[[c,{s:1}],[c+.06,{s:1.06}],[c+.22,{s:1},'back']]), [T.check-.1,{o:1,y:0}],[T.check+.2,{o:0,y:-160},'inout']]);
+M.k('#toast', [[clicks[0],{o:0,y:-160}],[clicks[0]+.3,{o:1,y:0},'el'], ...clicks.slice(1).flatMap(c=>[[c,{s:1}],[c+.06,{s:1.06}],[c+.22,{s:1},'el']]), [T.check-.1,{o:1,y:0}],[T.check+.2,{o:0,y:-160},'snap']]);
 // camera acompanha os cliques descendo
-M.k('#cam', [[T.ag+.6,{s:1,y:0}],[clicks[7],{s:1.06,y:-60},'inout'],[T.check,{s:.94,y:0},'inout']]);
+M.k('#cam', [[T.ag+.6,{s:1,y:0}],[clicks[7],{s:1.06,y:-60},'snap'],[T.check,{s:.94,y:0},'snap']]);
 
 // 5. check de sucesso com halo e estilhacos
 M.k('#agc', [[T.check-.05,{o:1,blur:0}],[T.check+.3,{o:.25,blur:10},'out']]);
@@ -183,7 +190,8 @@ M.k('#c3', [[T.check+.2,{o:1}],[T.rev+.1,{o:1}],[T.rev+.35,{o:0}]]);
 const w2 = document.querySelector('#ph2wrap');
 M.on(t=>{ const p = Math.min(1,Math.max(0,(t-T.rev)/.6)); const e = p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
   w2.style.clipPath = t<T.rev? 'circle(0px at 540px 960px)' : `circle(${120+e*1100}px at 540px 960px)`; });
-M.k('#ph2', [[T.rev,{s:1.25}],[T.wipe+.5,{s:1.02},'out']]);
+M.k('#ph2', [[T.rev,{s:1.22}],[T.wipe+.5,{s:1.06},'out']]);
+M.k('#fg2', [[T.rev,{s:1.36,y:60}],[T.wipe+.5,{s:1.02,y:-20},'out']]);
 
 // 6. a cor da Fator sobe de baixo + promessa
 FX.wipeUp('#wipe', T.wipe, .5);
@@ -191,10 +199,10 @@ M.k('#prom', [[T.wipe+.45,{s:1}],[T.end,{s:1.06},'lin']]);
 
 // 7. fundo da marca sobe; logo montado letra a letra
 FX.wipeUp('#wipe2', T.end-.2, .5);
-M.k('#sym', [[T.end+.2,{o:0,s:.3,r:-25}],[T.end+.7,{o:1,s:1,r:0},'back']]);
+M.k('#sym', [[T.end+.2,{o:0,s:.3,r:-25}],[T.end+.7,{o:1,s:1,r:0},'el']]);
 FX.letters('#wm1', 16.95, .06); FX.letters('#wm2', 17.4, .035, {y:30});
 M.k('#url', [[T.end+1.2,{o:0,y:30}],[T.end+1.6,{o:1,y:0},'expo']]);
-M.k('#cta', [[T.end+1.4,{o:0,s:.6}],[T.end+1.8,{o:1,s:1},'back']]);
+M.k('#cta', [[T.end+1.4,{o:0,s:.6}],[T.end+1.8,{o:1,s:1},'el']]);
 // respiro vivo do end card
 M.k('#end', [[T.end+.2,{s:1.04}],[M.DURATION,{s:1},'lin']]);
 // particulas deterministicas no end card
@@ -221,4 +229,18 @@ M.on(t=>{ let seed=(Math.floor(t*30)*9301+49297)%233280; const d=gimg.data;
   for(let i=0;i<d.length;i+=4){ seed=(seed*9301+49297)%233280; const v=seed/233280*255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
   gx.putImageData(gimg,0,0); });
 M.seek(0);
+
+// PROFUNDIDADE: bokeh em primeiro plano (rapido) sobre as fotos
+function bokeh(sel, seed, cols){ const c=document.querySelector(sel); const b=[];
+  for(let i=0;i<7;i++){ const d=document.createElement('div'); d.className='bok'; const r=80+((seed*37+i*53)%140);
+    d.style.width=d.style.height=r+'px'; d.style.background=cols[i%cols.length]; c.appendChild(d);
+    b.push({d,x:((seed*91+i*173)%1080),y:((seed*57+i*311)%1920),v:30+i*14,a:.25+((i*7)%5)/14}); }
+  M.on(t=>b.forEach((o,i)=>{ o.d.style.transform=`translate(${o.x+Math.sin(t*.6+i)*40-t*o.v*.4}px,${o.y-t*o.v}px)`; o.d.style.opacity=o.a; })); }
+bokeh('#bk1',3,['#01e4af','#00539f','#ffd28a']); bokeh('#bk2',7,['#01e4af','#017d9f','#ffd28a']);
+// DENSIDADE: grade de pontos no branco deriva; chips "+1 corte" saltam a cada clique
+M.on(t=>{ document.querySelector('#dots').style.transform=`translate(${-t*14}px,${-t*22}px)`; });
+const chipsEl=document.querySelector('#chips');
+clicks.forEach((tc,i)=>{ const c=document.createElement('div'); c.className='chip'; c.innerHTML='<i>+1</i>'; c.style.padding='8px 18px'; c.style.background='#01e4af'; c.style.color='#012057'; chipsEl.appendChild(c);
+  const y0=520+i*136; c.style.left='880px'; c.style.top=y0+'px';
+  M.k_el(c,[[tc+.05,{o:0,s:.3,x:0,y:0}],[tc+.3,{o:1,s:1.1,x:0,y:-20},'el'],[tc+.62,{o:1,s:.7,x:-30,y:368-y0},'snap'],[tc+.72,{o:0,s:.4,x:-30,y:368-y0},'out']]); });
 </script></body></html>

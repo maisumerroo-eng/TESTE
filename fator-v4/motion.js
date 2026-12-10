@@ -16,6 +16,10 @@ const E = {
   expo: t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
   inout: t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
   back: t => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+  // elastica fina: passa ~6% e assenta rapido (estilo PicPay). snap: in-out agressivo p/ camera
+  el: t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t) * Math.cos(t * Math.PI * 2.5)),
+  elS: t => (t === 1 ? 1 : 1 - Math.pow(2, -12 * t) * Math.cos(t * Math.PI * 1.6)),
+  snap: t => (t < .5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2),
   spring: t => 1 - Math.cos(t * 4.5 * Math.PI) * Math.exp(-t * 6),
 };
 const DEF = { o: 1, x: 0, y: 0, s: 1, r: 0, blur: 0, w: null, h: null, rad: null, clip: 1, draw: 1, sx: 1, sy: 1 };
