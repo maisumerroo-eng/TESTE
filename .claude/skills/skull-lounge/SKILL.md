@@ -54,7 +54,7 @@ description: Tudo de conteúdo da SKULL Lounge & Nightclub (Goiânia) - fatos da
 ## Fórmula do meme "troca de lugar" (validada)
 1. **Clipe real** (~3s): limpar UI do TikTok com crop; título simples em cima (ex: "MC POZE"); legenda da fala embaixo. Desacelerar imperceptível: `setpts=PTS/0.88` + `atempo=0.88` + `minterpolate=fps=30:mi_mode=blend`.
    - Upscale IA local: OpenCV `dnn_superres` FSRCNN_x4 (opencv-contrib < 5; EDSR é ~26s/frame, inviável). Depois lanczos + `unsharp`.
-2. **Quebra cômica** (0,8s): congela o último frame em PRETO E BRANCO (`hue=s=0`), vinheta, granulado forte (`noise=alls=18`), zoompan punch-in 1→1.5, texto dourado "PERAÍ...". Silêncio (ou SFX leve, nunca ruído).
+2. **Quebra cômica** (0,8s): congela o último frame em PRETO E BRANCO (`hue=s=0`), vinheta, granulado forte (`noise=alls=18`), zoompan punch-in 1→1.5, texto dourado "PERAÍ..." SÓ quando há virada real (ex: troca de lugar). Fora disso, quebra muda: close P&B da caveira encarando, mandíbula travada, silêncio ou grilo, sem texto. Nunca ruído.
 3. **Troca** (punch): corta pra caveira no MESMO lugar e pose, começando colada (punch-out em 0,22s), como se tivesse trocado de lugar.
 4. **Câmera de story falsa**: foto 3:4 2K → transform afim por frame: afasta devagar (ease), pan/giro mostrando o lugar, tremida de mão (soma de senos 1-13Hz, ±12px), rotação ±1,6°, solavanco no início. Nunca letterbox.
 5. **Jaw-flap**: máscara poligonal da mandíbula (blur 3-4), desloca dy = -14 + 34·env (envelope RMS da voz, decaimento 0.55), buraco escuro (30,22,18) só ENTRE os dentes. Legenda sincronizada pelos timestamps de palavra da ElevenLabs.
