@@ -96,3 +96,15 @@ Mandar arquivo (SendUserFile) + legenda + dicas pro story; commit e push no bran
 - TODO vídeo passa pela edição desta skill antes de entregar: punch zoom em cada corte, câmera de mão tremendo (mais forte na briga), granulado, vinheta, flash no impacto, ritmo sem pausa morta. Nunca entregar só montagem + voz.
 - Áudio original do Canva com fala = ZERADO. Só voz ElevenLabs + SFX. Cada fala aparece UMA vez (nunca repetir frase em duas janelas de boca); escolher a janela mais sincronizada.
 - Auditoria final obrigatória antes de enviar: assistir a sequência inteira em ordem e checar se a história faz sentido (motivo -> reação -> consequência), se nenhuma fala repete, se a voz final está audível acima do fundo.
+
+## Câmera = emoção (aprendido de reel de referência)
+Vídeo fica barato quando a câmera mexe sem motivo. Cada movimento passa um sentimento:
+- Push in: agora importa (fala-chave, revelação).
+- Pull out: solidão / consequência (moleque barrado, sozinho na porta).
+- Crane up: o mundo é maior (abrir no terraço com a cidade).
+- Track: vem comigo (seguir a caveira entrando na festa).
+- Orbit: você é o herói (caveira em pose, entrada triunfal).
+- Handheld: tem algo errado (briga, tensão, treta).
+- Dolly zoom: o chão sumiu (choque, "pix agendado pra 2031").
+Regra: movimento mais forte = sentimento mais forte. Escolher o movimento pelo sentimento da cena, nunca tremida/zoom aleatório.
+Formato do reel: gancho-pergunta de dor ("por que meu vídeo parece barato?") + demonstração rápida (1 movimento a cada ~3,5s) + resumo + CTA de comentário com palavra-chave.
