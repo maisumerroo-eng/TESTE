@@ -91,3 +91,8 @@ Mandar arquivo (SendUserFile) + legenda + dicas pro story; commit e push no bran
 - Antes de vídeo, gerar exemplos de cena em qualquer motor de imagem (terraço, caveira dançando, etc).
 - Nunca retratar artista real (ex: MC Jacaré); só "passinho no estilo funk" pela caveira.
 - Dublagem sobre vídeo IA: medir janela de fala original (RMS banda 250-3500Hz), voz ElevenLabs entra no início da janela; atempo até 1.2 e o resto desacelerando o trecho do vídeo (setpts). Tela de celular: rastrear tela clara (OpenCV, HSV V>175 S<70, minAreaRect) e warpPerspective da arte, preservando dedos.
+
+## Regra fixa de edição (usuário)
+- TODO vídeo passa pela edição desta skill antes de entregar: punch zoom em cada corte, câmera de mão tremendo (mais forte na briga), granulado, vinheta, flash no impacto, ritmo sem pausa morta. Nunca entregar só montagem + voz.
+- Áudio original do Canva com fala = ZERADO. Só voz ElevenLabs + SFX. Cada fala aparece UMA vez (nunca repetir frase em duas janelas de boca); escolher a janela mais sincronizada.
+- Auditoria final obrigatória antes de enviar: assistir a sequência inteira em ordem e checar se a história faz sentido (motivo -> reação -> consequência), se nenhuma fala repete, se a voz final está audível acima do fundo.
