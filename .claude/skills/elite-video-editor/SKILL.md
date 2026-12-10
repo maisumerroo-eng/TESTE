@@ -194,3 +194,14 @@ Ideia central: "estilo próprio é detalhe somado a detalhe" e "o som assina cad
    - transcrição completa;
    - COFFITO;
    - legenda longa + curta.
+
+## 10. Movimento de câmera = emoção (reel DgqYD_lodCE)
+Vídeo barato = câmera que não sente nada. Cada movimento passa uma emoção; escolher pelo que a fala pede:
+- Push in (aproxima): agora importa. Revelação, ponto chave.
+- Pull out (afasta): solidão, contexto, "olha o tamanho disso".
+- Crane up (sobe): o mundo é maior. Abertura, fachada, final.
+- Track (acompanha lateral): "vem comigo". Andar pelo espaço.
+- Orbit (gira em volta): você é o herói. Mostrar a pessoa ou o produto.
+- Handheld (tremida leve): algo errado. Dor, tensão, problema.
+- Dolly zoom (vertigo): o chão sumiu. Choque, virada. Usar 1x só.
+Regra: movimento mais forte = emoção mais forte. Nunca movimento sem motivo.
