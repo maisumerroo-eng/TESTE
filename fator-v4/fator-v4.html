@@ -82,7 +82,7 @@ svg.layer{position:absolute;inset:0;overflow:visible}
   </div>
   <div id="white" class="full" style="background:var(--bg);opacity:0"></div>
   <!-- 3. o simbolo vira o celular com o site do cliente (anchor) -->
-  <div class="center" id="phc"><div id="phone"><img id="phsym" src="assets/fator-simbolo.png" style="position:absolute;left:50%;top:50%;width:300px;transform:translate(-50%,-50%)">
+  <div class="center" id="phc"><div id="phone"><img id="phsym" src="assets/fator-simbolo.png" style="position:absolute;left:0;top:25px;width:300px;transform-origin:150px 125px">
    <div id="site" style="opacity:0;transform-origin:236px 739px"><img class="hero" src="assets/site_conceito_barber.png" style="width:732px;display:block;transform-origin:236px 739px"><div id="btn">AGENDE SEU CORTE</div></div></div></div>
   <!-- 4. o botao vira a agenda -->
   <div class="center" id="agc" style="opacity:0"><div id="ag"><div id="agbtn">AGENDE SEU CORTE</div><div id="agin" style="opacity:0">
@@ -208,7 +208,7 @@ const say=(sel,times)=>{ document.querySelectorAll(sel).forEach(el=>{
   const parts=el.innerHTML.trim().split(/\s+(?![^<]*>)/);
   el.innerHTML=parts.map(w=>`<ins class="mw"><i>${w}</i></ins>`).join(' ');
   el.querySelectorAll('.mw>i').forEach((w,i)=>{ const t=times[Math.min(i,times.length-1)]-.06;
-    M.k_el(w,[[t,{y:120}],[t+.32,{y:0},'expo']]); }); }); };
+    const h=w.parentElement.offsetHeight*1.6+20; M.k_el(w,[[0,{y:h,o:0}],[t-.01,{y:h,o:0}],[t,{y:h,o:1}],[t+.32,{y:0},'expo']]); }); }); };
 say('#c1a',[0.2]); say('#c1b',[1.08,1.48]);
 say('#c2a',[2.94,2.98,3.22,3.58]);
 say('#sub1',[5.01,5.21,5.61,5.85]); say('#sub2',[6.85,7.21,7.73,7.93,8.37]);
