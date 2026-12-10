@@ -84,3 +84,9 @@ Motion sem IA = ffmpeg + PIL/numpy (ou HTML + `motion.js` do motion-ads-pinguim)
 
 ## Fechamento
 Mandar arquivo (SendUserFile) + legenda + dicas pro story; commit e push no branch.
+
+## Regras novas (usuário)
+- Caveira OFICIAL = a 3D do meme do Poze (`skull/assets/caveira_quarto_poze_34.png`). Usar sempre como referência.
+- Tudo que gerar no Canva (vídeo/imagem): baixar e guardar em `skull/canva/` + commit.
+- Antes de vídeo, gerar exemplos de cena em qualquer motor de imagem (terraço, caveira dançando, etc).
+- Nunca retratar artista real (ex: MC Jacaré); só "passinho no estilo funk" pela caveira.
