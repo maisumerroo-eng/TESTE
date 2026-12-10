@@ -24,7 +24,7 @@ T = [('c1', 'Sua lombar trava?'), ('c2', 'Pilates na\nFisio Aquática'),
      ('c3', 'Aula acompanhada\nde perto'), ('c4', 'Alongar sem embalo'),
      ('c5', 'Core firme pode\najudar a lombar'), ('c6', 'Pra qualquer idade')]
 for k, t in T:
-    headline(t, f'gfx/{k}.png')
+    headline(t, f'gfx/{k}.png', y=1500 if k=='c2' else 1430)
 
 logo = Image.open('src/logo.png').convert('RGBA')
 def endcard(out_logo, out_txt):

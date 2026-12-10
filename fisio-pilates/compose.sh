@@ -23,7 +23,7 @@ w=$((n*2)); lg=$((n*2+1)); tx=$((n*2+2))
 FC="$FC[$lg:v]format=rgba,fade=t=in:st=0.15:d=0.6:alpha=1[lg];[$tx:v]format=rgba,fade=t=in:st=0.7:d=0.5:alpha=1[tx];"
 FC="$FC[$w:v][lg]overlay=x=0:y='40*max(0,1-t/0.75)':format=auto[e1];[e1][tx]overlay=x=0:y='30*max(0,1-(t-0.7)/0.5)':format=auto,format=yuv420p[se];"
 # dissolve curto do último plano para a cartela
-FC="$FC${L}concat=n=$n:v=1:a=0[main];[main][se]xfade=transition=fade:duration=0.35:offset=$(python3 -c "print(round(2.45+3.05+2.6+2.2+2.7+1.8-0.35,2))"),fade=t=out:st=18.3:d=0.35:color=white[vo]"
+FC="$FC${L}concat=n=$n:v=1:a=0,settb=1/30,fps=30[main];[se]settb=1/30,fps=30[se2];[main][se2]xfade=transition=fade:duration=0.35:offset=$(python3 -c "print(round(2.45+3.05+2.6+2.2+2.7+1.8-0.35,2))"),fade=t=out:st=18.3:d=0.35:color=white[vo]"
 TOT=$(python3 -c "print(round(2.45+3.05+2.6+2.2+2.7+1.8-0.35+$END,2))")
 ai=$((n*2+3)); mi=$((n*2+4))
 ffmpeg -y -v error $IN -i audio/voz.mp3 -i audio/musica.mp3 -filter_complex "$FC;\
